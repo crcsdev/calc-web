@@ -1,24 +1,22 @@
 .popup {
 
-    display:       none;
-    border-radius: 10px;
-
+    display:          none;
     background-color: #FFFFFF;
     color:            #000000;
+    border:           1px solid;
+    border-radius:    3px;
+    overflow:         auto;
+    z-index:          3;
 
-    border:  1px solid;
-    border-radius: 3px;
+    position: fixed; /* FIXED DON'T SCROLL WHIT THE PAGE */
 
-    position: absolute;
-    top:      calc(1dvh + 70px);
-    left:     5vw;
-
-    width:    90vw;
-    height:   calc(95dvh - 70px);
-
-    overflow: auto;
-
-    z-index:  3;
+    top:    calc(1dvh + 70px);
+    height: calc(95dvh - 70px);
+    
+    width:     90vw;
+    max-width: 720px;
+    left:      50%;
+    transform: translateX(-50%); /* CENTER LIKE <-- (left: 50%) AND -> (-50%) */
 
 }
 
@@ -41,7 +39,7 @@
     background-color: #FFFFFF;
     color:            #000000;
 
-    box-shadow: 0 8px 6px -6px rgba(0, 0, 0, 0.3);
+    border-bottom:  1px solid;
 
 }
 
@@ -64,17 +62,16 @@
 
 .popup-content {
 
-    width:         90%;
+    width:     90%;
+    max-width: 500px;
 
-    margin-top:    20px;
-    margin-bottom: 5%;
-    margin-left:   5%;
+    margin: 20px auto;
 
     text-align:    center;
 
 }
 
-.popup button {
+.popup-content button {
 
     width:  90%;
     height: 60px;
@@ -82,12 +79,15 @@
     font-size: 3vh;
 
     left: 5%;
+    margin: 5px;
 
     background-color: #FFFFFF;
     color:            #000000;
     
     border-width:  1px;
     border-radius: 3px;
+
+    cursor: pointer;
 
 }
 
@@ -98,6 +98,10 @@
 
     border-radius: 5px;
 
+}
+
+.popup-content p {
+    text-align: justify;
 }
 
 .colorCards {
