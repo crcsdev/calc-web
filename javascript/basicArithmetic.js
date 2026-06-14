@@ -38,11 +38,15 @@ function showWhatAreClicked(button) {
     }
 
     else if ((button.textContent === '/'  ||
-              button.textContent === 'x') && 
+              button.textContent === 'x'  ||
+              button.textContent === '.'  ||
+              button.textContent === '%') && 
              (numString[numString.length - 1] === '/' ||
               numString[numString.length - 1] === 'x' ||
               numString[numString.length - 1] === '-' ||
-              numString[numString.length - 1] === '+' )) {
+              numString[numString.length - 1] === '+' ||
+              numString[numString.length - 1] === '.' ||
+              numString[numString.length - 1] === '%' )) {
         numString = numString.slice(0, -1);
     }
 
@@ -55,7 +59,10 @@ function showWhatAreClicked(button) {
         numString = numString + button.textContent;
 
 
-        if (numString === '/' || numString === 'x') {
+        if (numString === '/' ||
+            numString === 'x' ||
+            numString === '.' ||
+            numString === '%') {
             numString = '0';
         }
 
