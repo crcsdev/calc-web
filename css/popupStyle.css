@@ -13,7 +13,7 @@
     top:    calc(1dvh + 70px);
     height: calc(95dvh - 70px);
     
-    width:     90vw;
+    width:     90%;
     max-width: 720px;
     left:      50%;
     transform: translateX(-50%); /* CENTER LIKE <-- (left: 50%) AND -> (-50%) */
@@ -21,9 +21,7 @@
 }
 
 .popup::-webkit-scrollbar {
-
     display: none;
-
 }
 
 .popup-header {
@@ -107,18 +105,35 @@
 .colorCards {
 
     display: grid;
+    width:   90%;
+    margin:  20px auto;
 
     grid-template-columns: 1fr 1fr;
-    grid-template-rows:    1fr 1fr;
+    grid-template-rows:    1fr 1fr 1fr;
     gap:                   10px;
 
 }
 
 .colorCard {
-    
+
     aspect-ratio: 3 / 4;
+    width:        100%;
+    height:       auto;
+    margin:       auto;
 
     cursor: pointer;
+
+    border:        1px solid;
+    border-radius: 3px;
+
+}
+
+.color {
+
+    width:  90%;
+    height: 60%;
+
+    margin: 5%;
 
     border:  1px solid;
     border-radius: 3px;
@@ -127,16 +142,4 @@
 
 .colorCard h3 {
     font-size: 3vh;
-}
-
-.color {
-
-    width:  90%;
-    aspect-ratio: 1 / 1;
-
-    margin: 5%;
-
-    border:  1px solid;
-    border-radius: 3px;
-
 }

@@ -1,10 +1,11 @@
-const screen = document.querySelector('#screen p');
+const pResult = document.getElementById('pResult');
+const pSpam = document.getElementById('pSpam');
 const bEq = document.getElementById('bEq').textContent;
 const aC = document.getElementById('aC').textContent;
 const c = document.getElementById('c').textContent;
 
-let numString = '0';
-screen.innerHTML = numString;
+let resultString = '0';
+pResult.innerHTML = resultString;
 
 document.querySelectorAll('.buttons').forEach((itm) => {
     itm.addEventListener('click', () => showWhatAreClicked(itm));
@@ -13,60 +14,63 @@ document.querySelectorAll('.buttons').forEach((itm) => {
 function showWhatAreClicked(button) {
 
     if (button.textContent === bEq) {
-        numString = numString.replaceAll('x', '*');
-        arithmeticOperations(numString);
+        resultString = resultString.replaceAll('x', '*');
+        arithmeticOperations(resultString);
     }
     
     else if (button.textContent === c) {
-        numString = numString.slice(0, -1);
-        if (numString === '') {
-            numString = '0';
+        resultString = resultString.slice(0, -1);
+        if (resultString === '') {
+            resultString = '0';
         }
-        screen.innerHTML = numString;
+        pResult.innerHTML = resultString;
+        resultForSpam(resultString);
     }
     
     else if (button.textContent === aC) {
-        numString = '0';
-        screen.innerHTML = numString;
+        resultString = '0';
+        pResult.innerHTML = resultString;
+        resultForSpam(resultString);
     }
 
     else if ((button.textContent === '-'  ||
               button.textContent === '+') &&
-             (numString[numString.length - 1] === '-' ||
-              numString[numString.length - 1] === '+' )) {
-        numString = numString.slice(0, -1);
+             (resultString[resultString.length - 1] === '-' ||
+              resultString[resultString.length - 1] === '+' )) {
+        resultString = resultString.slice(0, -1);
     }
 
     else if ((button.textContent === '/'  ||
               button.textContent === 'x'  ||
               button.textContent === '.'  ||
               button.textContent === '%') && 
-             (numString[numString.length - 1] === '/' ||
-              numString[numString.length - 1] === 'x' ||
-              numString[numString.length - 1] === '-' ||
-              numString[numString.length - 1] === '+' ||
-              numString[numString.length - 1] === '.' ||
-              numString[numString.length - 1] === '%' )) {
-        numString = numString.slice(0, -1);
+             (resultString[resultString.length - 1] === '/' ||
+              resultString[resultString.length - 1] === 'x' ||
+              resultString[resultString.length - 1] === '-' ||
+              resultString[resultString.length - 1] === '+' ||
+              resultString[resultString.length - 1] === '.' ||
+              resultString[resultString.length - 1] === '%' )) {
+        resultString = resultString.slice(0, -1);
     }
 
     else {
 
-        if (numString === '0') {
-            numString = '';
+        if (resultString === '0') {
+            resultString = '';
         }
 
-        numString = numString + button.textContent;
+        resultString = resultString + button.textContent;
 
 
-        if (numString === '/' ||
-            numString === 'x' ||
-            numString === '.' ||
-            numString === '%') {
-            numString = '0';
+        if (resultString === '/' ||
+            resultString === 'x' ||
+            resultString === '.' ||
+            resultString === '%') {
+            resultString = '0';
         }
 
-        screen.innerHTML = numString;
+        pResult.innerHTML = resultString;
+        resultForSpam(resultString);
 
     }
     
@@ -74,8 +78,19 @@ function showWhatAreClicked(button) {
 
 function arithmeticOperations(equation) {
 
-    numString = Function(`"use strict"; return (${equation})`)();
-    numString = numString.toString();
-    screen.innerHTML = numString;
+    resultString = Function(`"use strict"; return (${equation})`)();
+    resultString = resultString.toString();
+    pSpam.innerHTML = '';
+    pResult.innerHTML = resultString;
+
+}
+
+function resultForSpam(equation) {
+
+    let spamResult = '';
+
+    spamResult = Function(`"use strict"; return (${equation})`)();
+    spamResult = spamResult.toString();
+    pSpam.innerHTML = spamResult;
 
 }
