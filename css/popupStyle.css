@@ -110,15 +110,13 @@
 
     grid-template-columns: 1fr 1fr;
     grid-template-rows:    1fr 1fr;
+    gap:                   10px;
 
 }
 
 .colorCard {
-
-    width:  90%;
+    
     aspect-ratio: 3 / 4;
-
-    margin: 5%;
 
     cursor: pointer;
 
