@@ -1,27 +1,25 @@
-# CALC | Web Calculator.
+# CALC | Digital Calculator.
 
 ---
 
-## Built with HTML, CSS and JAVASCRIPT for simplicity.
-
-The CALC has only the basics for functionality:
+## Built with HTML, CSS and JAVASCRIPT for simplicity:
 
 - The HTML structures the application;
 - The CSS improves the organization and appearance;
 - The JAVASCRIPT makes the application functional.
 
-It works better than needed.
+---
+
+## Functionalities:
+
+- CALC resolves all basic arithmetic operations;
+- Learn Math with our explanations;
+- Choose the color scheme that you want;
+- It has a Service Worker for installation and to provide an Offline usability on "every" device;
+- Install on your Android from Play Store too.
 
 ---
 
-## All FUNCTIONALITIES that you need!
-
-- The CALC resolves all basic arithmetic operations;
-- Choose the best color scheme for you with the color inversion;
-- It has a SERVICE WORKER structured for installation and to provide an OFFLINE usability.
-
----
-
-Thank you all for supporting,
+Thank you all,
 
 [Caio Silva](https://github.com/caioronaldsilva).
