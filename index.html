@@ -71,7 +71,15 @@
     window.addEventListener('DOMContentLoaded', () => {
 
       const colorScheme = localStorage.getItem('colorScheme');
-      setColors(colorScheme);
+      document.documentElement.setAttribute("data-theme", colorScheme);
+
+      if (colorScheme === 'black') {
+        menuButton.style.filter = "";
+      }
+
+      else {
+        menuButton.style.filter = "invert(100%)";
+      }
 
     })
 
