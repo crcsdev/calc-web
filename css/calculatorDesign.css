@@ -88,7 +88,7 @@ h1 {
 
     text-overflow: ellipsis;
     overflow:      hidden;
-    direction:     rtl;
+    direction:     ltr;
 
 }
 
