@@ -87,10 +87,16 @@ function arithmeticOperations(equation) {
 
 function resultForSpam(equation) {
 
-    let spamResult = '';
+    let spamString = '';
 
-    spamResult = Function(`"use strict"; return (${equation})`)();
-    spamResult = spamResult.toString();
-    pSpam.innerHTML = spamResult;
+    spamString = equation.replaceAll('x', '*');
+    spamString = Function(`"use strict"; return (${spamString})`)();
+    spamString = spamString.toString();
+
+    if (spamString === '0') {
+        spamString = '';
+    }
+
+    pSpam.innerHTML = spamString;
 
 }

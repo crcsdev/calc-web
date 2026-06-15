@@ -31,20 +31,31 @@ function openPopup(popupId, event) {
 
 function closePopup() {
 
-    mathExplanations.style.display = 'none';
-    colorCards.style.display = 'none';
-    mainMenu.style.display = 'none';
-    menuButton.style.transform = "rotate(180deg)";
+    const isOpen = mainMenu.style.display         === 'block' ||
+                   colorCards.style.display       === 'block' ||
+                   mathExplanations.style.display === 'block';
+
+    if (isOpen) {
+        mathExplanations.style.display = 'none';
+        colorCards.style.display = 'none';
+        mainMenu.style.display = 'none';
+        menuButton.style.transform = "rotate(180deg)";
+    }
 
 }
 
 document.addEventListener('click', (event) => {
 
-    const clickingInMainMenu = mainMenu.contains(event.target);
-    const clickingInColorCards = colorCards.contains(event.target);
+    if (event.target === menuButton) return;
 
-    if (!clickingInMainMenu && !clickingInColorCards) {
-        closePopup();
+    const clickingInMainMenu         = mainMenu.contains(event.target);
+    const clickingInColorCards       = colorCards.contains(event.target);
+    const clickingInMathExplanations = mathExplanations.contains(event.target);
+
+    if (!clickingInMainMenu &&
+        !clickingInColorCards &&
+        !clickingInMathExplanations) {
+            closePopup();
     }
 
 })
