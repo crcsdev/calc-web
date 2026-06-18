@@ -39,7 +39,7 @@ function closePopup() {
         mathExplanations.style.display = 'none';
         colorCards.style.display = 'none';
         mainMenu.style.display = 'none';
-        menuButton.style.transform = "rotate(180deg)";
+        menuButton.style.transform = "rotate(0deg)";
     }
 
 }
