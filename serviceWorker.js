@@ -1,4 +1,4 @@
-const cacheName  = '1.19';
+const cacheName  = '1.20';
 const cacheFiles = [
     './index.html',
     './styles/calculator.css',
