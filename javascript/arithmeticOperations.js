@@ -4,6 +4,8 @@ const bEq     = document.getElementById('bEq').textContent;
 const aC      = document.getElementById('aC').textContent;
 const c       = document.getElementById('c').textContent;
 
+let resultConfirmation = false;
+
 let resultString  = '0';
 pResult.innerHTML = resultString;
 
@@ -12,6 +14,23 @@ document.querySelectorAll('.buttons').forEach((itm) => {
 })
 
 function showWhatAreClicked(button) {
+
+    if (resultConfirmation && (button.textContent === '/'  ||
+                               button.textContent === 'x'  ||
+                               button.textContent === ','  ||
+                               button.textContent === '%'  ||
+                               button.textContent === '-'  ||
+                               button.textContent === '+'  )) {
+        resultConfirmation = false;
+    } else if (resultConfirmation && (button.textContent !== '/'  ||
+                                      button.textContent !== 'x'  ||
+                                      button.textContent !== ','  ||
+                                      button.textContent !== '%'  ||
+                                      button.textContent !== '-'  ||
+                                      button.textContent !== '+'  )) {
+        resultString       = '';
+        resultConfirmation = false;
+    }
 
     if (button.textContent === bEq) {
         resultString = resultString.replaceAll('x', '*').replaceAll(',', '.');
@@ -42,13 +61,13 @@ function showWhatAreClicked(button) {
 
     else if ((button.textContent === '/'  ||
               button.textContent === 'x'  ||
-              button.textContent === '.'  ||
+              button.textContent === ','  ||
               button.textContent === '%') && 
              (resultString[resultString.length - 1] === '/' ||
               resultString[resultString.length - 1] === 'x' ||
               resultString[resultString.length - 1] === '-' ||
               resultString[resultString.length - 1] === '+' ||
-              resultString[resultString.length - 1] === '.' ||
+              resultString[resultString.length - 1] === ',' ||
               resultString[resultString.length - 1] === '%' )) {
         resultString = resultString.slice(0, -1);
     }
@@ -64,7 +83,7 @@ function showWhatAreClicked(button) {
 
         if (resultString === '/' ||
             resultString === 'x' ||
-            resultString === '.' ||
+            resultString === ',' ||
             resultString === '%') {
             resultString = '0';
         }
@@ -78,11 +97,12 @@ function showWhatAreClicked(button) {
 
 function arithmeticOperations(equation) {
 
-    resultString      = Function(`"use strict"; return (${equation})`)();
-    resultString      = resultString.toString();
-    pSpam.innerHTML   = '';
-    resultString      = resultString.replaceAll('.', ',');
-    pResult.innerHTML = resultString;
+    resultString       = Function(`"use strict"; return (${equation})`)();
+    resultString       = resultString.toString();
+    pSpam.innerHTML    = '';
+    resultString       = resultString.replaceAll('.', ',');
+    pResult.innerHTML  = resultString;
+    resultConfirmation = true;
 
 }
 
