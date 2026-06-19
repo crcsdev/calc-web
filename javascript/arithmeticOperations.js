@@ -1,10 +1,10 @@
 const pResult = document.getElementById('pResult');
-const pSpam = document.getElementById('pSpam');
-const bEq = document.getElementById('bEq').textContent;
-const aC = document.getElementById('aC').textContent;
-const c = document.getElementById('c').textContent;
+const pSpam   = document.getElementById('pSpam');
+const bEq     = document.getElementById('bEq').textContent;
+const aC      = document.getElementById('aC').textContent;
+const c       = document.getElementById('c').textContent;
 
-let resultString = '0';
+let resultString  = '0';
 pResult.innerHTML = resultString;
 
 document.querySelectorAll('.buttons').forEach((itm) => {
@@ -14,7 +14,7 @@ document.querySelectorAll('.buttons').forEach((itm) => {
 function showWhatAreClicked(button) {
 
     if (button.textContent === bEq) {
-        resultString = resultString.replaceAll('x', '*');
+        resultString = resultString.replaceAll('x', '*').replaceAll(',', '.');
         arithmeticOperations(resultString);
     }
     
@@ -78,9 +78,10 @@ function showWhatAreClicked(button) {
 
 function arithmeticOperations(equation) {
 
-    resultString = Function(`"use strict"; return (${equation})`)();
-    resultString = resultString.toString();
-    pSpam.innerHTML = '';
+    resultString      = Function(`"use strict"; return (${equation})`)();
+    resultString      = resultString.toString();
+    pSpam.innerHTML   = '';
+    resultString      = resultString.replaceAll('.', ',');
     pResult.innerHTML = resultString;
 
 }
@@ -89,7 +90,7 @@ function resultForSpam(equation) {
 
     let spamString = '';
 
-    spamString = equation.replaceAll('x', '*');
+    spamString = equation.replaceAll('x', '*').replaceAll(',', '.');
     spamString = Function(`"use strict"; return (${spamString})`)();
     spamString = spamString.toString();
 
@@ -97,6 +98,7 @@ function resultForSpam(equation) {
         spamString = '';
     }
 
+    spamString      = spamString.replaceAll('.', ',');
     pSpam.innerHTML = spamString;
 
 }
