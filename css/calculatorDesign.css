@@ -67,28 +67,25 @@ header div h1 {
 
 #screen {
 
-    height: 25%;
-    width:  100%;
-
-    position: absolute;
-
     background-color: var(--bg);
-
-    font-size: 7vh;
-
-    display:               grid;
+    grid-template-rows: 1fr 1fr;
     grid-template-columns: 1fr;
-    grid-template-rows:    1fr 1fr;
-
+    white-space: nowrap;
+    position: absolute;
     text-align: right;
+    overflow-x: auto;
+    font-size: 7vh;
+    display: grid;
+    height: 25%;
+    width: 100%;
 
 }
 
 #pResult, #pSpam {
 
-    text-overflow: ellipsis;
-    overflow:      hidden;
-    direction:     ltr;
+    scrollbar-width: none;
+    overflow-x: auto;
+    direction: ltr;
 
 }
 
@@ -96,11 +93,19 @@ header div h1 {
     margin: auto 3vw 0 0;
 }
 
+#pResult::-webkit-scrollbar {
+    scrollbar-width: none;
+}
+
 #pSpam {
 
     margin: 0 3vw 0 0;
     opacity: 0.5;
 
+}
+
+#pSpam::-webkit-scrollbar {
+    scrollbar-width: none;
 }
 
 #buttons {
