@@ -35,25 +35,29 @@
   <style>
 
     * {
+
       box-sizing: border-box; /* WIDTH AND HEIGHT INCLUDES PADDING AND BORDER */
+    
     }
 
 
     html, body {
 
-      width:    100%;
-      height:   100%;
-
-      margin:   0;
-      padding:  0;
-
-      overflow: hidden;
-
-      background-color: var(--bg);
-      color:            var(--text);
-
       font-family: "Google Sans", sans-serif;
-    
+      background-color: var(--bg);
+      color: var(--text);
+      overflow: hidden;
+      height: 100%;
+      width: 100%;
+      padding: 0;
+      margin: 0;
+        
+    }
+
+    button {
+
+      cursor: pointer;
+
     }
 
   </style>
@@ -73,65 +77,47 @@
       const colorScheme = localStorage.getItem('colorScheme');
       document.documentElement.setAttribute("data-theme", colorScheme);
 
-      if (colorScheme === 'black') {
-        menuButton.style.filter = "";
-      }
-
-      else {
-        menuButton.style.filter = "invert(100%)";
-      }
-
     })
 
   </script>
 
 </head>
-
-<header>
-
-  <button class="menuButton" onclick="openPopup('mainMenu', event)">
-    <img src="images/buttons/burguer.svg">
-  </button>
-
-  <div>
-    <h1>CALC</h1>
-  </div>
-
-</header>
-
 <body id="body">
-  <main         class="content">
+  <main class="content">
 
-    <div        id="calculator">
+    <div id="calculator">
 
-      <div      id="screen">
+      <div id="screen">
 
         <p id="pResult"></p>
         <p id="pSpam"></p>
 
       </div>
 
-      <div      id="buttons">
+      <div id="buttons">
+
+        <button class="buttons menuButton" onclick="openPopup('mainMenu', event)">Mn</button>
+
+        <button class="buttons" id="symbols">Sym</button>
         <button class="buttons" id="aC">AC</button>
-        <button class="buttons" id="pC">%</button>
-        <button class="buttons" id="aS">()</button>
-        <button class="buttons">/</button>
+        <button class="buttons" id="c">C</button>
         <button class="buttons">7</button>
         <button class="buttons">8</button>
         <button class="buttons">9</button>
-        <button class="buttons">x</button>
+        <button class="buttons">/</button>
         <button class="buttons">4</button>
         <button class="buttons">5</button>
         <button class="buttons">6</button>
-        <button class="buttons">-</button>
+        <button class="buttons">x</button>
         <button class="buttons">1</button>
         <button class="buttons">2</button>
         <button class="buttons">3</button>
-        <button class="buttons">+</button>
+        <button class="buttons">-</button>
         <button class="buttons">0</button>
         <button class="buttons">,</button>
-        <button class="buttons" id="c">C</button>
         <button class="buttons" id="bEq">=</button>
+        <button class="buttons">+</button>
+
     </div>
 
   </main>
@@ -141,7 +127,11 @@
     <div class="popup-header">
 
       <div class="popup-header-title">
-        <h2>Menu</h2>
+        <h1>CALC | Web Calculator</h1>
+      </div>
+
+      <div class="popup-header-button">
+        <button onclick="openPopup('mainMenu', event)">[x]</button>
       </div>
 
     </div>
@@ -161,6 +151,10 @@
 
       <div class="popup-header-title">
         <h2>Math</h2>      
+      </div>
+
+      <div class="popup-header-button">
+        <button onclick="openPopup('mainMenu', event)">[x]</button>
       </div>
 
     </div>
@@ -214,6 +208,10 @@
 
       <div class="popup-header-title">
         <h2>Color Schemes</h2>      
+      </div>
+
+      <div class="popup-header-button">
+        <button onclick="openPopup('mainMenu', event)">[x]</button>
       </div>
 
     </div>

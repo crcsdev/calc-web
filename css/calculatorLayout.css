@@ -1,74 +1,16 @@
-header {
-
-    background-color: var(--bg);
-    align-items: center;
-    font-size: 30px;
-    position: fixed;
-    display: flex;
-    height: 70px;
-    width: 100%;
-    z-index: 2;
-    left: 0;
-    top: 0;
-
-}
-
-.menuButton {
-
-    transition: transform 0.3s ease;
-    background: none;
-    position: fixed;
-    cursor: pointer;
-    border: none;
-    height: 70px;
-    width:  70px;
-    padding: 0;
-    margin: 0;
-    left: 0;
-    top: 0;
-
-}
-
-.menuButton img {
-
-    height: 70px;
-    width:  70px;
-    
-}
-
-header div {
-
-    width: calc(100% - 70px);
-    align-items: center;
-    position: fixed;
-    display: flex;
-    height: 70px;
-    left: 70px;
-    top: 0;
-
-}
-
-header div h1 {
-    padding-left: 5px;
-}
-
 #calculator {
 
-    height: calc(100% - 70px);
-    width:  100%;
-
-    position: absolute;
-    
-    top: 70px;
-
     background-color: var(--bg);
+    position: absolute;
+    height: 100dvh;
+    width:  100%;
 
 }
 
 #screen {
 
-    background-color: var(--bg);
     grid-template-rows: 1fr 1fr;
+    background-color: var(--bg);
     grid-template-columns: 1fr;
     white-space: nowrap;
     position: absolute;
@@ -76,7 +18,7 @@ header div h1 {
     overflow-x: auto;
     font-size: 7vh;
     display: grid;
-    height: 25%;
+    height: 25dvh;
     width: 100%;
 
 }
@@ -90,11 +32,15 @@ header div h1 {
 }
 
 #pResult {
+
     margin: auto 3vw 0 3vw;
+
 }
 
 #pResult::-webkit-scrollbar {
+
     scrollbar-width: none;
+
 }
 
 #pSpam {
@@ -105,30 +51,28 @@ header div h1 {
 }
 
 #pSpam::-webkit-scrollbar {
+
     scrollbar-width: none;
+
 }
 
 #buttons {
 
-    height: 75%;
-    width:  100%;
-
-    top:      25%;
-    position: absolute;
-
-    display:               grid;
     grid-template-columns: repeat(4, 1fr);
-    grid-template-rows:    repeat(5, 1fr);
+    grid-template-rows: repeat(5, 1fr);
+    position: absolute;
+    display: grid;
+    height: 75dvh;
+    width: 100%;
+    top: 25dvh;
 
 }
 
 .buttons {
 
     background-color: var(--bg);
-    color:            var(--text);
-
+    color: var(--text);
     font-size: 5vh;
-
     border: none;
 
 }

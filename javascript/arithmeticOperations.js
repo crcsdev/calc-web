@@ -1,5 +1,6 @@
 const pResult = document.getElementById('pResult');
 const pSpam   = document.getElementById('pSpam');
+const symbols = document.getElementById('symbols').textContent;
 const bEq     = document.getElementById('bEq').textContent;
 const aC      = document.getElementById('aC').textContent;
 const c       = document.getElementById('c').textContent;
@@ -92,6 +93,11 @@ function showWhatAreClicked(button) {
         pResult.innerHTML = resultString;
         resultForSpam(resultString);
 
+    }
+
+    else if (button.textContent === 'Mn' ||
+             button.textContent === 'Sym'  ) {
+        return;
     }
 
     else {

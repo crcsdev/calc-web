@@ -1,60 +1,74 @@
 .popup {
 
-    display:          none;
     background-color: #FFFFFF;
-    color:            #000000;
-    border:           1px solid;
-    border-radius:    3px;
-    overflow:         auto;
-    z-index:          3;
-
-    position: fixed; /* FIXED DON'T SCROLL WHIT THE PAGE */
-
-    top:    calc(1dvh + 70px);
-    height: calc(95dvh - 70px);
-    
-    width:     90%;
-    max-width: 720px;
-    left:      50%;
     transform: translateX(-50%); /* CENTER LIKE <-- (left: 50%) AND -> (-50%) */
+    border-radius: 3px;
+    border: 1px solid;
+    color: #000000;
+    max-width: 720px;
+    position: fixed; /* FIXED DON'T SCROLL WHIT THE PAGE */
+    overflow: auto;
+    display: none;
+    height: 90dvh;
+    z-index: 3;
+    width: 90%;
+    left: 50%;
+    top: 5dvh;
 
 }
 
 .popup::-webkit-scrollbar {
+
     display: none;
+
 }
 
 .popup-header {
 
-    position:         sticky;
-
-    width:  100%;
-    height: 50px;
-
-    top:    0;
-    left:   0;
-
     background-color: #FFFFFF;
-    color:            #000000;
-
-    border-bottom:  1px solid;
+    border-bottom: 1px solid;
+    position: sticky;
+    color: #000000;
+    height: 50px;
+    width: 100%;
+    left: 0;
+    top: 0;
 
 }
 
 .popup-header-title {
 
-    position: absolute;
-
-    top:    0;
-    left:   5%;
-
-    width:  calc(90% - 50px);
-    height: 50px;
-
-    display:     flex;
+    width: calc(94% - 50px);
     align-items: center;
-
+    position: absolute;
     text-align: left;
+    display: flex;
+    height: 50px;
+    left: 3%;
+    top: 0;
+
+}
+.popup-header-button {
+
+    position: absolute;
+    height: 50px;
+    width: 50px;
+    right: 3%;
+    top: 0;
+
+}
+
+.popup-header-button button {
+
+    text-align: center;
+    font-weight: bold;
+    background: none;
+    font-size: 35px;
+    height: 50px;
+    border: none;
+    width: 50px;
+    padding: 0px 0 5px;
+    margin: 0;
 
 }
 
