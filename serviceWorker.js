@@ -1,8 +1,9 @@
-const cacheName  = '1.22';
+const cacheName  = '1.23';
 const cacheFiles = [
     './index.html',
-    './styles/calculator.css',
-    './scripts/basicArithmetic.js'
+    './styles/calculatorLayout.css',
+    './scripts/arithmeticOperations.js',
+    './.well-known/assetlinks.js'
 ];
 
 self.addEventListener('install', (event) => {

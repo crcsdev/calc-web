@@ -15,21 +15,19 @@ document.querySelectorAll('.buttons').forEach((itm) => {
 
 function showWhatAreClicked(button) {
 
-    if (resultConfirmation && (button.textContent === '/'  ||
-                               button.textContent === 'x'  ||
-                               button.textContent === ','  ||
-                               button.textContent === '%'  ||
-                               button.textContent === '-'  ||
-                               button.textContent === '+'  )) {
-        resultConfirmation = false;
-    } else if (resultConfirmation && (button.textContent !== '/'  ||
-                                      button.textContent !== 'x'  ||
-                                      button.textContent !== ','  ||
-                                      button.textContent !== '%'  ||
-                                      button.textContent !== '-'  ||
-                                      button.textContent !== '+'  )) {
-        resultString       = '';
-        resultConfirmation = false;
+    const isOperator =['/', 'x', ',', '%', '-', '+'].includes(button.textContent);
+
+    if (resultConfirmation) {
+
+        if (isOperator) {
+            resultConfirmation = false;
+        }
+
+        if (!isOperator) {
+            resultString       = '';
+            resultConfirmation = false;
+        }
+        
     }
 
     if (button.textContent === bEq) {
@@ -57,6 +55,9 @@ function showWhatAreClicked(button) {
              (resultString[resultString.length - 1] === '-' ||
               resultString[resultString.length - 1] === '+' )) {
         resultString = resultString.slice(0, -1);
+        resultString = resultString + button.textContent;
+        pResult.innerHTML = resultString;
+        resultForSpam(resultString);
     }
 
     else if ((button.textContent === '/'  ||
@@ -69,7 +70,28 @@ function showWhatAreClicked(button) {
               resultString[resultString.length - 1] === '+' ||
               resultString[resultString.length - 1] === ',' ||
               resultString[resultString.length - 1] === '%' )) {
+
         resultString = resultString.slice(0, -1);
+        resultString = resultString + button.textContent;
+
+        if ((button.textContent === '/'  ||
+             button.textContent === 'x'  ||
+             button.textContent === ','  ||
+             button.textContent === '%') && 
+            (resultString[resultString.length - 2] === '/' ||
+             resultString[resultString.length - 2] === 'x' ||
+             resultString[resultString.length - 2] === '-' ||
+             resultString[resultString.length - 2] === '+' ||
+             resultString[resultString.length - 2] === ',' ||
+             resultString[resultString.length - 2] === '%' )) {
+
+            resultString = resultString.slice(0, -1);
+
+        }
+
+        pResult.innerHTML = resultString;
+        resultForSpam(resultString);
+
     }
 
     else {
