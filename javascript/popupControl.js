@@ -5,7 +5,6 @@ const mathExplanations = document.getElementById('mathExplanations');
 function openPopup(popupId, event) {
 
     event.stopPropagation();
-    menuButton.style.transform = "rotate(90deg)";
 
     if (popupId === 'mainMenu') {
 
@@ -39,7 +38,6 @@ function closePopup() {
         mathExplanations.style.display = 'none';
         colorCards.style.display = 'none';
         mainMenu.style.display = 'none';
-        menuButton.style.transform = "rotate(0deg)";
     }
 
 }
