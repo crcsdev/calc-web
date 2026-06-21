@@ -1,19 +1,13 @@
 .popup {
 
     background-color: #FFFFFF;
-    transform: translateX(-50%); /* CENTER LIKE <-- (left: 50%) AND -> (-50%) */
-    border-radius: 3px;
-    border: 1px solid;
     color: #000000;
-    max-width: 720px;
     position: fixed; /* FIXED DON'T SCROLL WHIT THE PAGE */
     overflow: auto;
     display: none;
-    height: 90dvh;
+    height: 100dvh;
     z-index: 3;
-    width: 90%;
-    left: 50%;
-    top: 5dvh;
+    width: 100%;
 
 }
 
