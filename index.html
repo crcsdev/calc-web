@@ -57,22 +57,23 @@
     header {
 
       position: fixed;
-      height: 82px;
-      width: 35px;
-      left: 15px;
-      top: 15px;
+      height: 50px;
+      width: 50px;
       z-index: 10;
+      top: 5px;
 
     }
 
-    header button, header img {
+    header button, header svg {
 
+      height: 100%;
       width: 100%;
 
     }
 
     header button {
 
+      color: var(--text);
       background: none;
       border: none;
       
@@ -111,7 +112,11 @@
   <header>
 
     <button class="kebab" onclick="openPopup('mainMenu', event)">
-      <img src="images/buttons/kebab.svg">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="12" cy="5" r="2" fill="currentColor"/>
+        <circle cx="12" cy="12" r="2" fill="currentColor"/>
+        <circle cx="12" cy="19" r="2" fill="currentColor"/>
+      </svg>
     </button>
     
   </header>
@@ -147,8 +152,24 @@
         <button class="buttons" id="bEq">=</button>
         <button class="buttons">0</button>
         <button class="buttons">,</button>
-        <button class="buttons" id="aC">AC</button>
-        <button class="buttons" id="c">C</button>
+
+        <button class="buttons" id="aC">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 6h18"/>
+            <path d="M8 6V4h8v2"/>
+            <path d="M19 6l-1 14H6L5 6"/>
+            <path d="M10 11v6"/>
+            <path d="M14 11v6"/>
+          </svg>
+        </button>
+
+        <button class="buttons" id="c">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 5H10L3 12l7 7h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2z"/>
+            <path d="M12 9l6 6"/>
+            <path d="M18 9l-6 6"/>
+          </svg>
+        </button>
 
     </div>
 

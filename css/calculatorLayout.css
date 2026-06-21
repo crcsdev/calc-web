@@ -20,6 +20,7 @@
     display: grid;
     height: 25dvh;
     width: 100%;
+    top: 30px;
 
 }
 
@@ -60,11 +61,12 @@
 
     grid-template-columns: repeat(4, 1fr);
     grid-template-rows: repeat(5, 1fr);
+    background-color: var(--bg);
+    height: calc(75dvh - 30px);
+    top: calc(25dvh + 30px);
     position: absolute;
     display: grid;
-    height: 75dvh;
     width: 100%;
-    top: 25dvh;
 
 }
 
