@@ -1,5 +1,7 @@
 const pResult = document.getElementById('pResult');
+const divide  = document.getElementById('divide');
 const pSpam   = document.getElementById('pSpam');
+const mul     = document.getElementById('mul');
 const bEq     = document.getElementById('bEq').textContent;
 const aC      = document.getElementById('aC').textContent;
 const c       = document.getElementById('c').textContent;

@@ -44,8 +44,6 @@ function closePopup() {
 
 document.addEventListener('click', (event) => {
 
-    if (event.target === menuButton) return;
-
     const clickingInMainMenu         = mainMenu.contains(event.target);
     const clickingInColorCards       = colorCards.contains(event.target);
     const clickingInMathExplanations = mathExplanations.contains(event.target);
