@@ -1,6 +1,6 @@
 {
   "short_name": "CALC",
-  "name":       "CALC | Digital Calculator",
+  "name":       "CALC | Web Calculator",
   "icons": [
     {
       "src":   "images/favicons/192x192.png",
@@ -15,6 +15,6 @@
   ],
   "start_url":        ".",
   "display":          "standalone",
-  "theme_color":      "black",
-  "background_color": "black"
+  "theme_color":      "#ffffff",
+  "background_color": "#ffffff"
 }
