@@ -15,7 +15,7 @@ document.querySelectorAll('.buttons').forEach((itm) => {
 
 function showWhatAreClicked(button) {
 
-    const isOperator =['/', 'x', ',', '%', '-', '+'].includes(button.textContent);
+    const isOperator =['÷', '×', ',', '%', '-', '+'].includes(button.textContent);
 
     if (resultConfirmation) {
 
@@ -31,7 +31,7 @@ function showWhatAreClicked(button) {
     }
 
     if (button.textContent === bEq) {
-        resultString = resultString.replaceAll('x', '*').replaceAll(',', '.');
+        resultString = resultString.replaceAll('×', '*').replaceAll(',', '.').replaceAll('÷', '/');
         arithmeticOperations(resultString);
     }
     
@@ -60,12 +60,12 @@ function showWhatAreClicked(button) {
         resultForSpam(resultString);
     }
 
-    else if ((button.textContent === '/'  ||
-              button.textContent === 'x'  ||
+    else if ((button.textContent === '÷'  ||
+              button.textContent === '×'  ||
               button.textContent === ','  ||
               button.textContent === '%') && 
-             (resultString[resultString.length - 1] === '/' ||
-              resultString[resultString.length - 1] === 'x' ||
+             (resultString[resultString.length - 1] === '÷' ||
+              resultString[resultString.length - 1] === '×' ||
               resultString[resultString.length - 1] === '-' ||
               resultString[resultString.length - 1] === '+' ||
               resultString[resultString.length - 1] === ',' ||
@@ -74,12 +74,12 @@ function showWhatAreClicked(button) {
         resultString = resultString.slice(0, -1);
         resultString = resultString + button.textContent;
 
-        if ((button.textContent === '/'  ||
-             button.textContent === 'x'  ||
+        if ((button.textContent === '÷'  ||
+             button.textContent === '×'  ||
              button.textContent === ','  ||
              button.textContent === '%') && 
-            (resultString[resultString.length - 2] === '/' ||
-             resultString[resultString.length - 2] === 'x' ||
+            (resultString[resultString.length - 2] === '÷' ||
+             resultString[resultString.length - 2] === '×' ||
              resultString[resultString.length - 2] === '-' ||
              resultString[resultString.length - 2] === '+' ||
              resultString[resultString.length - 2] === ',' ||
@@ -103,8 +103,8 @@ function showWhatAreClicked(button) {
         resultString = resultString + button.textContent;
 
 
-        if (resultString === '/' ||
-            resultString === 'x' ||
+        if (resultString === '÷' ||
+            resultString === '×' ||
             resultString === ',' ||
             resultString === '%') {
             resultString = '0';
@@ -132,7 +132,7 @@ function resultForSpam(equation) {
 
     let spamString = '';
 
-    spamString = equation.replaceAll('x', '*').replaceAll(',', '.');
+    spamString = equation.replaceAll('×', '*').replaceAll(',', '.').replaceAll('÷', '/');
     spamString = Function(`"use strict"; return (${spamString})`)();
     spamString = spamString.toString();
 
