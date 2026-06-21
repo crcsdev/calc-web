@@ -15,7 +15,8 @@ document.querySelectorAll('.buttons').forEach((itm) => {
 
 function showWhatAreClicked(button) {
 
-    const isOperator =['÷', '×', ',', '%', '-', '+'].includes(button.textContent);
+    const isNumber = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'].includes(button.textContent);
+    const isOperator = ['÷', '×', ',', '-', '+'].includes(button.textContent);
 
     if (resultConfirmation) {
 
@@ -62,28 +63,24 @@ function showWhatAreClicked(button) {
 
     else if ((button.textContent === '÷'  ||
               button.textContent === '×'  ||
-              button.textContent === ','  ||
-              button.textContent === '%') && 
+              button.textContent === ',') && 
              (resultString[resultString.length - 1] === '÷' ||
               resultString[resultString.length - 1] === '×' ||
               resultString[resultString.length - 1] === '-' ||
               resultString[resultString.length - 1] === '+' ||
-              resultString[resultString.length - 1] === ',' ||
-              resultString[resultString.length - 1] === '%' )) {
+              resultString[resultString.length - 1] === ',' )) {
 
         resultString = resultString.slice(0, -1);
         resultString = resultString + button.textContent;
 
         if ((button.textContent === '÷'  ||
              button.textContent === '×'  ||
-             button.textContent === ','  ||
-             button.textContent === '%') && 
+             button.textContent === ',') && 
             (resultString[resultString.length - 2] === '÷' ||
              resultString[resultString.length - 2] === '×' ||
              resultString[resultString.length - 2] === '-' ||
              resultString[resultString.length - 2] === '+' ||
-             resultString[resultString.length - 2] === ',' ||
-             resultString[resultString.length - 2] === '%' )) {
+             resultString[resultString.length - 2] === ',' )) {
 
             resultString = resultString.slice(0, -1);
 
@@ -93,6 +90,28 @@ function showWhatAreClicked(button) {
         resultForSpam(resultString);
 
     }
+
+    else if (button.textContent === ')' &&
+             (resultString[resultString.length - 1] === '÷' ||
+              resultString[resultString.length - 1] === '×' ||
+              resultString[resultString.length - 1] === '-' ||
+              resultString[resultString.length - 1] === '+' ||
+              resultString[resultString.length - 1] === ',' ||
+              resultString[resultString.length - 1] === '(' )) { return; }
+
+    else if (button.textContent === '(' &&
+            (resultString[resultString.length - 1] === '0' ||
+             resultString[resultString.length - 1] === '1' ||
+             resultString[resultString.length - 1] === '2' ||
+             resultString[resultString.length - 1] === '3' ||
+             resultString[resultString.length - 1] === '4' ||
+             resultString[resultString.length - 1] === '5' ||
+             resultString[resultString.length - 1] === '6' ||
+             resultString[resultString.length - 1] === '7' ||
+             resultString[resultString.length - 1] === '8' ||
+             resultString[resultString.length - 1] === '9' )) { return; }
+
+    else if (isNumber && resultString[resultString.length - 1] === ')') { return; }
 
     else {
 
@@ -106,7 +125,7 @@ function showWhatAreClicked(button) {
         if (resultString === '÷' ||
             resultString === '×' ||
             resultString === ',' ||
-            resultString === '%') {
+            resultString === ')') {
             resultString = '0';
         }
 
