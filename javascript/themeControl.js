@@ -4,8 +4,8 @@ function setColors(colorScheme) {
 
     const rootStyle      = getComputedStyle(document.documentElement);
     const actualBgColor  = rootStyle.getPropertyValue('--bg');
-    const metaThemeColor = document.querySelector('meta[name="theme-color]');
-    if (metaThemeColor && atualBgColor) {
+    const metaThemeColor = document.querySelector('meta[name="theme-color"]');
+    if (metaThemeColor && actualBgColor) {
         metaThemeColor.setAttribute('content', actualBgColor);
     }
 
