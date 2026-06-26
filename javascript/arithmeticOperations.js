@@ -111,7 +111,17 @@ function showWhatAreClicked(button) {
              resultString[resultString.length - 1] === '6' ||
              resultString[resultString.length - 1] === '7' ||
              resultString[resultString.length - 1] === '8' ||
-             resultString[resultString.length - 1] === '9' )) { return; }
+             resultString[resultString.length - 1] === '9' )) { 
+        
+        if (resultString === '0') {
+            resultString = '(';
+            pResult.innerHTML = resultString;
+            resultForSpam(resultString);
+        }
+        
+        return;
+    
+    }
 
     else if (isNumber && resultString[resultString.length - 1] === ')') { return; }
 
