@@ -1,8 +1,6 @@
-const cacheName  = '1.36';
+const cacheName  = '1.37';
 const cacheFiles = [
     './index.html',
-    './styles/calculatorLayout.css',
-    './scripts/arithmeticOperations.js',
     './.well-known/assetlinks.js'
 ];
 
