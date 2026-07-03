@@ -1,86 +1,90 @@
 <!DOCTYPE html>
 <html lang="en-US">
+
 <head>
 
   <meta charset="UTF-8">
-  <meta name="theme-color"              content="#000000">
-  <meta name="viewport"                 content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#000000">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="google-site-verification" content="JHIhSJXzTWjiLvKi39hmhzdmLGLjc_2NpUtVe3mS7yc" />
 
-  <link rel="apple-touch-icon"                      href="images/favicons/180x180.png">
-  <link rel="icon" type="image/png" sizes="32x32"   href="images/favicons/32x32.png">
-  <link rel="icon" type="image/png" sizes="64x64"   href="images/favicons/64x64.png">
+  <link rel="apple-touch-icon" href="images/favicons/180x180.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="images/favicons/32x32.png">
+  <link rel="icon" type="image/png" sizes="64x64" href="images/favicons/64x64.png">
   <link rel="icon" type="image/png" sizes="192x192" href="images/favicons/192x192.png">
 
   <meta name="description" content="CALC is a free calculator. Simple, fast and easy to use.">
-  <meta name="robots"      content="index, follow">
-  <link rel="canonical"    href="https://calc.lat/">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://calc.lat/">
 
-  <meta property="og:type"        content="website">
-  <meta property="og:url"         content="https://calc.lat/">
-  <meta property="og:title"       content="CALC | Web Calculator">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://calc.lat/">
+  <meta property="og:title" content="CALC | Web Calculator">
   <meta property="og:description" content="CALC is a free calculator. Simple, fast and easy to use.">
-  <meta property="og:image"       content="https://calc.lat/images/playstore/512x512.png">
+  <meta property="og:image" content="https://calc.lat/images/playstore/512x512.png">
 
-  <meta name="twitter:card"        content="summary">
-  <meta name="twitter:url"         content="https://calc.lat/">
-  <meta name="twitter:title"       content="CALC | Web Calculator">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:url" content="https://calc.lat/">
+  <meta name="twitter:title" content="CALC | Web Calculator">
   <meta name="twitter:description" content="CALC is a free calculator. Simple, fast and easy to use.">
-  <meta name="twitter:image"       content="https://calc.lat/images/favicons/512x512.png">
+  <meta name="twitter:image" content="https://calc.lat/images/favicons/512x512.png">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap"
+    rel="stylesheet">
 
   <style>
+    /* SCHEME OF COLORS */
 
-/* SCHEME OF COLORS */
+    :root {
+      --bg: #FFFFFF;
+      --text: #000000;
+    }
 
-:root {
-    --bg:   #FFFFFF;
-    --text: #000000;   
-}
+    [data-theme="white"] {
+      --bg: #FFFFFF;
+      --text: #000000;
+    }
 
-[data-theme="white"] {
-    --bg:   #FFFFFF;
-    --text: #000000;
-}
+    [data-theme="black"] {
+      --bg: #000000;
+      --text: #FFFFFF;
+    }
 
-[data-theme="black"] {
-    --bg:   #000000;
-    --text: #FFFFFF;
-}
+    [data-theme="blue"] {
+      --bg: #ADD8E6;
+      --text: #000000;
+    }
 
-[data-theme="blue"] {
-    --bg:   #ADD8E6;
-    --text: #000000;
-}
+    [data-theme="green"] {
+      --bg: #90EE90;
+      --text: #000000;
+    }
 
-[data-theme="green"] {
-    --bg:   #90EE90;
-    --text: #000000;
-}
+    [data-theme="pink"] {
+      --bg: #FFB6C1;
+      --text: #000000;
+    }
 
-[data-theme="pink"] {
-    --bg:   #FFB6C1;
-    --text: #000000;
-}
-
-[data-theme="purple"] {
-    --bg:   #CBC3E3;
-    --text: #000000;
-}
+    [data-theme="purple"] {
+      --bg: #CBC3E3;
+      --text: #000000;
+    }
 
     /* MAIN STYLE*/
 
     * {
 
-      box-sizing: border-box; /* WIDTH AND HEIGHT INCLUDES PADDING AND BORDER */
-    
+      box-sizing: border-box;
+      /* WIDTH AND HEIGHT INCLUDES PADDING AND BORDER */
+
     }
 
 
-    html, body {
+    html,
+    body {
 
       font-family: "Google Sans", sans-serif;
       background-color: var(--bg);
@@ -90,7 +94,7 @@
       width: 100%;
       padding: 0;
       margin: 0;
-        
+
     }
 
     header {
@@ -103,7 +107,8 @@
 
     }
 
-    header button, header svg {
+    header button,
+    header svg {
 
       height: 100%;
       width: 100%;
@@ -115,7 +120,7 @@
       color: var(--text);
       background: none;
       border: none;
-      
+
     }
 
     button {
@@ -124,248 +129,250 @@
 
     }
 
-/* CALCULATOR */
+    /* CALCULATOR */
 
-#calculator {
+    #calculator {
 
-    background-color: var(--bg);
-    position: absolute;
-    height: 100dvh;
-    width:  100%;
+      background-color: var(--bg);
+      position: absolute;
+      height: 100dvh;
+      width: 100%;
 
-}
+    }
 
-#screen {
+    #screen {
 
-    grid-template-rows: 1fr 1fr;
-    background-color: var(--bg);
-    grid-template-columns: 1fr;
-    white-space: nowrap;
-    position: absolute;
-    text-align: right;
-    overflow-x: auto;
-    font-size: 7vh;
-    display: grid;
-    height: 25dvh;
-    width: 100%;
-    top: 30px;
+      grid-template-rows: 1fr 1fr;
+      background-color: var(--bg);
+      grid-template-columns: 1fr;
+      white-space: nowrap;
+      position: absolute;
+      text-align: right;
+      overflow-x: auto;
+      font-size: 7vh;
+      display: grid;
+      height: 25dvh;
+      width: 100%;
+      top: 30px;
 
-}
+    }
 
-#pResult, #pSpam {
+    #pResult,
+    #pSpam {
 
-    scrollbar-width: none;
-    overflow-x: auto;
-    direction: ltr;
+      scrollbar-width: none;
+      overflow-x: auto;
+      direction: ltr;
 
-}
+    }
 
-#pResult {
+    #pResult {
 
-    margin: auto 3vw 0 3vw;
+      margin: auto 3vw 0 3vw;
 
-}
+    }
 
-#pResult::-webkit-scrollbar {
+    #pResult::-webkit-scrollbar {
 
-    scrollbar-width: none;
+      scrollbar-width: none;
 
-}
+    }
 
-#pSpam {
+    #pSpam {
 
-    margin: 0 3vw 0 3vw;
-    opacity: 0.5;
+      margin: 0 3vw 0 3vw;
+      opacity: 0.5;
 
-}
+    }
 
-#pSpam::-webkit-scrollbar {
+    #pSpam::-webkit-scrollbar {
 
-    scrollbar-width: none;
+      scrollbar-width: none;
 
-}
+    }
 
-#buttons {
+    #buttons {
 
-    grid-template-columns: repeat(4, 1fr);
-    grid-template-rows: repeat(5, 1fr);
-    background-color: var(--bg);
-    height: calc(75dvh - 30px);
-    top: calc(25dvh + 30px);
-    position: absolute;
-    display: grid;
-    width: 100%;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: repeat(5, 1fr);
+      background-color: var(--bg);
+      height: calc(75dvh - 30px);
+      top: calc(25dvh + 30px);
+      position: absolute;
+      display: grid;
+      width: 100%;
 
-}
+    }
 
-.buttons {
+    .buttons {
 
-    background-color: var(--bg);
-    color: var(--text);
-    font-size: 5vh;
-    border: none;
+      background-color: var(--bg);
+      color: var(--text);
+      font-size: 5vh;
+      border: none;
 
-}
+    }
 
-/* POPUPS */
+    /* POPUPS */
 
-.popup {
+    .popup {
 
-    background-color: #FFFFFF;
-    color: #000000;
-    position: fixed; /* FIXED DON'T SCROLL WHIT THE PAGE */
-    overflow: auto;
-    display: none;
-    height: 100dvh;
-    z-index: 3;
-    width: 100%;
+      background-color: #FFFFFF;
+      color: #000000;
+      position: fixed;
+      /* FIXED DON'T SCROLL WHIT THE PAGE */
+      overflow: auto;
+      display: none;
+      height: 100dvh;
+      z-index: 3;
+      width: 100%;
 
-}
+    }
 
-.popup::-webkit-scrollbar {
+    .popup::-webkit-scrollbar {
 
-    display: none;
+      display: none;
 
-}
+    }
 
-.popup-header {
+    .popup-header {
 
-    background-color: #FFFFFF;
-    border-bottom: 1px solid;
-    position: sticky;
-    color: #000000;
-    height: 50px;
-    width: 100%;
-    left: 0;
-    top: 0;
+      background-color: #FFFFFF;
+      border-bottom: 1px solid;
+      position: sticky;
+      color: #000000;
+      height: 50px;
+      width: 100%;
+      left: 0;
+      top: 0;
 
-}
+    }
 
-.popup-header-title {
+    .popup-header-title {
 
-    width: calc(94% - 50px);
-    align-items: center;
-    position: absolute;
-    text-align: left;
-    display: flex;
-    height: 50px;
-    left: 3%;
-    top: 0;
+      width: calc(94% - 50px);
+      align-items: center;
+      position: absolute;
+      text-align: left;
+      display: flex;
+      height: 50px;
+      left: 3%;
+      top: 0;
 
-}
-.popup-header-button {
+    }
 
-    position: absolute;
-    height: 50px;
-    width: 50px;
-    right: 3%;
-    top: 0;
+    .popup-header-button {
 
-}
+      position: absolute;
+      height: 50px;
+      width: 50px;
+      right: 3%;
+      top: 0;
 
-.popup-header-button button {
+    }
 
-    text-align: center;
-    font-weight: bold;
-    background: none;
-    font-size: 35px;
-    height: 50px;
-    border: none;
-    width: 50px;
-    padding: 0px 0 5px;
-    margin: 0;
+    .popup-header-button button {
 
-}
+      text-align: center;
+      font-weight: bold;
+      background: none;
+      font-size: 35px;
+      height: 50px;
+      border: none;
+      width: 50px;
+      padding: 0px 0 5px;
+      margin: 0;
 
-.popup-content {
+    }
 
-    width:     90%;
-    max-width: 500px;
+    .popup-content {
 
-    margin: 20px auto;
+      width: 90%;
+      max-width: 500px;
 
-    text-align:    center;
+      margin: 20px auto;
 
-}
+      text-align: center;
 
-.popup-content button {
+    }
 
-    width:  90%;
-    height: 60px;
+    .popup-content button {
 
-    font-size: 3vh;
+      width: 90%;
+      height: 60px;
 
-    left: 5%;
-    margin: 5px;
+      font-size: 3vh;
 
-    background-color: #FFFFFF;
-    color:            #000000;
-    
-    border-width:  1px;
-    border-radius: 3px;
+      left: 5%;
+      margin: 5px;
 
-    cursor: pointer;
+      background-color: #FFFFFF;
+      color: #000000;
 
-}
+      border-width: 1px;
+      border-radius: 3px;
 
-.popup-content img {
+      cursor: pointer;
 
-    width:  100%;
-    height: auto;
+    }
 
-    border-radius: 5px;
+    .popup-content img {
 
-}
+      width: 100%;
+      height: auto;
 
-.popup-content p {
-    text-align: justify;
-}
+      border-radius: 5px;
 
-.colorCards {
+    }
 
-    display: grid;
-    width:   90%;
-    margin:  20px auto;
+    .popup-content p {
+      text-align: justify;
+    }
 
-    grid-template-columns: 1fr 1fr;
-    grid-template-rows:    1fr 1fr 1fr;
-    gap:                   10px;
+    .colorCards {
 
-}
+      display: grid;
+      width: 90%;
+      margin: 20px auto;
 
-.colorCard {
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr 1fr;
+      gap: 10px;
 
-    aspect-ratio: 3 / 4;
-    width:        100%;
-    height:       auto;
-    margin:       auto;
+    }
 
-    cursor: pointer;
+    .colorCard {
 
-    border:        1px solid;
-    border-radius: 3px;
+      aspect-ratio: 3 / 4;
+      width: 100%;
+      height: auto;
+      margin: auto;
 
-}
+      cursor: pointer;
 
-.color {
+      border: 1px solid;
+      border-radius: 3px;
 
-    width:  90%;
-    height: 60%;
+    }
 
-    margin: 5%;
+    .color {
 
-    border:  1px solid;
-    border-radius: 3px;
+      width: 90%;
+      height: 60%;
 
-}
+      margin: 5%;
 
-.colorCard h3 {
-    font-size: 3vh;
-}
+      border: 1px solid;
+      border-radius: 3px;
 
+    }
+
+    .colorCard h3 {
+      font-size: 3vh;
+    }
   </style>
 
-  <link rel="manifest"   href="manifest.json" />
+  <link rel="manifest" href="manifest.json" />
 
   <title>CALC | Web Calculator</title>
 
@@ -376,8 +383,8 @@
       const colorScheme = localStorage.getItem('colorScheme');
       document.documentElement.setAttribute("data-theme", colorScheme);
 
-      const rootStyle      = getComputedStyle(document.documentElement);
-      const actualBgColor  = rootStyle.getPropertyValue('--bg');
+      const rootStyle = getComputedStyle(document.documentElement);
+      const actualBgColor = rootStyle.getPropertyValue('--bg');
       const metaThemeColor = document.querySelector('meta[name="theme-color"]');
       if (metaThemeColor && actualBgColor) {
         metaThemeColor.setAttribute('content', actualBgColor);
@@ -388,18 +395,19 @@
   </script>
 
 </head>
+
 <body id="body">
 
   <header>
 
     <button class="kebab" onclick="openPopup('mainMenu', event)">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <circle cx="12" cy="5" r="2" fill="currentColor"/>
-        <circle cx="12" cy="12" r="2" fill="currentColor"/>
-        <circle cx="12" cy="19" r="2" fill="currentColor"/>
+        <circle cx="12" cy="5" r="2" fill="currentColor" />
+        <circle cx="12" cy="12" r="2" fill="currentColor" />
+        <circle cx="12" cy="19" r="2" fill="currentColor" />
       </svg>
     </button>
-    
+
   </header>
 
   <main class="content">
@@ -435,29 +443,31 @@
         <button class="buttons">,</button>
 
         <button class="buttons" id="aC">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M3 6h18"/>
-            <path d="M8 6V4h8v2"/>
-            <path d="M19 6l-1 14H6L5 6"/>
-            <path d="M10 11v6"/>
-            <path d="M14 11v6"/>
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 6h18" />
+            <path d="M8 6V4h8v2" />
+            <path d="M19 6l-1 14H6L5 6" />
+            <path d="M10 11v6" />
+            <path d="M14 11v6" />
           </svg>
         </button>
 
         <button class="buttons" id="c">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 5H10L3 12l7 7h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2z"/>
-            <path d="M12 9l6 6"/>
-            <path d="M18 9l-6 6"/>
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 5H10L3 12l7 7h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2z" />
+            <path d="M12 9l6 6" />
+            <path d="M18 9l-6 6" />
           </svg>
         </button>
 
-    </div>
+      </div>
 
   </main>
 
   <div class="popup" id="mainMenu">
-    
+
     <div class="popup-header">
 
       <div class="popup-header-title">
@@ -480,11 +490,11 @@
   </div>
 
   <div class="popup" id="mathExplanations">
-    
+
     <div class="popup-header">
 
       <div class="popup-header-title">
-        <h2>Math</h2>      
+        <h2>Math</h2>
       </div>
 
       <div class="popup-header-button">
@@ -496,36 +506,37 @@
     <div class="popup-content">
 
       <h3>What's is Mathematics?</h3>
-      
-      <p>"Mathematics is the abstract study of quantity, structure, space, and change. 
-         It acts as a universal language and tool, using logical reasoning, patterns, 
-         and symbols to model and solve problems in science, technology, and everyday life."
+
+      <p>"Mathematics is the abstract study of quantity, structure, space, and change.
+        It acts as a universal language and tool, using logical reasoning, patterns,
+        and symbols to model and solve problems in science, technology, and everyday life."
         (<a href="https://maa.org/math-values/what-is-mathematics/">MAA</a>)</p>
 
       <h3>The Four Pillars of Mathematics</h3>
-        
+
       <p>Mathematics is broadly divided into several core branches:<br></p>
-      <p><b>Arithmetic & Number Theory:</b> The foundational study of numbers 
+      <p><b>Arithmetic & Number Theory:</b> The foundational study of numbers
         (like addition and multiplication) and their properties.</p>
-      <p><b>Algebra:</b> The study of structure and variables, allowing us 
+      <p><b>Algebra:</b> The study of structure and variables, allowing us
         to generalize relationships and solve unknown quantities through equations.</p>
-      <p><b>Geometry & Topology:</b> The study of space, shapes, sizes, 
+      <p><b>Geometry & Topology:</b> The study of space, shapes, sizes,
         and relative positions of objects.</p>
-      <p><b>Calculus & Analysis:</b> The study of change and motion, encompassing rates, 
+      <p><b>Calculus & Analysis:</b> The study of change and motion, encompassing rates,
         limits, and how things accumulate over time.</p>
 
       <h3>Arithmetic</h3>
 
-      <p>Arithmetic is the oldest and most fundamental branch of mathematics, 
-        focusing on the study of numbers and the basic operations performed with them. 
-        It serves as the foundation for almost all other areas of math and is used daily 
+      <p>Arithmetic is the oldest and most fundamental branch of mathematics,
+        focusing on the study of numbers and the basic operations performed with them.
+        It serves as the foundation for almost all other areas of math and is used daily
         around the world.</p>
 
       <p>Arithmetic is structured around four primary operations:<br></p>
       <p><b>Addition (+):</b> Combines quantities to find a total.</p>
       <p><b>Subtraction (−):</b> Finds the difference between quantities or removes a part from a whole.</p>
       <p><b>Multiplication (×):</b> Functions as repeated addition of the same number a specific number of times.</p>
-      <p><b>Division (÷):</b> Splits a quantity into equal parts or finds how many times one number fits into another.</p>
+      <p><b>Division (÷):</b> Splits a quantity into equal parts or finds how many times one number fits into another.
+      </p>
 
       <p>To perform these operations, arithmetic utilizes different categories of numbers:<br></p>
       <p><b>Natural Numbers:</b> Whole, positive counting numbers (0, 1, 2, 3...).</p>
@@ -541,7 +552,7 @@
     <div class="popup-header">
 
       <div class="popup-header-title">
-        <h2>Color Schemes</h2>      
+        <h2>Color Schemes</h2>
       </div>
 
       <div class="popup-header-button">
@@ -551,45 +562,45 @@
     </div>
 
     <div class="popup-content colorCards">
-      
+
       <div class="colorCard" onclick="setColors('white')">
         <div class="color" style="background-color: #FFFFFF;"></div>
         <h3>White</h3>
       </div>
-      
+
       <div class="colorCard" onclick="setColors('black')">
         <div class="color" style="background-color: #000000;"></div>
         <h3>Black</h3>
       </div>
-      
+
       <div class="colorCard" onclick="setColors('blue')">
         <div class="color" style="background-color: #ADD8E6;"></div>
         <h3>Light-Blue</h3>
       </div>
-      
+
       <div class="colorCard" onclick="setColors('green')">
         <div class="color" style="background-color: #90EE90;"></div>
         <h3>Light-Green</h3>
       </div>
-      
+
       <div class="colorCard" onclick="setColors('pink')">
         <div class="color" style="background-color: #FFB6C1;"></div>
         <h3>Light-Pink</h3>
       </div>
-      
+
       <div class="colorCard" onclick="setColors('purple')">
         <div class="color" style="background-color: #CBC3E3;"></div>
         <h3>Light-Purple</h3>
       </div>
-      
+
     </div>
 
   </div>
-  
+
   <script>
 
     if ('serviceWorker' in navigator) {
-      
+
       const promise = navigator.serviceWorker.register('serviceWorker.js');
 
       promise.then((registration) => {
@@ -599,305 +610,310 @@
       promise.catch((error) => {
         console.log('Service Worker error:', error);
       });
-    
+
     };
 
-// SCHEME OF COLORS
+    // SCHEME OF COLORS
 
-function setColors(colorScheme) {
+    function setColors(colorScheme) {
 
-    document.documentElement.setAttribute("data-theme", colorScheme);
+      document.documentElement.setAttribute("data-theme", colorScheme);
 
-    const rootStyle      = getComputedStyle(document.documentElement);
-    const actualBgColor  = rootStyle.getPropertyValue('--bg');
-    const metaThemeColor = document.querySelector('meta[name="theme-color"]');
-    if (metaThemeColor && actualBgColor) {
+      const rootStyle = getComputedStyle(document.documentElement);
+      const actualBgColor = rootStyle.getPropertyValue('--bg');
+      const metaThemeColor = document.querySelector('meta[name="theme-color"]');
+      if (metaThemeColor && actualBgColor) {
         metaThemeColor.setAttribute('content', actualBgColor);
+      }
+
+      localStorage.setItem('colorScheme', colorScheme);
+      closePopup();
+
     }
 
-    localStorage.setItem('colorScheme', colorScheme);
-    closePopup();
+    // BUTTONS
 
-}
+    document.addEventListener('keydown', function pressedButton(event) {
 
-// BUTTONS
-
-document.addEventListener('keydown', function pressedButton(event) {
-
-    if (event.key === 'Enter') {
+      if (event.key === 'Enter') {
         showWhatAreClicked(document.getElementById('bEq'));
         return;
-    }
+      }
 
-    if (event.key === 'Delete' || event.key === 'Escape') {
+      if (event.key === 'Delete' || event.key === 'Escape') {
         showWhatAreClicked(document.getElementById('aC'));
         return;
-    }
+      }
 
-    if (event.key === 'Backspace') {
+      if (event.key === 'Backspace') {
         showWhatAreClicked(document.getElementById('c'));
         return;
-    }
+      }
 
-    if (event.key === '/') {
+      if (event.key === '/') {
         showWhatAreClicked(document.getElementById('divide'));
         return;
-    }
+      }
 
-    if (event.key === '*' || event.key === 'x' || event.key === 'X') {
+      if (event.key === '*' || event.key === 'x' || event.key === 'X') {
         showWhatAreClicked(document.getElementById('mul'));
         return;
-    }
+      }
 
-    document.querySelectorAll('.buttons').forEach((key) => {
+      document.querySelectorAll('.buttons').forEach((key) => {
         if (event.key === key.textContent) {
-            showWhatAreClicked(key);
+          showWhatAreClicked(key);
         }
+      })
+
+    });
+
+    // ARITHMETIC OPERATIONS
+
+    const pResult = document.getElementById('pResult');
+    const divide = document.getElementById('divide');
+    const pSpam = document.getElementById('pSpam');
+    const mul = document.getElementById('mul');
+    const bEq = document.getElementById('bEq').textContent;
+    const aC = document.getElementById('aC').textContent;
+    const c = document.getElementById('c').textContent;
+
+    let resultConfirmation = false;
+    let resultString;
+
+    function resultCleaner() {
+
+      resultString = '0';
+      spamString = '';
+      pResult.innerHTML = resultString;
+      pSpam.innerHTML = spamString;
+
+    } // HELPER TO CLEAN THE RESULT AND SPAM
+
+    resultCleaner();
+
+    document.querySelectorAll('.buttons').forEach((itm) => {
+      itm.addEventListener('click', () => showWhatAreClicked(itm));
     })
 
-});
+    function showWhatAreClicked(button) {
 
-// ARITHMETIC OPERATIONS
+      const isNumber = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'].includes(button.textContent);
+      const isOperator = ['÷', '×', ',', '-', '+'].includes(button.textContent);
 
-const pResult = document.getElementById('pResult');
-const divide  = document.getElementById('divide');
-const pSpam   = document.getElementById('pSpam');
-const mul     = document.getElementById('mul');
-const bEq     = document.getElementById('bEq').textContent;
-const aC      = document.getElementById('aC').textContent;
-const c       = document.getElementById('c').textContent;
-
-let resultConfirmation = false;
-
-let resultString  = '0';
-pResult.innerHTML = resultString;
-
-document.querySelectorAll('.buttons').forEach((itm) => {
-    itm.addEventListener('click', () => showWhatAreClicked(itm));
-})
-
-function showWhatAreClicked(button) {
-
-    const isNumber = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'].includes(button.textContent);
-    const isOperator = ['÷', '×', ',', '-', '+'].includes(button.textContent);
-
-    if (resultConfirmation) {
+      if (resultConfirmation) {
 
         if (isOperator) {
-            resultConfirmation = false;
+          resultConfirmation = false;
         }
 
         if (!isOperator) {
-            resultString       = '';
-            resultConfirmation = false;
+          resultConfirmation = false;
+          resultCleaner();
         }
-        
-    }
 
-    if (button.textContent === bEq) {
+      }
+
+      if (button.textContent === bEq) {
         resultString = resultString.replaceAll('×', '*').replaceAll(',', '.').replaceAll('÷', '/');
         arithmeticOperations(resultString);
-    }
-    
-    else if (button.textContent === c) {
+      }
+
+      else if (button.textContent === c) {
         resultString = resultString.slice(0, -1);
         if (resultString === '') {
-            resultString = '0';
+          resultCleaner();
+          return;
         }
         pResult.innerHTML = resultString;
+        pSpam.innerHTML = spamString;
         resultForSpam(resultString);
-    }
-    
-    else if (button.textContent === aC) {
-        resultString = '0';
-        pResult.innerHTML = resultString;
-        resultForSpam(resultString);
-    }
+      }
 
-    else if ((button.textContent === '-'  ||
-              button.textContent === '+') &&
-             (resultString[resultString.length - 1] === '-' ||
-              resultString[resultString.length - 1] === '+' )) {
+      else if (button.textContent === aC) {
+        resultCleaner();
+      }
+
+      else if ((button.textContent === '-' ||
+        button.textContent === '+') &&
+        (resultString[resultString.length - 1] === '-' ||
+          resultString[resultString.length - 1] === '+')) {
         resultString = resultString.slice(0, -1);
         resultString = resultString + button.textContent;
         pResult.innerHTML = resultString;
         resultForSpam(resultString);
-    }
+      }
 
-    else if ((button.textContent === '÷'  ||
-              button.textContent === '×'  ||
-              button.textContent === ',') && 
-             (resultString[resultString.length - 1] === '÷' ||
-              resultString[resultString.length - 1] === '×' ||
-              resultString[resultString.length - 1] === '-' ||
-              resultString[resultString.length - 1] === '+' ||
-              resultString[resultString.length - 1] === ',' )) {
+      else if ((button.textContent === '÷' ||
+        button.textContent === '×' ||
+        button.textContent === ',') &&
+        (resultString[resultString.length - 1] === '÷' ||
+          resultString[resultString.length - 1] === '×' ||
+          resultString[resultString.length - 1] === '-' ||
+          resultString[resultString.length - 1] === '+' ||
+          resultString[resultString.length - 1] === ',')) {
 
         resultString = resultString.slice(0, -1);
         resultString = resultString + button.textContent;
 
-        if ((button.textContent === '÷'  ||
-             button.textContent === '×'  ||
-             button.textContent === ',') && 
-            (resultString[resultString.length - 2] === '÷' ||
-             resultString[resultString.length - 2] === '×' ||
-             resultString[resultString.length - 2] === '-' ||
-             resultString[resultString.length - 2] === '+' ||
-             resultString[resultString.length - 2] === ',' )) {
+        if ((button.textContent === '÷' ||
+          button.textContent === '×' ||
+          button.textContent === ',') &&
+          (resultString[resultString.length - 2] === '÷' ||
+            resultString[resultString.length - 2] === '×' ||
+            resultString[resultString.length - 2] === '-' ||
+            resultString[resultString.length - 2] === '+' ||
+            resultString[resultString.length - 2] === ',')) {
 
-            resultString = resultString.slice(0, -1);
+          resultString = resultString.slice(0, -1);
 
         }
 
         pResult.innerHTML = resultString;
         resultForSpam(resultString);
 
-    }
+      }
 
-    else if (button.textContent === ')' &&
-             (resultString[resultString.length - 1] === '÷' ||
-              resultString[resultString.length - 1] === '×' ||
-              resultString[resultString.length - 1] === '-' ||
-              resultString[resultString.length - 1] === '+' ||
-              resultString[resultString.length - 1] === ',' ||
-              resultString[resultString.length - 1] === '(' )) { return; }
+      else if (button.textContent === ')' &&
+        (resultString[resultString.length - 1] === '÷' ||
+          resultString[resultString.length - 1] === '×' ||
+          resultString[resultString.length - 1] === '-' ||
+          resultString[resultString.length - 1] === '+' ||
+          resultString[resultString.length - 1] === ',' ||
+          resultString[resultString.length - 1] === '(')) { return; }
 
-    else if (button.textContent === '(' &&
-            (resultString[resultString.length - 1] === '0' ||
-             resultString[resultString.length - 1] === '1' ||
-             resultString[resultString.length - 1] === '2' ||
-             resultString[resultString.length - 1] === '3' ||
-             resultString[resultString.length - 1] === '4' ||
-             resultString[resultString.length - 1] === '5' ||
-             resultString[resultString.length - 1] === '6' ||
-             resultString[resultString.length - 1] === '7' ||
-             resultString[resultString.length - 1] === '8' ||
-             resultString[resultString.length - 1] === '9' )) { 
-        
+      else if (button.textContent === '(' &&
+        (resultString[resultString.length - 1] === '0' ||
+          resultString[resultString.length - 1] === '1' ||
+          resultString[resultString.length - 1] === '2' ||
+          resultString[resultString.length - 1] === '3' ||
+          resultString[resultString.length - 1] === '4' ||
+          resultString[resultString.length - 1] === '5' ||
+          resultString[resultString.length - 1] === '6' ||
+          resultString[resultString.length - 1] === '7' ||
+          resultString[resultString.length - 1] === '8' ||
+          resultString[resultString.length - 1] === '9')) {
+
         if (resultString === '0') {
-            resultString = '(';
-            pResult.innerHTML = resultString;
-            resultForSpam(resultString);
+          resultString = '(';
+          pResult.innerHTML = resultString;
+          resultForSpam(resultString);
         }
-        
+
         return;
-    
-    }
 
-    else if (isNumber && resultString[resultString.length - 1] === ')') { return; }
+      }
 
-    else {
+      else if (isNumber && resultString[resultString.length - 1] === ')') { return; }
+
+      else {
 
         if (resultString === '0') {
-            resultString = '';
+          resultString = '';
         }
 
         resultString = resultString + button.textContent;
 
 
         if (resultString === '÷' ||
-            resultString === '×' ||
-            resultString === ',' ||
-            resultString === ')') {
-            resultString = '0';
+          resultString === '×' ||
+          resultString === ',' ||
+          resultString === ')') {
+          resultString = '0';
         }
 
         pResult.innerHTML = resultString;
         resultForSpam(resultString);
 
-    }
-    
-}
+      }
 
-function arithmeticOperations(equation) {
-
-    resultString       = Function(`"use strict"; return (${equation})`)();
-    resultString       = resultString.toString();
-    pSpam.innerHTML    = '';
-    resultString       = resultString.replaceAll('.', ',');
-    pResult.innerHTML  = resultString;
-    resultConfirmation = true;
-
-}
-
-function resultForSpam(equation) {
-
-    let spamString = '';
-
-    spamString = equation.replaceAll('×', '*').replaceAll(',', '.').replaceAll('÷', '/');
-    spamString = Function(`"use strict"; return (${spamString})`)();
-    spamString = spamString.toString();
-
-    if (spamString === '0') {
-        spamString = '';
     }
 
-    spamString      = spamString.replaceAll('.', ',');
-    pSpam.innerHTML = spamString;
+    function arithmeticOperations(equation) {
 
-}
+      resultString = Function(`"use strict"; return (${equation})`)();
+      resultString = resultString.toString();
+      pSpam.innerHTML = '';
+      resultString = resultString.replaceAll('.', ',');
+      pResult.innerHTML = resultString;
+      resultConfirmation = true;
 
-// POPUPS
+    }
 
-const mainMenu = document.getElementById('mainMenu');
-const colorCards = document.getElementById('colorCards');
-const mathExplanations = document.getElementById('mathExplanations');
+    function resultForSpam(equation) {
 
-function openPopup(popupId, event) {
+      let spamString = '';
 
-    event.stopPropagation();
+      spamString = equation.replaceAll('×', '*').replaceAll(',', '.').replaceAll('÷', '/');
+      spamString = Function(`"use strict"; return (${spamString})`)();
+      spamString = spamString.toString();
+      spamString = spamString.replaceAll('.', ',');
+      pSpam.innerHTML = spamString;
 
-    if (popupId === 'mainMenu') {
+    }
+
+    // POPUPS
+
+    const mainMenu = document.getElementById('mainMenu');
+    const colorCards = document.getElementById('colorCards');
+    const mathExplanations = document.getElementById('mathExplanations');
+
+    function openPopup(popupId, event) {
+
+      event.stopPropagation();
+
+      if (popupId === 'mainMenu') {
 
         if (mainMenu.style.display === 'block') {
-            closePopup();
+          closePopup();
         }
 
         else {
-            mainMenu.style.display = 'block';
+          mainMenu.style.display = 'block';
         }
 
-    }
+      }
 
-    else if (popupId === 'mathExplanations') {
+      else if (popupId === 'mathExplanations') {
         mathExplanations.style.display = 'block';
-    }
+      }
 
-    else if (popupId === 'colorCards') {
+      else if (popupId === 'colorCards') {
         colorCards.style.display = 'block';
+      }
+
     }
 
-}
+    function closePopup() {
 
-function closePopup() {
+      const isOpen = mainMenu.style.display === 'block' ||
+        colorCards.style.display === 'block' ||
+        mathExplanations.style.display === 'block';
 
-    const isOpen = mainMenu.style.display         === 'block' ||
-                   colorCards.style.display       === 'block' ||
-                   mathExplanations.style.display === 'block';
-
-    if (isOpen) {
+      if (isOpen) {
         mathExplanations.style.display = 'none';
         colorCards.style.display = 'none';
         mainMenu.style.display = 'none';
+      }
+
     }
 
-}
+    document.addEventListener('click', (event) => {
 
-document.addEventListener('click', (event) => {
+      const clickingInMainMenu = mainMenu.contains(event.target);
+      const clickingInColorCards = colorCards.contains(event.target);
+      const clickingInMathExplanations = mathExplanations.contains(event.target);
 
-    const clickingInMainMenu         = mainMenu.contains(event.target);
-    const clickingInColorCards       = colorCards.contains(event.target);
-    const clickingInMathExplanations = mathExplanations.contains(event.target);
-
-    if (!clickingInMainMenu &&
+      if (!clickingInMainMenu &&
         !clickingInColorCards &&
         !clickingInMathExplanations) {
-            closePopup();
-    }
+        closePopup();
+      }
 
-})
+    })
 
   </script>
 
 </body>
+
 </html>
