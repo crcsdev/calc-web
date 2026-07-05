@@ -428,7 +428,7 @@
         <button class="buttons">3</button>
         <button class="buttons" id="bEq">=</button>
         <button class="buttons">0</button>
-        <button class="buttons">,</button>
+        <button class="buttons">.</button>
 
         <button class="buttons" id="aC">
           <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
@@ -619,44 +619,7 @@
 
     }
 
-    // BUTTONS
-
-    document.addEventListener('keydown', function pressedButton(event) {
-
-      if (event.key === 'Enter') {
-        showWhatAreClicked(document.getElementById('bEq'));
-        return;
-      }
-
-      if (event.key === 'Delete' || event.key === 'Escape') {
-        showWhatAreClicked(document.getElementById('aC'));
-        return;
-      }
-
-      if (event.key === 'Backspace') {
-        showWhatAreClicked(document.getElementById('c'));
-        return;
-      }
-
-      if (event.key === '/') {
-        showWhatAreClicked(document.getElementById('divide'));
-        return;
-      }
-
-      if (event.key === '*' || event.key === 'x' || event.key === 'X') {
-        showWhatAreClicked(document.getElementById('mul'));
-        return;
-      }
-
-      document.querySelectorAll('.buttons').forEach((key) => {
-        if (event.key === key.textContent) {
-          showWhatAreClicked(key);
-        }
-      })
-
-    });
-
-    // ARITHMETIC OPERATIONS
+    // Calculator LOGIC
 
     const pResult = document.getElementById('pResult');
     const divide = document.getElementById('divide');
@@ -670,113 +633,119 @@
     let resultString;
 
     function resultCleaner() {
-
       resultString = '0';
       spamString = '';
       pResult.innerHTML = resultString;
       pSpam.innerHTML = spamString;
-
     } // HELPER TO CLEAN THE RESULT AND SPAM
 
     resultCleaner();
 
+    function formatExpression(expression) {
+      return expression
+        .replace(/\*/g, "×")
+        .replace(/\//g, "÷")
+        .replace(/\d+(?:\.\d*)?/g, match => {
+          if (match.endsWith(".")) {
+            return Number(match.slice(0, -1)).toLocaleString(undefined)
+              + (1.1).toLocaleString(undefined).replace(/\d/g, "")[0];
+          }
+          return Number(match).toLocaleString(undefined);
+        });
+    } // HELPER TO FORMAT EXPRESSIONS
+
     document.querySelectorAll('.buttons').forEach((itm) => {
-      itm.addEventListener('click', () => showWhatAreClicked(itm));
+      itm.addEventListener('click', () => {
+        if (itm.textContent === "÷") {
+          showWhatAreClicked("/");
+        }
+        else if (itm.textContent === "×") {
+          showWhatAreClicked("*");
+        }
+        else { showWhatAreClicked(itm.textContent); }
+      });
     })
 
     function showWhatAreClicked(button) {
 
-      const isNumber = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'].includes(button.textContent);
-      const isOperator = ['÷', '×', ',', '-', '+'].includes(button.textContent);
+      const isNumber = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'].includes(button);
+      const isOperator = ['/', '*', '.', '-', '+'].includes(button);
 
       if (resultConfirmation) {
-
         if (isOperator) {
           resultConfirmation = false;
         }
-
         if (!isOperator) {
           resultConfirmation = false;
           resultCleaner();
         }
-
       }
 
-      if (button.textContent === bEq) {
-
-        if (resultString === "2026") {
+      if (button === bEq) {
+        if (resultString === "0") {
           openPopup('mainMenu', event);
-          resultCleaner();
           return;
         }
-        resultString = resultString.replaceAll('×', '*').replaceAll(',', '.').replaceAll('÷', '/');
         arithmeticOperations(resultString);
       }
 
-      else if (button.textContent === c) {
+      else if (button === c) {
         resultString = resultString.slice(0, -1);
         if (resultString === '') {
           resultCleaner();
           return;
         }
-        pResult.innerHTML = resultString;
-        pSpam.innerHTML = spamString;
+        pResult.innerHTML = formatExpression(resultString);
         resultForSpam(resultString);
       }
 
-      else if (button.textContent === aC) {
+      else if (button === aC) {
         resultCleaner();
       }
 
-      else if ((button.textContent === '-' ||
-        button.textContent === '+') &&
+      else if ((button === '-' ||
+        button === '+') &&
         (resultString[resultString.length - 1] === '-' ||
           resultString[resultString.length - 1] === '+')) {
         resultString = resultString.slice(0, -1);
-        resultString = resultString + button.textContent;
-        pResult.innerHTML = resultString;
+        resultString = resultString + button;
+        pResult.innerHTML = formatExpression(resultString);
         resultForSpam(resultString);
       }
 
-      else if ((button.textContent === '÷' ||
-        button.textContent === '×' ||
-        button.textContent === ',') &&
+      else if ((button === '÷' ||
+        button === '×' ||
+        button === '.') &&
         (resultString[resultString.length - 1] === '÷' ||
           resultString[resultString.length - 1] === '×' ||
           resultString[resultString.length - 1] === '-' ||
           resultString[resultString.length - 1] === '+' ||
-          resultString[resultString.length - 1] === ',')) {
-
+          resultString[resultString.length - 1] === '.')) {
         resultString = resultString.slice(0, -1);
-        resultString = resultString + button.textContent;
-
-        if ((button.textContent === '÷' ||
-          button.textContent === '×' ||
-          button.textContent === ',') &&
+        resultString = resultString + button;
+        if ((button === '÷' ||
+          button === '×' ||
+          button === '.') &&
           (resultString[resultString.length - 2] === '÷' ||
             resultString[resultString.length - 2] === '×' ||
             resultString[resultString.length - 2] === '-' ||
             resultString[resultString.length - 2] === '+' ||
-            resultString[resultString.length - 2] === ',')) {
-
+            resultString[resultString.length - 2] === '.')) {
           resultString = resultString.slice(0, -1);
-
         }
-
-        pResult.innerHTML = resultString;
+        pResult.innerHTML = formatExpression(resultString);
         resultForSpam(resultString);
-
       }
 
-      else if (button.textContent === ')' &&
+      else if (button === ')' &&
         (resultString[resultString.length - 1] === '÷' ||
           resultString[resultString.length - 1] === '×' ||
           resultString[resultString.length - 1] === '-' ||
           resultString[resultString.length - 1] === '+' ||
-          resultString[resultString.length - 1] === ',' ||
+          resultString[resultString.length - 1] === '.' ||
           resultString[resultString.length - 1] === '(')) { return; }
 
-      else if (button.textContent === '(' &&
+      else if (button === '(' &&
         (resultString[resultString.length - 1] === '0' ||
           resultString[resultString.length - 1] === '1' ||
           resultString[resultString.length - 1] === '2' ||
@@ -787,64 +756,81 @@
           resultString[resultString.length - 1] === '7' ||
           resultString[resultString.length - 1] === '8' ||
           resultString[resultString.length - 1] === '9')) {
-
         if (resultString === '0') {
           resultString = '(';
-          pResult.innerHTML = resultString;
+          pResult.innerHTML = formatExpression(resultString);
           resultForSpam(resultString);
+          return;
         }
-
-        return;
-
       }
 
       else if (isNumber && resultString[resultString.length - 1] === ')') { return; }
 
       else {
-
         if (resultString === '0') {
           resultString = '';
         }
-
-        resultString = resultString + button.textContent;
-
-
+        resultString = resultString + button;
         if (resultString === '÷' ||
           resultString === '×' ||
-          resultString === ',' ||
+          resultString === '.' ||
           resultString === ')') {
           resultString = '0';
         }
-
-        pResult.innerHTML = resultString;
+        pResult.innerHTML = formatExpression(resultString);
         resultForSpam(resultString);
-
       }
 
     }
 
     function arithmeticOperations(equation) {
-
       resultString = Function(`"use strict"; return (${equation})`)();
       resultString = resultString.toString();
       pSpam.innerHTML = '';
-      resultString = resultString.replaceAll('.', ',');
-      pResult.innerHTML = resultString;
+      pResult.innerHTML = formatExpression(resultString);
       resultConfirmation = true;
-
     }
 
     function resultForSpam(equation) {
-
       let spamString = '';
-
-      spamString = equation.replaceAll('×', '*').replaceAll(',', '.').replaceAll('÷', '/');
-      spamString = Function(`"use strict"; return (${spamString})`)();
+      spamString = Function(`"use strict"; return (${equation})`)();
       spamString = spamString.toString();
-      spamString = spamString.replaceAll('.', ',');
-      pSpam.innerHTML = spamString;
-
+      pSpam.innerHTML = formatExpression(spamString);
     }
+
+    // Keyboard LOGIC
+
+    document.addEventListener('keydown', function pressedButton(event) {
+      if (event.key === 'Enter') {
+        showWhatAreClicked(bEq);
+        return;
+      }
+      if (event.key === 'Delete' || event.key === 'Escape') {
+        showWhatAreClicked(aC);
+        return;
+      }
+      if (event.key === 'Backspace') {
+        showWhatAreClicked(c);
+        return;
+      }
+      if (event.key === '/') {
+        showWhatAreClicked('/');
+        return;
+      }
+      if (event.key === '*' || event.key === 'x' || event.key === 'X') {
+        showWhatAreClicked('*');
+        return;
+      }
+      if (event.key === '.' || event.key === ',') {
+        showWhatAreClicked('.');
+        return;
+      }
+      document.querySelectorAll('.buttons').forEach((key) => {
+        if (event.key === key.textContent) {
+          showWhatAreClicked(key.textContent);
+        }
+      })
+    });
 
     // POPUPS
 
