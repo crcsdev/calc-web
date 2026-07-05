@@ -641,7 +641,7 @@
 
     resultCleaner();
 
-    function formatNumericString(str, locale = navigator.language) {
+    function formatExpression(str, locale = navigator.language) {
       const [integer, fraction = ""] = str.split(".");
       const formattedInteger = BigInt(integer).toLocaleString(locale);
       if (str.endsWith(".")) {
