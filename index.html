@@ -153,7 +153,7 @@
       display: grid;
       height: 25dvh;
       width: 100%;
-      top: 30px;
+      top: 0;
 
     }
 
@@ -196,11 +196,11 @@
       grid-template-columns: repeat(4, 1fr);
       grid-template-rows: repeat(5, 1fr);
       background-color: var(--bg);
-      height: calc(75dvh - 30px);
-      top: calc(25dvh + 30px);
       position: absolute;
       display: grid;
+      height: 75dvh;
       width: 100%;
+      top: 25dvh;
 
     }
 
@@ -397,18 +397,6 @@
 </head>
 
 <body id="body">
-
-  <header>
-
-    <button class="kebab" onclick="openPopup('mainMenu', event)">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <circle cx="12" cy="5" r="2" fill="currentColor" />
-        <circle cx="12" cy="12" r="2" fill="currentColor" />
-        <circle cx="12" cy="19" r="2" fill="currentColor" />
-      </svg>
-    </button>
-
-  </header>
 
   <main class="content">
 
@@ -715,6 +703,12 @@
       }
 
       if (button.textContent === bEq) {
+
+        if (resultString = "2026") {
+          resultCleaner();
+          openPopup('mainMenu', event);
+          return;
+        }
         resultString = resultString.replaceAll('×', '*').replaceAll(',', '.').replaceAll('÷', '/');
         arithmeticOperations(resultString);
       }
