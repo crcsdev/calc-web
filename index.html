@@ -704,9 +704,9 @@
 
       if (button.textContent === bEq) {
 
-        if (resultString = "2026") {
-          resultCleaner();
+        if (resultString === "2026") {
           openPopup('mainMenu', event);
+          resultCleaner();
           return;
         }
         resultString = resultString.replaceAll('×', '*').replaceAll(',', '.').replaceAll('÷', '/');
