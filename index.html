@@ -641,17 +641,17 @@
 
     resultCleaner();
 
-    function formatNumericString(str, locale = navigator.language) {
-      const [integer, fraction = ""] = str.split(".");
-      const formattedInteger = BigInt(integer).toLocaleString(locale);
-      if (str.endsWith(".")) {
-        return formattedInteger + (1.1).toLocaleString(locale).match(/\D/)[0];
-      }
-      if (fraction) {
-        const decimalSeparator = (1.1).toLocaleString(locale).match(/\D/)[0];
-        return formattedInteger + decimalSeparator + fraction;
-      }
-      return formattedInteger;
+    function formatExpression(expression) {
+      return expression
+        .replace(/\*/g, "×")
+        .replace(/\//g, "÷")
+        .replace(/\d+(?:\.\d*)?/g, match => {
+          if (match.endsWith(".")) {
+            return Number(match.slice(0, -1)).toLocaleString(undefined)
+              + (1.1).toLocaleString(undefined).replace(/\d/g, "")[0];
+          }
+          return Number(match).toLocaleString(undefined);
+        });
     } // HELPER TO FORMAT EXPRESSIONS
 
     document.querySelectorAll('.buttons').forEach((itm) => {
