@@ -715,21 +715,21 @@
         resultForSpam(resultString);
       }
 
-      else if ((button === '÷' ||
-        button === '×' ||
+      else if ((button === '/' ||
+        button === '*' ||
         button === '.') &&
-        (resultString[resultString.length - 1] === '÷' ||
-          resultString[resultString.length - 1] === '×' ||
+        (resultString[resultString.length - 1] === '/' ||
+          resultString[resultString.length - 1] === '*' ||
           resultString[resultString.length - 1] === '-' ||
           resultString[resultString.length - 1] === '+' ||
           resultString[resultString.length - 1] === '.')) {
         resultString = resultString.slice(0, -1);
         resultString = resultString + button;
-        if ((button === '÷' ||
-          button === '×' ||
+        if ((button === '/' ||
+          button === '*' ||
           button === '.') &&
-          (resultString[resultString.length - 2] === '÷' ||
-            resultString[resultString.length - 2] === '×' ||
+          (resultString[resultString.length - 2] === '/' ||
+            resultString[resultString.length - 2] === '*' ||
             resultString[resultString.length - 2] === '-' ||
             resultString[resultString.length - 2] === '+' ||
             resultString[resultString.length - 2] === '.')) {
@@ -740,8 +740,8 @@
       }
 
       else if (button === ')' &&
-        (resultString[resultString.length - 1] === '÷' ||
-          resultString[resultString.length - 1] === '×' ||
+        (resultString[resultString.length - 1] === '/' ||
+          resultString[resultString.length - 1] === '*' ||
           resultString[resultString.length - 1] === '-' ||
           resultString[resultString.length - 1] === '+' ||
           resultString[resultString.length - 1] === '.' ||
@@ -773,8 +773,8 @@
           resultString = '';
         }
         resultString = resultString + button;
-        if (resultString === '÷' ||
-          resultString === '×' ||
+        if (resultString === '/' ||
+          resultString === '*' ||
           resultString === '.' ||
           resultString === ')') {
           resultString = '0';
