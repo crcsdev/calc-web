@@ -206,7 +206,8 @@
 
       background-color: #FFFFFF;
       color: #000000;
-      position: fixed; /* FIXED DON'T SCROLL WHIT THE PAGE */
+      position: fixed;
+      /* FIXED DON'T SCROLL WHIT THE PAGE */
       overflow: auto;
       display: none;
       height: 100dvh;
@@ -628,6 +629,11 @@
 
     resultCleaner();
 
+    function currentNumber() {
+      const match = resultString.match(/[^+\-*/()]+$/);
+      return match ? match[0] : "";
+    } // HELPER TO CATCH THE NUMBERS AFTER THE LAST OPERATOR
+
     function fitResult() {
       const minSize = 2;
       const maxSize = 7;
@@ -703,6 +709,24 @@
 
       else if (button === aC) {
         resultCleaner();
+      }
+
+      else if (button === ".") {
+        const number = currentNumber();
+        if (number.includes(".")) {
+          return;
+        }
+        if (
+          resultString === "0" ||
+          ['+', '-', '*', '/', '('].includes(resultString.at(-1))
+        ) {
+          resultString += "0.";
+        } else {
+          resultString += ".";
+        }
+        pResult.innerHTML = formatExpression(resultString);
+        resultForSpam(resultString);
+        return;
       }
 
       else if ((button === '-' ||
