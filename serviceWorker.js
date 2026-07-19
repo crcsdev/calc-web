@@ -1,4 +1,4 @@
-const cacheName  = '1.41.10';
+const cacheName  = '1.41.12';
 const cacheFiles = [
     './index.html',
     './.well-known/assetlinks.js'
