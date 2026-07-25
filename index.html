@@ -5,8 +5,11 @@
 
   <meta charset="UTF-8">
   <meta name="theme-color" content="#000000">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="google-site-verification" content="JHIhSJXzTWjiLvKi39hmhzdmLGLjc_2NpUtVe3mS7yc" />
+
+  <!-- viewport line to fix the iOS zoom problem -->
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 
   <link rel="apple-touch-icon" href="images/favicons/180x180.png">
   <link rel="icon" type="image/png" sizes="32x32" href="images/favicons/32x32.png">
@@ -357,6 +360,12 @@
 
     .colorCard h3 {
       font-size: 3vh;
+    }
+
+    input,
+    textarea,
+    select {
+      font-size: 16px;
     }
   </style>
 
