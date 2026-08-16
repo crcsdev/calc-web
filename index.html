@@ -278,56 +278,49 @@
 
     .popup-content {
 
-      width: 90%;
-      max-width: 500px;
-
-      margin: 20px auto;
-
       text-align: center;
+      margin: 20px auto;
+      max-width: 500px;
+      width: 90%;
 
     }
 
     .popup-content button {
 
-      width: 90%;
-      height: 60px;
-
-      font-size: 3vh;
-
-      left: 5%;
-      margin: 5px;
-
       background-color: #FFFFFF;
-      color: #000000;
-
-      border-width: 1px;
       border-radius: 3px;
-
+      border-width: 1px;
+      color: #000000;
       cursor: pointer;
+      font-size: 3vh;
+      height: 60px;
+      margin: 5px;
+      width: 90%;
+      left: 5%;
 
     }
 
     .popup-content img {
 
-      width: 100%;
-      height: auto;
-
       border-radius: 5px;
+      height: auto;
+      width: 100%;
 
     }
 
     .popup-content p {
+
       text-align: justify;
+
     }
 
     .colorCards {
 
+      grid-template-rows: 1fr 1fr 1fr;
+      grid-template-columns: 1fr 1fr;
+      margin: 20px auto;
       display: grid;
       width: 90%;
-      margin: 20px auto;
-
-      grid-template-columns: 1fr 1fr;
-      grid-template-rows: 1fr 1fr 1fr;
       gap: 10px;
 
     }
@@ -335,37 +328,37 @@
     .colorCard {
 
       aspect-ratio: 3 / 4;
-      width: 100%;
+      border-radius: 3px;
+      border: 1px solid;
+      cursor: pointer;
       height: auto;
       margin: auto;
-
-      cursor: pointer;
-
-      border: 1px solid;
-      border-radius: 3px;
+      width: 100%;
 
     }
 
     .color {
 
-      width: 90%;
-      height: 60%;
-
-      margin: 5%;
-
-      border: 1px solid;
       border-radius: 3px;
+      border: 1px solid;
+      height: 60%;
+      margin: 5%;
+      width: 90%;
 
     }
 
     .colorCard h3 {
+
       font-size: 3vh;
+
     }
 
     input,
     textarea,
     select {
+
       font-size: 16px;
+
     }
   </style>
 
@@ -379,7 +372,6 @@
 
       const colorScheme = localStorage.getItem('colorScheme');
       document.documentElement.setAttribute("data-theme", colorScheme);
-
       const rootStyle = getComputedStyle(document.documentElement);
       const actualBgColor = rootStyle.getPropertyValue('--bg');
       const metaThemeColor = document.querySelector('meta[name="theme-color"]');
@@ -400,14 +392,11 @@
     <div id="calculator">
 
       <div id="screen">
-
         <p id="pResult"></p>
         <p id="pSpam"></p>
-
       </div>
 
       <div id="buttons">
-
         <button class="buttons">(</button>
         <button class="buttons">)</button>
         <button class="buttons" id="divide">÷</button>
@@ -426,7 +415,6 @@
         <button class="buttons" id="bEq">=</button>
         <button class="buttons">0</button>
         <button class="buttons">.</button>
-
         <button class="buttons" id="aC">
           <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
             stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -437,7 +425,6 @@
             <path d="M14 11v6" />
           </svg>
         </button>
-
         <button class="buttons" id="c">
           <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
             stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -446,7 +433,6 @@
             <path d="M18 9l-6 6" />
           </svg>
         </button>
-
       </div>
 
   </main>
@@ -585,35 +571,27 @@
   <script>
 
     if ('serviceWorker' in navigator) {
-
       const promise = navigator.serviceWorker.register('serviceWorker.js');
-
       promise.then((registration) => {
         console.log('Service Worker registered:', registration);
       });
-
       promise.catch((error) => {
         console.log('Service Worker error:', error);
       });
-
     };
 
     // SCHEME OF COLORS
 
     function setColors(colorScheme) {
-
       document.documentElement.setAttribute("data-theme", colorScheme);
-
       const rootStyle = getComputedStyle(document.documentElement);
       const actualBgColor = rootStyle.getPropertyValue('--bg');
       const metaThemeColor = document.querySelector('meta[name="theme-color"]');
       if (metaThemeColor && actualBgColor) {
         metaThemeColor.setAttribute('content', actualBgColor);
       }
-
       localStorage.setItem('colorScheme', colorScheme);
       closePopup();
-
     }
 
     // Calculator LOGIC
@@ -649,10 +627,7 @@
       const maxSize = 7;
       let size = maxSize;
       pResult.style.fontSize = `${size}vh`;
-      while (
-        pResult.scrollWidth > pResult.clientWidth &&
-        size > minSize
-      ) {
+      while (pResult.scrollWidth > pResult.clientWidth && size > minSize) {
         size -= 0.2;
         pResult.style.fontSize = `${size}vh`;
       }
@@ -672,42 +647,72 @@
         });
     } // HELPER TO FORMAT EXPRESSIONS
 
+    let lastOperatorAndOperand = '';
+    function getLastOperatorAndOperand(expression) {
+      // Regex Breakdown:
+      // ([\+\-\*\/\÷\×])  -> Capture group 1: Matches the last operator
+      // \s*               -> Optional spaces
+      // (-?\d+(?:\.\d+)?) -> Capture group 2: Matches the last number (handles decimals and negative signs)
+      // \s*$              -> Optional trailing spaces at the end of string
+      const regex = /([\+\-\*\/\÷\×])\s*(-?\d+(?:\.\d+)?)\s*$/;
+      const match = expression.match(regex);
+      if (match) {
+        lastOperatorAndOperand = match[1] + match[2];
+      };
+      return;
+    }
+
+    let resolvedExpression = '';
+    function arithmeticOperations(expression) {
+      resultString = Function(`"use strict"; return (${expression})`)();
+      resultString = resolvedExpression = resultString.toString();
+      pSpam.innerHTML = '';
+      pResult.innerHTML = formatExpression(resultString);
+      resultConfirmation = true;
+    }
+
+    function resultForSpam(expression) {
+      let spamString = '';
+      spamString = Function(`"use strict"; return (${expression})`)();
+      spamString = spamString.toString();
+      pSpam.innerHTML = formatExpression(spamString);
+    }
+
     document.querySelectorAll('.buttons').forEach((itm) => {
       itm.addEventListener('click', () => {
         if (itm.textContent === "÷") {
           showWhatAreClicked("/");
-        }
-        else if (itm.textContent === "×") {
+        } else if (itm.textContent === "×") {
           showWhatAreClicked("*");
-        }
-        else { showWhatAreClicked(itm.textContent); }
+        } else { showWhatAreClicked(itm.textContent); }
       });
     })
 
     function showWhatAreClicked(button) {
-
       const isNumber = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'].includes(button);
       const isOperator = ['/', '*', '.', '-', '+'].includes(button);
-
       if (resultConfirmation) {
         if (isOperator) {
           resultConfirmation = false;
         }
-        if (!isOperator) {
+        if (!isOperator && button !== bEq) {
           resultConfirmation = false;
           resultCleaner();
         }
       }
-
       if (button === bEq) {
-        if (resultString === "0") {
+        if ((resultString === "0") && (resultString !== resolvedExpression)) {
           openPopup('mainMenu', event);
           return;
         }
-        arithmeticOperations(resultString);
-      }
-
-      else if (button === c) {
+        if (resultString === resolvedExpression) {
+          resultString = resultString + lastOperatorAndOperand;
+          arithmeticOperations(resultString);
+        } else {
+          getLastOperatorAndOperand(resultString);
+          arithmeticOperations(resultString);
+        }
+      } else if (button === c) {
         resultString = resultString.slice(0, -1);
         if (resultString === '') {
           resultCleaner();
@@ -715,13 +720,9 @@
         }
         pResult.innerHTML = formatExpression(resultString);
         resultForSpam(resultString);
-      }
-
-      else if (button === aC) {
+      } else if (button === aC) {
         resultCleaner();
-      }
-
-      else if (button === ".") {
+      } else if (button === ".") {
         const number = currentNumber();
         if (number.includes(".")) {
           return;
@@ -737,9 +738,7 @@
         pResult.innerHTML = formatExpression(resultString);
         resultForSpam(resultString);
         return;
-      }
-
-      else if ((button === '-' ||
+      } else if ((button === '-' ||
         button === '+') &&
         (resultString[resultString.length - 1] === '-' ||
           resultString[resultString.length - 1] === '+')) {
@@ -747,9 +746,7 @@
         resultString = resultString + button;
         pResult.innerHTML = formatExpression(resultString);
         resultForSpam(resultString);
-      }
-
-      else if ((button === '/' ||
+      } else if ((button === '/' ||
         button === '*' ||
         button === '.') &&
         (resultString[resultString.length - 1] === '/' ||
@@ -771,17 +768,15 @@
         }
         pResult.innerHTML = formatExpression(resultString);
         resultForSpam(resultString);
-      }
-
-      else if (button === ')' &&
+      } else if (button === ')' &&
         (resultString[resultString.length - 1] === '/' ||
           resultString[resultString.length - 1] === '*' ||
           resultString[resultString.length - 1] === '-' ||
           resultString[resultString.length - 1] === '+' ||
           resultString[resultString.length - 1] === '.' ||
-          resultString[resultString.length - 1] === '(')) { return; }
-
-      else if (button === '(' &&
+          resultString[resultString.length - 1] === '(')) {
+        return;
+      } else if (button === '(' &&
         (resultString[resultString.length - 1] === '0' ||
           resultString[resultString.length - 1] === '1' ||
           resultString[resultString.length - 1] === '2' ||
@@ -798,40 +793,19 @@
           resultForSpam(resultString);
           return;
         }
-      }
-
-      else if (isNumber && resultString[resultString.length - 1] === ')') { return; }
-
-      else {
+      } else if (isNumber && resultString[resultString.length - 1] === ')') {
+        return;
+      } else {
         if (resultString === '0') {
           resultString = '';
         }
         resultString = resultString + button;
-        if (resultString === '/' ||
-          resultString === '*' ||
-          resultString === '.' ||
-          resultString === ')') {
+        if (resultString === '/' || resultString === '*' || resultString === '.' || resultString === ')') {
           resultString = '0';
         }
         pResult.innerHTML = formatExpression(resultString);
         resultForSpam(resultString);
       }
-
-    }
-
-    function arithmeticOperations(equation) {
-      resultString = Function(`"use strict"; return (${equation})`)();
-      resultString = resultString.toString();
-      pSpam.innerHTML = '';
-      pResult.innerHTML = formatExpression(resultString);
-      resultConfirmation = true;
-    }
-
-    function resultForSpam(equation) {
-      let spamString = '';
-      spamString = Function(`"use strict"; return (${equation})`)();
-      spamString = spamString.toString();
-      pSpam.innerHTML = formatExpression(spamString);
     }
 
     // Keyboard LOGIC
@@ -875,57 +849,38 @@
     const mathExplanations = document.getElementById('mathExplanations');
 
     function openPopup(popupId, event) {
-
       event.stopPropagation();
-
       if (popupId === 'mainMenu') {
-
         if (mainMenu.style.display === 'block') {
           closePopup();
-        }
-
-        else {
+        } else {
           mainMenu.style.display = 'block';
         }
-
-      }
-
-      else if (popupId === 'mathExplanations') {
+      } else if (popupId === 'mathExplanations') {
         mathExplanations.style.display = 'block';
-      }
-
-      else if (popupId === 'colorCards') {
+      } else if (popupId === 'colorCards') {
         colorCards.style.display = 'block';
       }
-
     }
 
     function closePopup() {
-
       const isOpen = mainMenu.style.display === 'block' ||
         colorCards.style.display === 'block' ||
         mathExplanations.style.display === 'block';
-
       if (isOpen) {
         mathExplanations.style.display = 'none';
         colorCards.style.display = 'none';
         mainMenu.style.display = 'none';
       }
-
     }
 
     document.addEventListener('click', (event) => {
-
       const clickingInMainMenu = mainMenu.contains(event.target);
       const clickingInColorCards = colorCards.contains(event.target);
       const clickingInMathExplanations = mathExplanations.contains(event.target);
-
-      if (!clickingInMainMenu &&
-        !clickingInColorCards &&
-        !clickingInMathExplanations) {
+      if (!clickingInMainMenu && !clickingInColorCards && !clickingInMathExplanations) {
         closePopup();
       }
-
     })
 
   </script>
