@@ -97,13 +97,14 @@ button {
   display: inline-flex;
   align-items: center;
   border-radius: 50%;
+  background: none;
   position: fixed;
   height: 7dvh;
   width: 7dvh;
   z-index: 4;
   padding: 0;
   left: 1dvh;
-  top: 1dvh;
+  top: 0.75dvh;
 
 }
 
@@ -210,7 +211,7 @@ button {
 .popup-header {
 
   background-color: var(--bg);
-  justify-content: right;
+  justify-content: left;
   display: inline-flex;
   align-items: center;
   color: var(--text);
@@ -226,7 +227,8 @@ button {
 .popup-header h2,
 .popup-header h3 {
 
-  margin-right: 1.5dvh;
+  margin-left: 7dvh;
+  font-size: 4.5vh;
 
 }
 
