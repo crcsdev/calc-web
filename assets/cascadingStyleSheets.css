@@ -85,6 +85,13 @@ button {
 
 }
 
+button, a {
+  
+  -webkit-tap-highlight-color: transparent;
+
+}
+
+
 ::selection {
   background-color: var(--text);
   color: var(--bg);
