@@ -234,8 +234,8 @@ button, a {
 .popup-header h2,
 .popup-header h3 {
 
+  font-size: clamp(1dvh, 4.5dvh, 4.5dvh);
   margin-left: 9dvh;
-  font-size: 4.5vh;
 
 }
 
