@@ -1,4 +1,4 @@
-const cacheName  = '2026.08.16.7';
+const cacheName  = '2026.08.16.8';
 const cacheFiles = [
     './index.html',
     './assets/cascadingStyleSheets.css',
