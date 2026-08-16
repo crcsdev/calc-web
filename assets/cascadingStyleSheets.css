@@ -270,7 +270,7 @@ button, a {
 .popup-content a {
 
   background-color: var(--bg);
-  text-decoration: none;
+  text-decoration: underline;
   color: var(--text);
 
 }
@@ -323,5 +323,11 @@ button, a {
 .colorCard h3 {
 
   font-size: 3vh;
+
+}
+
+#versionDisplay {
+
+  text-align: center;
 
 }

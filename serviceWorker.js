@@ -1,4 +1,4 @@
-const cacheName  = '2026.08.16.18';
+const cacheName = '2026.08.16.20';
 const cacheFiles = [
     './index.html',
     './assets/cascadingStyleSheets.css',
@@ -7,9 +7,7 @@ const cacheFiles = [
 ];
 
 self.addEventListener('install', (event) => {
-
     const cachePromise = caches.open(cacheName);
-    
     event.waitUntil(
         cachePromise.then((cache) => {
             cache.addAll(cacheFiles);
@@ -17,13 +15,10 @@ self.addEventListener('install', (event) => {
             console.log('Error on cache:', error);
         })
     );
-    
 });
 
 self.addEventListener('activate', (event) => {
-
     const cacheKeysPromise = caches.keys();
-
     event.waitUntil(
         cacheKeysPromise.then((savedCacheKeys) => {
             for (let keys of savedCacheKeys) {
@@ -35,11 +30,9 @@ self.addEventListener('activate', (event) => {
             console.log('Error on cache:', error);
         })
     );
-    
 });
 
 self.addEventListener('fetch', (event) => {
-    
     event.respondWith(
         caches.match(event.request).then((cachedResponse) => {
             if (cachedResponse) {
@@ -55,5 +48,10 @@ self.addEventListener('fetch', (event) => {
             }
         })
     )
-    
 })
+
+self.addEventListener('message', (event) => {
+  if (event.data && event.data.type === 'GET_VERSION') {
+    event.ports[0].postMessage({ version: cacheName });
+  }
+});

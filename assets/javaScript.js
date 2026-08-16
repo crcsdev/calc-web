@@ -1,12 +1,26 @@
+// SERVICE WORKER
+
 if ('serviceWorker' in navigator) {
-    const promise = navigator.serviceWorker.register('serviceWorker.js');
-    promise.then((registration) => {
-        console.log('Service Worker registered:', registration);
+    navigator.serviceWorker.register('serviceWorker.js')
+        .then((registration) => {
+            console.log('Service Worker registrado:', registration);
+        })
+        .catch((error) => {
+            console.error('Erro no registro do Service Worker:', error);
+        });
+    navigator.serviceWorker.ready.then((registration) => {
+        if (!registration.active) return;
+        const channel = new MessageChannel();
+        channel.port1.onmessage = (event) => {
+            const version = event.data.version;
+            const element = document.getElementById('versionDisplay');
+            if (element) {
+                element.innerText = version;
+            }
+        };
+        registration.active.postMessage({ type: 'GET_VERSION' }, [channel.port2]);
     });
-    promise.catch((error) => {
-        console.log('Service Worker error:', error);
-    });
-};
+}
 
 // SCHEME OF COLORS
 
@@ -388,6 +402,7 @@ const translations = {
         about_desc: "CALC is a simple and free calculator developed to learn programming.",
         about_dev_title: "Who is the Developer?",
         about_dev_desc: 'CALC is developed by Caio Ronald Carlos da Silva. Check out his profile on <a href="https://github.com/caioronaldsilva" target="_blank">GitHub</a>.',
+        about_version: 'Version'
     },
 
     "pt-BR": {
@@ -457,5 +472,6 @@ const translations = {
         about_desc: "CALC é uma calculadora simples e gratuita, desenvolvida para aprender programação.",
         about_dev_title: "Quem é o Desenvolvedor?",
         about_dev_desc: 'O CALC é desenvolvido por Caio Ronald Carlos da Silva. Confira o perfil dele no <a href="https://github.com/caioronaldsilva" target="_blank">GitHub</a>.',
+        about_version: 'Versão:'
     },
 };
