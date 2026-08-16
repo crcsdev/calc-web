@@ -322,7 +322,7 @@ document.addEventListener('click', (event) => {
 
 const translations = {
     en: {
-        meta_title: "CALC | Web Calculator",
+        meta_title: "CALC | Minimalist Calculator",
         meta_description: "CALC is a free calculator. Simple, fast and easy to use.",
         brand_name: "CALC",
         menu_math_basics: "Math Basics",
@@ -391,7 +391,7 @@ const translations = {
     },
 
     "pt-BR": {
-        meta_title: "CALC | Calculadora Web",
+        meta_title: "CALC | Calculadora Minimalista",
         meta_description: "CALC é uma calculadora gratuita. Simples, rápida e fácil de usar.",
         brand_name: "CALC",
         menu_math_basics: "Matemática Básica",
