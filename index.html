@@ -16,20 +16,23 @@
   <link rel="icon" type="image/png" sizes="64x64" href="images/favicons/64x64.png">
   <link rel="icon" type="image/png" sizes="192x192" href="images/favicons/192x192.png">
 
-  <meta name="description" content="CALC is a free calculator. Simple, fast and easy to use.">
+  <meta name="description" content="CALC is a free calculator. Simple, fast and easy to use."
+    data-i18n-attr="content:meta_description">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://calc.lat/">
 
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://calc.lat/">
-  <meta property="og:title" content="CALC | Web Calculator">
-  <meta property="og:description" content="CALC is a free calculator. Simple, fast and easy to use.">
+  <meta property="og:title" content="CALC | Web Calculator" data-i18n-attr="content:meta_title">
+  <meta property="og:description" content="CALC is a free calculator. Simple, fast and easy to use."
+    data-i18n-attr="content:meta_description">
   <meta property="og:image" content="https://calc.lat/images/playstore/512x512.png">
 
   <meta name="twitter:card" content="summary">
   <meta name="twitter:url" content="https://calc.lat/">
-  <meta name="twitter:title" content="CALC | Web Calculator">
-  <meta name="twitter:description" content="CALC is a free calculator. Simple, fast and easy to use.">
+  <meta name="twitter:title" content="CALC | Web Calculator" data-i18n-attr="content:meta_title">
+  <meta name="twitter:description" content="CALC is a free calculator. Simple, fast and easy to use."
+    data-i18n-attr="content:meta_description">
   <meta name="twitter:image" content="https://calc.lat/images/favicons/512x512.png">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -40,12 +43,11 @@
   <link rel="stylesheet" href="assets/cascadingStyleSheets.css" />
   <link rel="manifest" href="manifest.json" />
 
-  <title>CALC | Web Calculator</title>
+  <title data-i18n="meta_title">CALC | Web Calculator</title>
 
   <script>
 
     window.addEventListener('DOMContentLoaded', () => {
-
       const colorScheme = localStorage.getItem('colorScheme');
       document.documentElement.setAttribute("data-theme", colorScheme);
       const rootStyle = getComputedStyle(document.documentElement);
@@ -54,8 +56,48 @@
       if (metaThemeColor && actualBgColor) {
         metaThemeColor.setAttribute('content', actualBgColor);
       }
-
     })
+
+    function getPreferredLanguage() {
+      const saved = localStorage.getItem('lang');
+      if (saved && translations[saved]) return saved;
+      const browserLang = (navigator.language || navigator.userLanguage || 'en').toLowerCase();
+      return browserLang.startsWith('pt') ? 'pt-BR' : 'en';
+    }
+
+    function applyTranslations(lang) {
+      const dict = translations[lang] || translations.en;
+      document.documentElement.setAttribute('lang', lang);
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key] !== undefined) el.textContent = dict[key];
+      });
+      document.querySelectorAll('[data-i18n-html]').forEach((el) => {
+        const key = el.getAttribute('data-i18n-html');
+        if (dict[key] !== undefined) el.innerHTML = dict[key];
+      });
+      document.querySelectorAll('[data-i18n-attr]').forEach((el) => {
+        const [attr, key] = el.getAttribute('data-i18n-attr').split(':');
+        if (dict[key] !== undefined) el.setAttribute(attr, dict[key]);
+      });
+      const langButton = document.getElementById('langToggle');
+      if (langButton) langButton.innerHTML = lang === 'pt-BR' ? '<h3>Inglês</h3>' : '<h3>Portuguese</h3>';
+    }
+
+    function setLanguage(lang) {
+      if (!translations[lang]) return;
+      localStorage.setItem('lang', lang);
+      applyTranslations(lang);
+    }
+
+    function toggleLanguage() {
+      const current = localStorage.getItem('lang') || getPreferredLanguage();
+      setLanguage(current === 'pt-BR' ? 'en' : 'pt-BR');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      applyTranslations(getPreferredLanguage());
+    });
 
   </script>
 
@@ -63,7 +105,8 @@
 
 <body id="body">
 
-  <button id="menuButton" onclick="openPopup('mainMenu', event)">
+  <button id="menuButton" onclick="openPopup('mainMenu', event)" data-i18n-attr="aria-label:aria_menu"
+    aria-label="Open menu">
     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
       stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <line x1="4" y1="6" x2="20" y2="6" />
@@ -97,7 +140,7 @@
         <button class="buttons" id="bEq">=</button>
         <button class="buttons">0</button>
         <button class="buttons">.</button>
-        <button class="buttons" id="aC">
+        <button class="buttons" id="aC" data-i18n-attr="aria-label:aria_all_clear" aria-label="Clear all">
           <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
             stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M3 6h18" />
@@ -107,7 +150,7 @@
             <path d="M14 11v6" />
           </svg>
         </button>
-        <button class="buttons" id="c">
+        <button class="buttons" id="c" data-i18n-attr="aria-label:aria_clear" aria-label="Clear">
           <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
             stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M21 5H10L3 12l7 7h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2z" />
@@ -120,14 +163,18 @@
 
   <div class="popup" id="mainMenu">
     <div class="popup-header">
-      <h1>CALC</h1>
+      <h1 data-i18n="brand_name">CALC</h1>
     </div>
     <div class="popup-content">
       <button onclick="openPopup('mathExplanations', event)">
-        <h3>Math Basics</h3>
+        <h3 data-i18n="menu_math_basics">Math Basics</h3>
       </button>
       <button onclick="openPopup('colorCards', event)">
-        <h3>Colors</h3>
+        <h3 data-i18n="menu_colors">Colors</h3>
+      </button>
+      <button id="langToggle" onclick="toggleLanguage()" data-i18n-attr="aria-label:aria_lang_toggle"
+        aria-label="Switch language">
+        <h3>Inglês</h3>
       </button>
     </div>
   </div>
@@ -135,81 +182,110 @@
   <div class="popup" id="mathExplanations">
     <div class="popup-header">
       <div class="popup-header-title">
-        <h2>Math Basics</h2>
+        <h2 data-i18n="math_header">Math Basics</h2>
       </div>
     </div>
     <div class="popup-content">
-      <h3>What's is Mathematics?</h3>
-      <p>"Mathematics is the abstract study of quantity, structure, space, and change.
+      <h3 data-i18n="math_intro_title">What's is Mathematics?</h3>
+      <p data-i18n-html="math_intro_quote">"Mathematics is the abstract study of quantity, structure, space, and change.
         It acts as a universal language and tool, using logical reasoning, patterns,
         and symbols to model and solve problems in science, technology, and everyday life."
         (<a href="https://maa.org/math-values/what-is-mathematics/">MAA</a>)</p>
-      <h3>The Four Pillars of Mathematics</h3>
-      <p>Mathematics is broadly divided into several core branches:<br></p>
-      <p><b>Arithmetic & Number Theory:</b> The foundational study of numbers
-        (like addition and multiplication) and their properties.</p>
-      <p><b>Algebra:</b> The study of structure and variables, allowing us
-        to generalize relationships and solve unknown quantities through equations.</p>
-      <p><b>Geometry & Topology:</b> The study of space, shapes, sizes,
-        and relative positions of objects.</p>
-      <p><b>Calculus & Analysis:</b> The study of change and motion, encompassing rates,
-        limits, and how things accumulate over time.</p>
-      <h3>Arithmetic</h3>
-      <p>Arithmetic is the oldest and most fundamental branch of mathematics,
+
+      <h3 data-i18n="math_pillars_title">The Four Pillars of Mathematics</h3>
+      <p data-i18n="math_pillars_intro">Mathematics is broadly divided into several core branches:<br></p>
+      <p><b data-i18n="math_pillar_arithmetic_name">Arithmetic & Number Theory:</b>
+        <span data-i18n="math_pillar_arithmetic_desc">The foundational study of numbers
+          (like addition and multiplication) and their properties.</span>
+      </p>
+      <p><b data-i18n="math_pillar_algebra_name">Algebra:</b>
+        <span data-i18n="math_pillar_algebra_desc">The study of structure and variables, allowing us
+          to generalize relationships and solve unknown quantities through equations.</span>
+      </p>
+      <p><b data-i18n="math_pillar_geometry_name">Geometry & Topology:</b>
+        <span data-i18n="math_pillar_geometry_desc">The study of space, shapes, sizes,
+          and relative positions of objects.</span>
+      </p>
+      <p><b data-i18n="math_pillar_calculus_name">Calculus & Analysis:</b>
+        <span data-i18n="math_pillar_calculus_desc">The study of change and motion, encompassing rates,
+          limits, and how things accumulate over time.</span>
+      </p>
+
+      <h3 data-i18n="math_arithmetic_title">Arithmetic</h3>
+      <p data-i18n="math_arithmetic_intro">Arithmetic is the oldest and most fundamental branch of mathematics,
         focusing on the study of numbers and the basic operations performed with them.
         It serves as the foundation for almost all other areas of math and is used daily
         around the world.</p>
-      <p>Arithmetic is structured around four primary operations:<br></p>
-      <p><b>Addition (+):</b> Combines quantities to find a total.</p>
-      <p><b>Subtraction (−):</b> Finds the difference between quantities or removes a part from a whole.</p>
-      <p><b>Multiplication (×):</b> Functions as repeated addition of the same number a specific number of times.</p>
-      <p><b>Division (÷):</b> Splits a quantity into equal parts or finds how many times one number fits into another.
+      <p data-i18n="math_ops_intro">Arithmetic is structured around four primary operations:<br></p>
+      <p><b data-i18n="math_op_add_name">Addition (+):</b>
+        <span data-i18n="math_op_add_desc">Combines quantities to find a total.</span>
       </p>
-      <p>To perform these operations, arithmetic utilizes different categories of numbers:<br></p>
-      <p><b>Natural Numbers:</b> Whole, positive counting numbers (0, 1, 2, 3...).</p>
-      <p><b>Integers:</b> Include natural numbers, their negative opposites, and zero (..., -2, -1, 0, 1, 2...).</p>
-      <p><b>Rational Numbers:</b> Fractions and decimals that represent parts of a whole (such as 1/2 or 0.5).</p>
+      <p><b data-i18n="math_op_sub_name">Subtraction (−):</b>
+        <span data-i18n="math_op_sub_desc">Finds the difference between quantities or removes a part from a
+          whole.</span>
+      </p>
+      <p><b data-i18n="math_op_mul_name">Multiplication (×):</b>
+        <span data-i18n="math_op_mul_desc">Functions as repeated addition of the same number a specific number of
+          times.</span>
+      </p>
+      <p><b data-i18n="math_op_div_name">Division (÷):</b>
+        <span data-i18n="math_op_div_desc">Splits a quantity into equal parts or finds how many times one number fits
+          into another.</span>
+      </p>
+      <p data-i18n="math_numbers_intro">To perform these operations, arithmetic utilizes different categories of
+        numbers:<br></p>
+      <p><b data-i18n="math_num_natural_name">Natural Numbers:</b>
+        <span data-i18n="math_num_natural_desc">Whole, positive counting numbers (0, 1, 2, 3...).</span>
+      </p>
+      <p><b data-i18n="math_num_integer_name">Integers:</b>
+        <span data-i18n="math_num_integer_desc">Include natural numbers, their negative opposites, and zero (..., -2,
+          -1, 0, 1, 2...).</span>
+      </p>
+      <p><b data-i18n="math_num_rational_name">Rational Numbers:</b>
+        <span data-i18n="math_num_rational_desc">Fractions and decimals that represent parts of a whole (such as 1/2 or
+          0.5).</span>
+      </p>
     </div>
   </div>
 
   <div class="popup" id="colorCards">
     <div class="popup-header">
       <div class="popup-header-title">
-        <h2>Colors</h2>
+        <h2 data-i18n="colors_header">Colors</h2>
       </div>
     </div>
     <div class="popup-content colorCards">
       <div class="colorCard" onclick="setColors('white')">
         <div class="color" style="background-color: #FFFFFF;"></div>
-        <h3>White</h3>
+        <h3 data-i18n="color_white">White</h3>
       </div>
       <div class="colorCard" onclick="setColors('black')">
         <div class="color" style="background-color: #000000;"></div>
-        <h3>Black</h3>
+        <h3 data-i18n="color_black">Black</h3>
       </div>
       <div class="colorCard" onclick="setColors('blue')">
         <div class="color" style="background-color: #6667AB;"></div>
-        <h3>Blue</h3>
+        <h3 data-i18n="color_blue">Blue</h3>
       </div>
       <div class="colorCard" onclick="setColors('green')">
         <div class="color" style="background-color: #90EE90;"></div>
-        <h3>Green</h3>
+        <h3 data-i18n="color_green">Green</h3>
       </div>
       <div class="colorCard" onclick="setColors('pink')">
         <div class="color" style="background-color: #FFB6C1;"></div>
-        <h3>Pink</h3>
+        <h3 data-i18n="color_pink">Pink</h3>
       </div>
       <div class="colorCard" onclick="setColors('purple')">
         <div class="color" style="background-color: #CBC3E3;"></div>
-        <h3>Purple</h3>
+        <h3 data-i18n="color_purple">Purple</h3>
       </div>
       <div class="colorCard" onclick="setColors('yellow')">
         <div class="color" style="background-color: #F5DF4D;"></div>
-        <h3>Yellow</h3>
+        <h3 data-i18n="color_yellow">Yellow</h3>
       </div>
       <div class="colorCard" onclick="setColors('red')">
         <div class="color" style="background-color: #BB2649;"></div>
-        <h3>Red</h3>
+        <h3 data-i18n="color_red">Red</h3>
       </div>
     </div>
   </div>

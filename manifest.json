@@ -1,20 +1,20 @@
 {
   "short_name": "CALC",
-  "name":       "CALC | Web Calculator",
+  "name": "CALC",
   "icons": [
     {
-      "src":   "images/favicons/192x192.png",
+      "src": "images/favicons/192x192.png",
       "sizes": "192x192",
-      "type":  "image/png"
+      "type": "image/png"
     },
     {
-      "src":   "images/favicons/512x512.png",
+      "src": "images/favicons/512x512.png",
       "sizes": "512x512",
-      "type":  "image/png"
+      "type": "image/png"
     }
   ],
-  "start_url":        ".",
-  "display":          "standalone",
-  "theme_color":      "#ffffff",
-  "background_color": "#ffffff"
+  "start_url": ".",
+  "display": "standalone",
+  "theme_color": "#000000",
+  "background_color": "#000000"
 }
