@@ -35,7 +35,7 @@
 
 [data-theme="yellow"] {
   --bg: #F5DF4D;
-  --text: #FFFFFF;
+  --text: #000000;
 }
 
 [data-theme="red"] {
@@ -158,6 +158,7 @@ button {
 }
 
 #pSpam {
+
   opacity: 0.5;
 
 }
@@ -231,13 +232,16 @@ button {
 
 .popup-content {
 
+  transform: translateX(-50%);
   scrollbar-width: none;
   text-align: center;
+  max-width: 500px;
   position: fixed;
   overflow: auto;
   height: 91dvh;
   margin: auto;
-  width: 100%;
+  width: 90%;
+  left: 50%;
   top: 9dvh;
 
 }
@@ -256,9 +260,11 @@ button {
 
 }
 
-.popup-content button h3 {
+.popup-content a {
 
-  margin: 0 1.5dvh 0 0;
+  background-color: var(--bg);
+  text-decoration: none;
+  color: var(--text);
 
 }
 
@@ -272,7 +278,6 @@ button {
 
 .popup-content p {
 
-  padding: 0 10dvh 0 10dvh;
   text-align: justify;
 
 }
@@ -281,13 +286,10 @@ button {
 
   grid-template-rows: 1fr 1fr 1fr;
   grid-template-columns: 1fr 1fr;
-  max-width: 500px;
   display: grid;
   height: 91dvh;
   padding: 0;
   gap: 1dvh;
-  left: 50%;
-  transform: translateX(-50%);
 
 }
 

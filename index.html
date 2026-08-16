@@ -176,6 +176,19 @@
         aria-label="Switch language">
         <h3>Inglês</h3>
       </button>
+      <button onclick="openPopup('aboutUs', event)">
+        <h3 data-i18n="menu_about">About Us</h3>
+      </button>
+      <button>
+        <a href="https://calc.lat/policiesPages/privacyPolicy.html" target="_blank">
+          <h3 data-i18n="menu_privacy">Privacy Policy</h3>
+        </a>
+      </button>
+      <button>
+        <a href="https://calc.lat/policiesPages/termsOfUse.html" target="_blank">
+          <h3 data-i18n="menu_terms">Terms of Use</h3>
+        </a>
+      </button>
     </div>
   </div>
 
@@ -287,6 +300,22 @@
         <div class="color" style="background-color: #BB2649;"></div>
         <h3 data-i18n="color_red">Red</h3>
       </div>
+    </div>
+  </div>
+
+  <div class="popup" id="aboutUs">
+    <div class="popup-header">
+      <div class="popup-header-title">
+        <h2 data-i18n="menu_about">About Us</h2>
+      </div>
+    </div>
+    <div class="popup-content">
+      <h2 data-i18n="about_title">What's CALC?</h2>
+      <p data-i18n="about_desc">CALC is a simple and free calculator developed to learn programming.</p>
+      <h2 data-i18n="about_dev_title">Who is the Developer?</h2>
+      <p data-i18n-html="about_dev_desc">CALC is developed by Caio Ronald Carlos da Silva. Check out his profile on
+        <a href="https://github.com/caioronaldsilva" target="_blank">GitHub</a>.
+      </p>
     </div>
   </div>
 

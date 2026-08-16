@@ -321,6 +321,9 @@ const translations = {
         brand_name: "CALC",
         menu_math_basics: "Math Basics",
         menu_colors: "Colors",
+        menu_about: "About Us",
+        menu_privacy: "Privacy Policy",
+        menu_terms: "Terms of Use",
         math_header: "Math Basics",
         math_intro_title: "What's is Mathematics?",
         math_intro_quote:
@@ -375,6 +378,10 @@ const translations = {
         aria_clear: "Clear",
         aria_menu: "Open menu",
         aria_lang_toggle: "Switch language",
+        about_title: "What's CALC?",
+        about_desc: "CALC is a simple and free calculator developed to learn programming.",
+        about_dev_title: "Who is the Developer?",
+        about_dev_desc: 'CALC is developed by Caio Ronald Carlos da Silva. Check out his profile on <a href="https://github.com/caioronaldsilva" target="_blank">GitHub</a>.',
     },
 
     "pt-BR": {
@@ -383,6 +390,9 @@ const translations = {
         brand_name: "CALC",
         menu_math_basics: "Matemática Básica",
         menu_colors: "Cores",
+        menu_about: "Sobre Nós",
+        menu_privacy: "Política de Privacidade",
+        menu_terms: "Termos de Uso",
         math_header: "Matemática Básica",
         math_intro_title: "O que é Matemática?",
         math_intro_quote:
@@ -437,5 +447,9 @@ const translations = {
         aria_clear: "Limpar",
         aria_menu: "Abrir menu",
         aria_lang_toggle: "Trocar idioma",
+        about_title: "O que é o CALC?",
+        about_desc: "CALC é uma calculadora simples e gratuita, desenvolvida para aprender programação.",
+        about_dev_title: "Quem é o Desenvolvedor?",
+        about_dev_desc: 'O CALC é desenvolvido por Caio Ronald Carlos da Silva. Confira o perfil dele no <a href="https://github.com/caioronaldsilva" target="_blank">GitHub</a>.',
     },
 };
