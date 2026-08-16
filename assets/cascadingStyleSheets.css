@@ -256,7 +256,7 @@ button {
   cursor: pointer;
   font-size: 3vh;
   margin: 1dvh 0;
-  height: 60px;
+  min-height: 10dvh;
   width: 100%;
   padding: 0;
 
