@@ -271,6 +271,7 @@ document.addEventListener('keydown', function pressedButton(event) {
 const mainMenu = document.getElementById('mainMenu');
 const colorCards = document.getElementById('colorCards');
 const mathExplanations = document.getElementById('mathExplanations');
+const aboutUs = document.getElementById('aboutUs');
 const menuButton = document.getElementById('menuButton');
 
 function openPopup(popupId, event) {
@@ -288,17 +289,22 @@ function openPopup(popupId, event) {
     } else if (popupId === 'colorCards') {
         colorCards.style.display = 'block';
         menuButton.style.transform = 'rotate(90deg)';
+    } else if (popupId === 'aboutUs') {
+        aboutUs.style.display = 'block';
+        menuButton.style.transform = 'rotate(90deg)';
     }
 }
 
 function closePopup() {
     const isOpen = mainMenu.style.display === 'block' ||
         colorCards.style.display === 'block' ||
-        mathExplanations.style.display === 'block';
+        mathExplanations.style.display === 'block' ||
+        aboutUs.style.display === 'block';
     if (isOpen) {
         mathExplanations.style.display = 'none';
         colorCards.style.display = 'none';
         mainMenu.style.display = 'none';
+        aboutUs.style.display = 'none';
         menuButton.style.transform = '';
     }
 }
