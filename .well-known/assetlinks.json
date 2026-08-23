@@ -1,11 +1,15 @@
 [
   {
-    "relation": ["delegate_permission/common.handle_all_urls"],
+    "relation": [
+      "delegate_permission/common.handle_all_urls",
+      "delegate_permission/common.get_login_creds"
+    ],
     "target": {
       "namespace": "android_app",
       "package_name": "lat.calc.app",
-      "sha256_cert_fingerprints":
-        ["66:D3:AC:16:28:EF:FC:E3:D9:66:CB:FA:E9:71:29:11:D8:4F:4F:7E:3F:F5:14:66:8A:AA:D6:71:A6:4B:48:67"]
+      "sha256_cert_fingerprints": [
+        "66:D3:AC:16:28:EF:FC:E3:D9:66:CB:FA:E9:71:29:11:D8:4F:4F:7E:3F:F5:14:66:8A:AA:D6:71:A6:4B:48:67"
+      ]
     }
   }
 ]
