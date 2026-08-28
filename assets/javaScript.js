@@ -1,26 +1,30 @@
 // SERVICE WORKER
 
-if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('serviceWorker.js')
-        .then((registration) => {
-            console.log('Service Worker registrado:', registration);
-        })
-        .catch((error) => {
-            console.error('Erro no registro do Service Worker:', error);
-        });
-    navigator.serviceWorker.ready.then((registration) => {
-        if (!registration.active) return;
-        const channel = new MessageChannel();
-        channel.port1.onmessage = (event) => {
-            const version = event.data.version;
-            const element = document.getElementById('versionDisplay');
-            if (element) {
-                element.innerText = version;
-            }
-        };
-        registration.active.postMessage({ type: 'GET_VERSION' }, [channel.port2]);
-    });
+async function registerServiceWorker() {
+    if (!('serviceWorker' in navigator)) return;
+
+    try {
+        const registration = await navigator.serviceWorker.register('serviceWorker.js');
+        console.log('Service Worker registered:', registration);
+    } catch (error) {
+        console.error('Service Worker registration failed:', error);
+        return;
+    }
+
+    const readyRegistration = await navigator.serviceWorker.ready;
+    if (!readyRegistration.active) return;
+
+    // Ask the active service worker for its cache version and show it on screen, if present.
+    const channel = new MessageChannel();
+    channel.port1.onmessage = (event) => {
+        const version = event.data.version;
+        const element = document.getElementById('versionDisplay');
+        if (element) element.innerText = version;
+    };
+    readyRegistration.active.postMessage({ type: 'GET_VERSION' }, [channel.port2]);
 }
+
+registerServiceWorker();
 
 // SCHEME OF COLORS
 
@@ -46,25 +50,35 @@ const bEq = document.getElementById('bEq').textContent;
 const aC = document.getElementById('aC').textContent;
 const c = document.getElementById('c').textContent;
 
+// Character groups reused across the validation rules below.
+const DIGITS = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'];
+// '.' is grouped with the arithmetic operators because it follows the same
+// "can't type it right after another operator" rule as +, -, *, /.
+const OPERATOR_LIKE = ['+', '-', '*', '/', '.'];
+
+const isDigit = (ch) => DIGITS.includes(ch);
+const isOperatorLike = (ch) => OPERATOR_LIKE.includes(ch);
+
 let resultConfirmation = false;
 let resultString;
 
 function resultCleaner() {
     resultString = '0';
-    spamString = '';
     pResult.innerHTML = resultString;
-    pSpam.innerHTML = spamString;
+    pSpam.innerHTML = '';
     fitResult();
 } // HELPER TO CLEAN THE RESULT AND SPAM
 
 resultCleaner();
 
 function currentNumber() {
+    // Returns the digits typed after the last operator (the "number" the user is currently building).
     const match = resultString.match(/[^+\-*/()]+$/);
     return match ? match[0] : "";
 } // HELPER TO CATCH THE NUMBERS AFTER THE LAST OPERATOR
 
 function fitResult() {
+    // Shrinks the font until the result fits on one line, down to a minimum readable size.
     const minSize = 2;
     const maxSize = 7;
     let size = maxSize;
@@ -76,7 +90,10 @@ function fitResult() {
 } // HELPER TO REDUCE THE RESULT FONT SIZE
 
 function formatExpression(expression) {
-    fitResult();
+    // Pure text transform: turns the raw expression ("2*3") into the display
+    // version ("2×3"), adding locale-aware thousands/decimal separators.
+    // No DOM side effects here -- fitResult() must run AFTER the new text
+    // is actually on screen, otherwise it measures the stale content.
     return expression
         .replace(/\*/g, "×")
         .replace(/\//g, "÷")
@@ -89,6 +106,13 @@ function formatExpression(expression) {
         });
 } // HELPER TO FORMAT EXPRESSIONS
 
+function renderAndPreview() {
+    // Single place that pushes resultString to the screen and refreshes the live preview.
+    pResult.innerHTML = formatExpression(resultString);
+    fitResult(); // must run AFTER the new text is on screen, not before
+    resultForSpam(resultString);
+}
+
 let lastOperatorAndOperand = '';
 function getLastOperatorAndOperand(expression) {
     // Regex Breakdown:
@@ -100,8 +124,7 @@ function getLastOperatorAndOperand(expression) {
     const match = expression.match(regex);
     if (match) {
         lastOperatorAndOperand = match[1] + match[2];
-    };
-    return;
+    }
 }
 
 let resolvedExpression = '';
@@ -110,140 +133,118 @@ function arithmeticOperations(expression) {
     resultString = resolvedExpression = resultString.toString();
     pSpam.innerHTML = '';
     pResult.innerHTML = formatExpression(resultString);
+    fitResult(); // must run AFTER the new text is on screen, not before
     resultConfirmation = true;
 }
 
 function resultForSpam(expression) {
-    let spamString = '';
-    spamString = Function(`"use strict"; return (${expression})`)();
-    spamString = spamString.toString();
-    pSpam.innerHTML = formatExpression(spamString);
+    // Live preview of the result while the expression is still being typed.
+    const spamValue = Function(`"use strict"; return (${expression})`)();
+    pSpam.innerHTML = formatExpression(spamValue.toString());
 }
+
+// Maps the display symbol back to the raw operator character used in resultString.
+const SYMBOL_TO_OPERATOR = { '÷': '/', '×': '*' };
 
 document.querySelectorAll('.buttons').forEach((itm) => {
     itm.addEventListener('click', () => {
-        if (itm.textContent === "÷") {
-            showWhatAreClicked("/");
-        } else if (itm.textContent === "×") {
-            showWhatAreClicked("*");
-        } else { showWhatAreClicked(itm.textContent); }
+        const symbol = itm.textContent;
+        showWhatAreClicked(SYMBOL_TO_OPERATOR[symbol] ?? symbol);
     });
 })
 
+function handleEquals() {
+    if (resultString === resolvedExpression) {
+        // Pressing "=" again on an already-resolved result repeats the last operation
+        // (e.g. "2+2=" then "=" again keeps adding 2).
+        resultString += lastOperatorAndOperand;
+    } else {
+        getLastOperatorAndOperand(resultString);
+    }
+    arithmeticOperations(resultString);
+}
+
+function handleBackspace() {
+    resultString = resultString.slice(0, -1);
+    if (resultString === '') {
+        resultCleaner();
+        return;
+    }
+    renderAndPreview();
+}
+
+function handleDecimalPoint() {
+    if (currentNumber().includes('.')) return; // the current number already has a decimal point
+
+    const lastChar = resultString.at(-1);
+    const needsLeadingZero = resultString === '0' || ['+', '-', '*', '/', '('].includes(lastChar);
+    resultString += needsLeadingZero ? '0.' : '.';
+    renderAndPreview();
+}
+
 function showWhatAreClicked(button) {
-    const isNumber = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'].includes(button);
-    const isOperator = ['/', '*', '.', '-', '+'].includes(button);
+    // After a computed result, an operator continues the expression;
+    // anything else (except "=" again) starts a fresh one.
     if (resultConfirmation) {
-        if (isOperator) {
+        if (isOperatorLike(button)) {
             resultConfirmation = false;
-        }
-        if (!isOperator && button !== bEq) {
+        } else if (button !== bEq) {
             resultConfirmation = false;
             resultCleaner();
         }
     }
-    if (button === bEq) {
-        if (resultString === resolvedExpression) {
-            resultString = resultString + lastOperatorAndOperand;
-            arithmeticOperations(resultString);
-        } else {
-            getLastOperatorAndOperand(resultString);
-            arithmeticOperations(resultString);
+
+    if (button === bEq) return handleEquals();
+    if (button === c) return handleBackspace();
+    if (button === aC) return resultCleaner();
+    if (button === '.') return handleDecimalPoint();
+
+    const lastChar = resultString.at(-1);
+
+    // Sign toggle: "+"/"-" right after another "+"/"-" replaces it instead of stacking (e.g. "5+-" -> "5-").
+    if ((button === '+' || button === '-') && (lastChar === '+' || lastChar === '-')) {
+        resultString = resultString.slice(0, -1) + button;
+        return renderAndPreview();
+    }
+
+    // Prevent stacking two operators in a row: replace the trailing one, collapsing a double if needed.
+    if ((button === '*' || button === '/') && isOperatorLike(lastChar)) {
+        resultString = resultString.slice(0, -1) + button;
+        if (isOperatorLike(resultString.at(-2))) {
+            resultString = resultString.slice(0, -2) + resultString.at(-1);
         }
-    } else if (button === c) {
-        resultString = resultString.slice(0, -1);
-        if (resultString === '') {
-            resultCleaner();
-            return;
-        }
-        pResult.innerHTML = formatExpression(resultString);
-        resultForSpam(resultString);
-    } else if (button === aC) {
-        resultCleaner();
-    } else if (button === ".") {
-        const number = currentNumber();
-        if (number.includes(".")) {
-            return;
-        }
-        if (
-            resultString === "0" ||
-            ['+', '-', '*', '/', '('].includes(resultString.at(-1))
-        ) {
-            resultString += "0.";
-        } else {
-            resultString += ".";
-        }
-        pResult.innerHTML = formatExpression(resultString);
-        resultForSpam(resultString);
+        return renderAndPreview();
+    }
+
+    // Can't close a parenthesis right after an operator or an open parenthesis.
+    if (button === ')' && (isOperatorLike(lastChar) || lastChar === '(')) {
         return;
-    } else if ((button === '-' ||
-        button === '+') &&
-        (resultString[resultString.length - 1] === '-' ||
-            resultString[resultString.length - 1] === '+')) {
-        resultString = resultString.slice(0, -1);
-        resultString = resultString + button;
-        pResult.innerHTML = formatExpression(resultString);
-        resultForSpam(resultString);
-    } else if ((button === '/' ||
-        button === '*' ||
-        button === '.') &&
-        (resultString[resultString.length - 1] === '/' ||
-            resultString[resultString.length - 1] === '*' ||
-            resultString[resultString.length - 1] === '-' ||
-            resultString[resultString.length - 1] === '+' ||
-            resultString[resultString.length - 1] === '.')) {
-        resultString = resultString.slice(0, -1);
-        resultString = resultString + button;
-        if ((button === '/' ||
-            button === '*' ||
-            button === '.') &&
-            (resultString[resultString.length - 2] === '/' ||
-                resultString[resultString.length - 2] === '*' ||
-                resultString[resultString.length - 2] === '-' ||
-                resultString[resultString.length - 2] === '+' ||
-                resultString[resultString.length - 2] === '.')) {
-            resultString = resultString.slice(0, -1);
-        }
-        pResult.innerHTML = formatExpression(resultString);
-        resultForSpam(resultString);
-    } else if (button === ')' &&
-        (resultString[resultString.length - 1] === '/' ||
-            resultString[resultString.length - 1] === '*' ||
-            resultString[resultString.length - 1] === '-' ||
-            resultString[resultString.length - 1] === '+' ||
-            resultString[resultString.length - 1] === '.' ||
-            resultString[resultString.length - 1] === '(')) {
-        return;
-    } else if (button === '(' &&
-        (resultString[resultString.length - 1] === '0' ||
-            resultString[resultString.length - 1] === '1' ||
-            resultString[resultString.length - 1] === '2' ||
-            resultString[resultString.length - 1] === '3' ||
-            resultString[resultString.length - 1] === '4' ||
-            resultString[resultString.length - 1] === '5' ||
-            resultString[resultString.length - 1] === '6' ||
-            resultString[resultString.length - 1] === '7' ||
-            resultString[resultString.length - 1] === '8' ||
-            resultString[resultString.length - 1] === '9')) {
+    }
+
+    // "(" right after a digit is only allowed to replace the initial placeholder "0"; otherwise it's blocked.
+    if (button === '(' && isDigit(lastChar)) {
         if (resultString === '0') {
             resultString = '(';
-            pResult.innerHTML = formatExpression(resultString);
-            resultForSpam(resultString);
-            return;
+            renderAndPreview();
         }
-    } else if (isNumber && resultString[resultString.length - 1] === ')') {
         return;
-    } else {
-        if (resultString === '0') {
-            resultString = '';
-        }
-        resultString = resultString + button;
-        if (resultString === '/' || resultString === '*' || resultString === '.' || resultString === ')') {
-            resultString = '0';
-        }
-        pResult.innerHTML = formatExpression(resultString);
-        resultForSpam(resultString);
     }
+
+    // Digits can't be typed directly after a closing parenthesis (an operator must come first).
+    if (isDigit(button) && lastChar === ')') {
+        return;
+    }
+
+    // Default: append the character, replacing the initial placeholder "0" if needed.
+    if (resultString === '0') {
+        resultString = '';
+    }
+    resultString += button;
+    if (['/', '*', '.', ')'].includes(resultString)) {
+        // Guards against the expression starting with a lone invalid character.
+        resultString = '0';
+    }
+    renderAndPreview();
 }
 
 // Keyboard LOGIC
@@ -282,52 +283,37 @@ document.addEventListener('keydown', function pressedButton(event) {
 
 // POPUPS
 
-const mainMenu = document.getElementById('mainMenu');
-const colorCards = document.getElementById('colorCards');
-const mathExplanations = document.getElementById('mathExplanations');
-const aboutUs = document.getElementById('aboutUs');
+const popups = {
+    mainMenu: document.getElementById('mainMenu'),
+    colorCards: document.getElementById('colorCards'),
+    mathExplanations: document.getElementById('mathExplanations'),
+    aboutUs: document.getElementById('aboutUs'),
+};
 const menuButton = document.getElementById('menuButton');
 
 function openPopup(popupId, event) {
     event.stopPropagation();
-    if (popupId === 'mainMenu') {
-        if (mainMenu.style.display === 'block') {
-            closePopup();
-        } else {
-            mainMenu.style.display = 'block';
-            menuButton.style.transform = 'rotate(90deg)';
-        }
-    } else if (popupId === 'mathExplanations') {
-        mathExplanations.style.display = 'block';
-        menuButton.style.transform = 'rotate(90deg)';
-    } else if (popupId === 'colorCards') {
-        colorCards.style.display = 'block';
-        menuButton.style.transform = 'rotate(90deg)';
-    } else if (popupId === 'aboutUs') {
-        aboutUs.style.display = 'block';
-        menuButton.style.transform = 'rotate(90deg)';
+    const popup = popups[popupId];
+    if (!popup) return;
+
+    if (popupId === 'mainMenu' && popup.style.display === 'block') {
+        closePopup();
+        return;
     }
+    popup.style.display = 'block';
+    menuButton.style.transform = 'rotate(90deg)';
 }
 
 function closePopup() {
-    const isOpen = mainMenu.style.display === 'block' ||
-        colorCards.style.display === 'block' ||
-        mathExplanations.style.display === 'block' ||
-        aboutUs.style.display === 'block';
-    if (isOpen) {
-        mathExplanations.style.display = 'none';
-        colorCards.style.display = 'none';
-        mainMenu.style.display = 'none';
-        aboutUs.style.display = 'none';
-        menuButton.style.transform = '';
-    }
+    const isOpen = Object.values(popups).some((popup) => popup.style.display === 'block');
+    if (!isOpen) return;
+    Object.values(popups).forEach((popup) => { popup.style.display = 'none'; });
+    menuButton.style.transform = '';
 }
 
 document.addEventListener('click', (event) => {
-    const clickingInMainMenu = mainMenu.contains(event.target);
-    const clickingInColorCards = colorCards.contains(event.target);
-    const clickingInMathExplanations = mathExplanations.contains(event.target);
-    if (!clickingInMainMenu && !clickingInColorCards && !clickingInMathExplanations) {
+    const clickedInsideAnyPopup = Object.values(popups).some((popup) => popup.contains(event.target));
+    if (!clickedInsideAnyPopup) {
         closePopup();
     }
 })

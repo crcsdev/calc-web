@@ -1,5 +1,5 @@
-const cacheName = '2026.08.23';
-const cacheFiles = [
+const CACHE_NAME = '2026.08.27.1';
+const CACHE_FILES = [
     './index.html',
     './assets/cascadingStyleSheets.css',
     './assets/javaScript.js',
@@ -7,51 +7,62 @@ const cacheFiles = [
 ];
 
 self.addEventListener('install', (event) => {
-    const cachePromise = caches.open(cacheName);
-    event.waitUntil(
-        cachePromise.then((cache) => {
-            cache.addAll(cacheFiles);
-        }).catch((error) => {
-            console.log('Error on cache:', error);
-        })
-    );
+    event.waitUntil(precache());
 });
+
+async function precache() {
+    try {
+        const cache = await caches.open(CACHE_NAME);
+        await cache.addAll(CACHE_FILES);
+    } catch (error) {
+        console.log('Error on cache:', error);
+    }
+}
 
 self.addEventListener('activate', (event) => {
-    const cacheKeysPromise = caches.keys();
-    event.waitUntil(
-        cacheKeysPromise.then((savedCacheKeys) => {
-            for (let keys of savedCacheKeys) {
-                if (keys != cacheName) {
-                    caches.delete(keys);
-                }
-            }
-        }).catch((error) => {
-            console.log('Error on cache:', error);
-        })
-    );
+    event.waitUntil(removeOldCaches());
 });
 
+async function removeOldCaches() {
+    try {
+        const cacheKeys = await caches.keys();
+        await Promise.all(
+            cacheKeys
+                .filter((key) => key !== CACHE_NAME)
+                .map((key) => caches.delete(key))
+        );
+    } catch (error) {
+        console.log('Error on cache:', error);
+    }
+}
+
 self.addEventListener('fetch', (event) => {
-    event.respondWith(
-        caches.match(event.request).then((cachedResponse) => {
-            if (cachedResponse) {
-                return cachedResponse;
-            } else {
-                return fetch(event.request).then((response) => {
-                    const cacheClone = response.clone();
-                    caches.open(cacheName).then((cache) => {
-                        cache.put(event.request, cacheClone);
-                    });
-                    return response;
-                });
-            }
-        })
-    )
-})
+    event.respondWith(handleFetch(event.request));
+});
+
+async function handleFetch(request) {
+    const cachedResponse = await caches.match(request);
+    if (cachedResponse) return cachedResponse;
+
+    const response = await fetch(request);
+    cacheIfPossible(request, response.clone()); // fire-and-forget: don't delay the response
+    return response;
+}
+
+async function cacheIfPossible(request, response) {
+    // The Cache API only accepts GET requests -- caching anything else throws.
+    if (request.method !== 'GET') return;
+
+    try {
+        const cache = await caches.open(CACHE_NAME);
+        await cache.put(request, response);
+    } catch (error) {
+        console.log('Error on cache:', error);
+    }
+}
 
 self.addEventListener('message', (event) => {
-  if (event.data && event.data.type === 'GET_VERSION') {
-    event.ports[0].postMessage({ version: cacheName });
-  }
+    if (event.data && event.data.type === 'GET_VERSION') {
+        event.ports[0].postMessage({ version: CACHE_NAME });
+    }
 });
