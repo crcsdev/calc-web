@@ -1,0 +1,36 @@
+name: Deploy CALC (main)
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout do código
+        uses: actions/checkout@v4
+
+      - name: Preparar arquivos
+        run: |
+           mkdir -p deploy
+           rsync -av \
+                 --exclude='.git' \
+                 --exclude='.github' \
+                 --exclude='node_modules' \
+                 --exclude='.env' \
+                 --exclude='deploy' \
+                 ./ deploy/
+
+      - name: Enviar via SCP
+        uses: appleboy/scp-action@v0.1.7
+        with:
+          host: ${{ secrets.SERVER_IP }}
+          username: ${{ secrets.SERVER_USER }}
+          key: ${{ secrets.SERVER_SSH_KEY }}
+          source: "deploy/*"
+          target: "/var/www/CALC"
+          strip_components: 1
+          overwrite: true
