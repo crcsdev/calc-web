@@ -26,18 +26,20 @@
   align-items: center;
   background: none;
   position: fixed;
-  height: 7dvh;
   margin: 1dvh;
-  width: 7dvh;
   padding: 0;
 }
 
 #menuButton {
+  width: 7dvh;
+  height: 7dvh;
   left: 0;
   top: 0;
 }
 
 #historyButton {
+  width: 9dvh;
+  height: 9dvh;
   left: 0;
   top: 9dvh;
 }
