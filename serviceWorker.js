@@ -1,4 +1,4 @@
-const CACHE_NAME = '2026.08.30';
+const CACHE_NAME = '2026.09.04';
 const CACHE_FILES = [
     './index.html',
     './assets/cascadingStyleSheets.css',
