@@ -44,16 +44,13 @@
 }
 
 * {
-
   box-sizing: border-box;
   /* WIDTH AND HEIGHT INCLUDES PADDING AND BORDER */
-
 }
 
 
 html,
 body {
-
   font-family: "Google Sans", sans-serif;
   background-color: var(--bg);
   touch-action: manipulation;
@@ -63,32 +60,26 @@ body {
   width: 100%;
   padding: 0;
   margin: 0;
-
 }
 
 input,
 textarea,
 select {
-
   font-family: "Google Sans", sans-serif;
   font-size: 16px;
-
 }
 
 button {
-
   font-family: "Google Sans", sans-serif;
   background-color: var(--bg);
   color: var(--text);
   cursor: pointer;
   border: none;
-
 }
 
 button, a {
-  
-  -webkit-tap-highlight-color: transparent;
 
+  -webkit-tap-highlight-color: transparent;
 }
 
 
@@ -97,82 +88,14 @@ button, a {
   color: var(--bg);
 }
 
-#menuButton {
-
-  transition: transform 0.3s ease;
-  justify-content: center;
-  display: inline-flex;
-  align-items: center;
-  border-radius: 50%;
-  background: none;
-  position: fixed;
-  height: 7dvh;
-  width: 7dvh;
-  z-index: 4;
-  padding: 0;
-  left: 1dvh;
-  top: 1dvh;
-
-}
-
-#menuButton svg {
-
-  height: auto;
-  margin: auto;
-  width: 75%;
-
-}
-
 #calculator {
-
   background-color: var(--bg);
   position: absolute;
   height: 100dvh;
   width: 100%;
-
-}
-
-#screen {
-
-  grid-template-rows: 1fr 1fr;
-  background-color: var(--bg);
-  grid-template-columns: 1fr;
-  position: absolute;
-  text-align: right;
-  display: grid;
-  height: 25dvh;
-  width: 100%;
-  top: 0;
-
-}
-
-#pResult,
-#pSpam {
-
-  margin: auto 3vw 0 3vw;
-  scrollbar-width: none;
-  white-space: nowrap;
-  overflow-x: auto;
-  direction: ltr;
-  font-size: 7vh;
-
-}
-
-#pResult::-webkit-scrollbar,
-#pSpam::-webkit-scrollbar {
-
-  scrollbar-width: none;
-
-}
-
-#pSpam {
-
-  opacity: 0.5;
-
 }
 
 #buttons {
-
   grid-template-columns: repeat(4, 1fr);
   grid-template-rows: repeat(5, 1fr);
   background-color: var(--bg);
@@ -181,153 +104,11 @@ button, a {
   height: 75dvh;
   width: 100%;
   top: 25dvh;
-
 }
 
 .buttons {
-
   background-color: var(--bg);
   color: var(--text);
   font-size: 5vh;
   border: none;
-
-}
-
-/* POPUPS */
-
-.popup {
-
-  background-color: var(--bg);
-  color: var(--text);
-  position: fixed;
-  /* FIXED DON'T SCROLL WHIT THE PAGE */
-  overflow: auto;
-  display: none;
-  height: 100dvh;
-  z-index: 3;
-  width: 100%;
-
-}
-
-.popup::-webkit-scrollbar {
-
-  display: none;
-
-}
-
-.popup-header {
-
-  background-color: var(--bg);
-  justify-content: left;
-  display: inline-flex;
-  align-items: center;
-  color: var(--text);
-  position: fixed;
-  height: 9dvh;
-  width: 100%;
-  left: 0;
-  top: 0;
-
-}
-
-.popup-header h1,
-.popup-header h2,
-.popup-header h3 {
-
-  font-size: clamp(1dvh, 4.5dvh, 4.5dvh);
-  margin-left: 9dvh;
-
-}
-
-.popup-content {
-
-  transform: translateX(-50%);
-  scrollbar-width: none;
-  text-align: center;
-  max-width: 500px;
-  position: fixed;
-  overflow: auto;
-  height: 91dvh;
-  margin: auto;
-  width: 90%;
-  left: 50%;
-  top: 9dvh;
-
-}
-
-.popup-content button {
-
-  background-color: var(--bg);
-  color: var(--text);
-  text-align: center;
-  cursor: pointer;
-  font-size: 3vh;
-  width: 100%;
-  padding: 0;
-
-}
-
-.popup-content a {
-
-  background-color: var(--bg);
-  text-decoration: underline;
-  color: var(--text);
-
-}
-
-.popup-content img {
-
-  border-radius: 5px;
-  height: auto;
-  width: 100%;
-
-}
-
-.popup-content p {
-
-  text-align: justify;
-
-}
-
-.colorCards {
-
-  grid-template-rows: 1fr 1fr 1fr;
-  grid-template-columns: 1fr 1fr;
-  display: grid;
-  height: 91dvh;
-  padding: 0;
-  gap: 1dvh;
-
-}
-
-.colorCard {
-
-  aspect-ratio: 4 / 3;
-  cursor: pointer;
-  height: auto;
-  margin: auto;
-  width: 100%;
-
-}
-
-.color {
-
-  border-radius: 3px;
-  border: 1px solid;
-  height: 60%;
-  margin: 5%;
-  width: 90%;
-
-}
-
-.colorCard h3 {
-
-  font-size: 3vh;
-
-}
-
-#versionDisplay {
-
-  text-align: center;
-
 }

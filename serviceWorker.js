@@ -1,9 +1,6 @@
-const CACHE_NAME = '2026.09.04';
+const CACHE_NAME = '2026.09.05.10';
 const CACHE_FILES = [
-    './index.html',
-    './assets/cascadingStyleSheets.css',
-    './assets/javaScript.js',
-    './.well-known/assetlinks.js'
+    './'
 ];
 
 self.addEventListener('install', (event) => {

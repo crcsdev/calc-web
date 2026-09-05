@@ -50,6 +50,8 @@
     href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap"
     rel="stylesheet">
   <link rel="stylesheet" href="assets/cascadingStyleSheets.css" />
+  <link rel="stylesheet" href="assets/css/popups.css" />
+  <link rel="stylesheet" href="assets/css/screen.css" />
   <link rel="manifest" href="manifest.json" />
 
   <title data-i18n="meta_title">CALC | Minimalist Calculator</title>
@@ -114,21 +116,34 @@
 
 <body id="body">
 
-  <button id="menuButton" onclick="openPopup('mainMenu', event)" data-i18n-attr="aria-label:aria_menu"
-    aria-label="Open menu">
-    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-      stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <line x1="4" y1="6" x2="20" y2="6" />
-      <line x1="4" y1="12" x2="20" y2="12" />
-      <line x1="4" y1="18" x2="20" y2="18" />
-    </svg>
-  </button>
-
   <main class="content">
     <div id="calculator">
       <div id="screen">
-        <p id="pResult"></p>
-        <p id="pSpam"></p>
+        <div id="screenButtons">
+          <button id="menuButton" onclick="openPopup('mainMenu', event)" data-i18n-attr="aria-label:aria_menu"
+            aria-label="Open menu">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="4" y1="6" x2="20" y2="6" />
+              <line x1="4" y1="12" x2="20" y2="12" />
+              <line x1="4" y1="18" x2="20" y2="18" />
+            </svg>
+          </button>
+          <button id="historyButton" onclick="openPopup('historyPopup', event)" data-i18n-attr="aria-label:aria_menu"
+            aria-label="Open menu">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+              <path d="M3 3v5h5" />
+              <path d="M12 7v5l4 2" />
+            </svg>
+
+          </button>
+        </div>
+        <div id="screenText">
+          <p id="pResult"></p>
+          <p id="pSpam"></p>
+        </div>
       </div>
       <div id="buttons">
         <button class="buttons">(</button>
@@ -173,6 +188,13 @@
   <div class="popup" id="mainMenu">
     <div class="popup-header">
       <h1 data-i18n="brand_name">CALC</h1>
+      <button onclick="openPopup('mainMenu', event)">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="9 14 4 9 9 4"></polyline>
+          <path d="M20 20v-7a4 4 0 0 0-4-4H4"></path>
+        </svg>
+      </button>
     </div>
     <div class="popup-content">
       <button onclick="openPopup('mathExplanations', event)">
@@ -203,14 +225,39 @@
           <h3>Play Store</h3>
         </a>
       </button>
+      <button>
+        <a href="https://calc.lat/TEST" target="_blank">
+          <h3>Beta</h3>
+        </a>
+      </button>
+    </div>
+  </div>
+
+  <div class="popup" id="historyPopup">
+    <div class="popup-header">
+      <h1 data-i18n="history">History</h1>
+      <button onclick="openPopup('historyPopup', event)">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="9 14 4 9 9 4"></polyline>
+          <path d="M20 20v-7a4 4 0 0 0-4-4H4"></path>
+        </svg>
+      </button>
+    </div>
+    <div class="popup-content" id="historyContent">
     </div>
   </div>
 
   <div class="popup" id="mathExplanations">
     <div class="popup-header">
-      <div class="popup-header-title">
-        <h2 data-i18n="math_header">Math Basics</h2>
-      </div>
+      <h2 data-i18n="math_header">Math Basics</h2>
+      <button onclick="openPopup('mathExplanations', event)">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="9 14 4 9 9 4"></polyline>
+          <path d="M20 20v-7a4 4 0 0 0-4-4H4"></path>
+        </svg>
+      </button>
     </div>
     <div class="popup-content">
       <h3 data-i18n="math_intro_title">What's is Mathematics?</h3>
@@ -277,9 +324,14 @@
 
   <div class="popup" id="colorCards">
     <div class="popup-header">
-      <div class="popup-header-title">
-        <h2 data-i18n="colors_header">Colors</h2>
-      </div>
+      <h2 data-i18n="colors_header">Colors</h2>
+      <button onclick="openPopup('colorCards', event)">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="9 14 4 9 9 4"></polyline>
+          <path d="M20 20v-7a4 4 0 0 0-4-4H4"></path>
+        </svg>
+      </button>
     </div>
     <div class="popup-content colorCards">
       <div class="colorCard" onclick="setColors('white')">
@@ -319,9 +371,14 @@
 
   <div class="popup" id="aboutUs">
     <div class="popup-header">
-      <div class="popup-header-title">
-        <h2 data-i18n="menu_about">About Us</h2>
-      </div>
+      <h2 data-i18n="menu_about">About Us</h2>
+      <button onclick="openPopup('aboutUs', event)">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="9 14 4 9 9 4"></polyline>
+          <path d="M20 20v-7a4 4 0 0 0-4-4H4"></path>
+        </svg>
+      </button>
     </div>
     <div class="popup-content">
       <h2 data-i18n="about_title">
@@ -342,6 +399,9 @@
     </div>
   </div>
 
+  <script src="assets/javascript/translation.js"></script>
+  <script src="assets/javascript/calculator.js"></script>
+  <script src="assets/javascript/popups.js"></script>
   <script src="assets/javaScript.js"></script>
 
 </body>
