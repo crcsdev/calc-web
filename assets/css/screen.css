@@ -42,7 +42,7 @@
   left: 0;
 }
 
-#menuButton svg, #historyButton {
+#menuButton svg, #historyButton svg {
   height: auto;
   margin: auto;
   width: 75%;

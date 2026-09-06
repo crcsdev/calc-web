@@ -246,7 +246,29 @@ document.addEventListener('keydown', function pressedButton(event) {
     })
 });
 
-// HISTORY
+document.addEventListener('keydown', async (event) => {
+    const isControlPressed = event.ctrlKey || event.metaKey;
+    const key = event.key.toLowerCase();
+    if (isControlPressed && key === 'c') {
+        try {
+            await navigator.clipboard.writeText(resultString);
+        } catch (err) {
+            console.error('Failed to copy: ', err);
+        }
+    }
+});
+
+document.addEventListener('paste', (event) => {
+    const pastedData = (event.clipboardData || window.clipboardData).getData('text');
+    const sanitizedData = pastedData.replace(/[^0-9.+-/*]/g, '');
+    if (sanitizedData) {
+        sanitizedData.split('').forEach((char) => {
+            showWhatAreClicked(char);
+        });
+    }
+});
+
+// History LOGIC
 
 // In-memory only: cleared on refresh/close, never persisted (localStorage on purpose left out).
 const historyContent = document.getElementById('historyContent');
