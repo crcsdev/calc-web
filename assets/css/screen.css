@@ -27,24 +27,22 @@
   background: none;
   position: fixed;
   margin: 1dvh;
+  height: 7dvh;
+  width: 7dvh;
   padding: 0;
 }
 
 #menuButton {
-  width: 7dvh;
-  height: 7dvh;
   left: 0;
   top: 0;
 }
 
 #historyButton {
-  width: 9dvh;
-  height: 9dvh;
-  left: 0;
   top: 9dvh;
+  left: 0;
 }
 
-#menuButton svg {
+#menuButton svg, #historyButton {
   height: auto;
   margin: auto;
   width: 75%;
