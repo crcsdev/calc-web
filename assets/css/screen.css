@@ -57,6 +57,7 @@
   overflow-x: auto;
   direction: ltr;
   font-size: 7vh;
+  min-width: 0;
 
 }
 
