@@ -48,21 +48,19 @@ function fitResult() {
 } // HELPER TO REDUCE THE RESULT FONT SIZE
 
 function formatExpression(expression) {
-    // Pure text transform: turns the raw expression ("2*3") into the display
-    // version ("2×3"), adding locale-aware thousands/decimal separators.
-    // No DOM side effects here -- fitResult() must run AFTER the new text
-    // is actually on screen, otherwise it measures the stale content.
     return expression
         .replace(/\*/g, "×")
         .replace(/\//g, "÷")
         .replace(/\d+(?:\.\d*)?/g, match => {
+            let [intPart, decPart] = match.split(".");
+            const groupedInt = intPart.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
             if (match.endsWith(".")) {
-                return Number(match.slice(0, -1)).toLocaleString(undefined)
-                    + (1.1).toLocaleString(undefined).replace(/\d/g, "")[0];
+                return groupedInt + ".";
             }
-            return Number(match).toLocaleString(undefined);
+            return decPart !== undefined ? `${groupedInt}.${decPart}` : groupedInt;
         });
-} // HELPER TO FORMAT EXPRESSIONS
+}
+
 
 function renderAndPreview() {
     // Single place that pushes resultString to the screen and refreshes the live preview.
