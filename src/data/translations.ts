@@ -90,3 +90,4 @@ export const translations = {
 } as const;
 
 export type Lang = keyof typeof translations;
+export type TranslationDict = { [K in keyof typeof translations['en']]: string };

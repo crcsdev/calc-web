@@ -1,12 +1,12 @@
 import { Pressable, Text } from 'react-native';
-import { Lang, translations } from '../../data/translations';
+import { Lang, TranslationDict } from '../../data/translations';
 import { styles } from '../../styles/styles';
 import { Popup } from '../Popup';
 
 type Props = {
   visible: boolean;
   onClose: () => void;
-  t: typeof translations['en'];
+  t: TranslationDict;
   lang: Lang;
   toggleLanguage: () => void;
   openMath: () => void;

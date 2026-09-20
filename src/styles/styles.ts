@@ -9,7 +9,7 @@ export const styles = StyleSheet.create({
   workableContainer: {
     flex: 1,
     width: "100%",
-    margin: "auto"
+    justifyContent: "center", // Replaced margin: "auto"
   },
   screenContainer: {
     flex: 1,
@@ -23,7 +23,11 @@ export const styles = StyleSheet.create({
     flexDirection: "column",
     backgroundColor: "#FFFFFF",
     gap: 0,
-    boxShadow: "0px 8px 16px 0px rgba(0, 0, 0, 0.15)",
+    // Cross-platform shadow setup:
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: 8 },
+    shadowOpacity: 0.15,
+    shadowRadius: 16,
     elevation: 4,
     height: "100%",
   },
@@ -34,9 +38,16 @@ export const styles = StyleSheet.create({
   textScreen: {
     flex: 1,
   },
+  // Apply this to: <ScrollView contentContainerStyle={styles.screenTextScrollContent}>
+  screenTextScrollContent: {
+    flexGrow: 1,            // <--- Essential: force container to fill all available ScrollView space
+    justifyContent: 'flex-end', // <--- Keeps text pinned to the bottom (if vertical)
+    alignItems: 'flex-end',     // <--- Keeps text pinned to the right
+  },
   screenText: {
+    width: '100%',
     fontFamily: "Jakarta-Bold",
-    textAlign: "right",
+    textAlign: "right",     // <--- Aligns multi-line text to the right
     padding: 12,
   },
   buttonsContainer: {
@@ -47,7 +58,6 @@ export const styles = StyleSheet.create({
   containerButtons: {
     width: '25%',
     height: '20%',
-    fontFamily: "Jakarta-Bold",
     alignItems: "center",
     justifyContent: "center",
   },
@@ -55,9 +65,9 @@ export const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: 'rgba(0,0,0,0.4)',
     alignItems: 'center',
+    justifyContent: 'center',
   },
   popupContent: {
-    margin: "auto",
     backgroundColor: '#FFFFFF',
     borderRadius: 16,
     padding: 20,
@@ -74,7 +84,7 @@ export const styles = StyleSheet.create({
   popupItemText: {
     fontSize: 22.5,
     paddingVertical: 6,
-    margin: 10
+    margin: 10,
   },
   popupClearText: {
     fontSize: 16,

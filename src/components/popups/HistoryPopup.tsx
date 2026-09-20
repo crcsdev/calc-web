@@ -1,5 +1,5 @@
 import { Pressable, Text } from 'react-native';
-import { translations } from '../../data/translations';
+import { TranslationDict } from '../../data/translations';
 import { HistoryEntry } from '../../hooks/useHistory';
 import { styles } from '../../styles/styles';
 import { formatExpression } from '../../utils/calculatorEngine';
@@ -8,7 +8,7 @@ import { Popup } from '../Popup';
 type Props = {
   visible: boolean;
   onClose: () => void;
-  t: typeof translations['en'];
+  t: TranslationDict;
   historyEntries: HistoryEntry[];
   clearHistory: () => void;
   onSelectEntry: (result: string) => void;

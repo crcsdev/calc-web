@@ -1,4 +1,5 @@
-import { Pressable, TextInput, View } from 'react-native';
+import { useRef } from 'react';
+import { Pressable, ScrollView, Text, View } from 'react-native';
 import { styles } from '../styles/styles';
 import { formatExpression } from '../utils/calculatorEngine';
 
@@ -12,34 +13,43 @@ type Props = {
 };
 
 export function ResultScreen({ dvh, textColor, resultString, spam, copyResult, pasteIntoExpression }: Props) {
+  const mainScrollRef = useRef<ScrollView>(null);
+  const secondaryScrollRef = useRef<ScrollView>(null);
+
   return (
     <View style={styles.textScreen}>
-      <Pressable onLongPress={copyResult}>
-        <TextInput
-          style={[styles.screenText, { fontSize: dvh(7), color: textColor }]}
-          value={formatExpression(resultString)}
-          editable={false}
-          showSoftInputOnFocus={false}
-          selectTextOnFocus={false}
-          caretHidden
-          multiline={false}
-          scrollEnabled
-          pointerEvents="none"
-        />
-      </Pressable>
-      <Pressable onLongPress={pasteIntoExpression}>
-        <TextInput
-          style={[styles.screenText, { fontSize: dvh(4), opacity: 0.5, color: textColor }]}
-          value={spam}
-          editable={false}
-          showSoftInputOnFocus={false}
-          selectTextOnFocus={false}
-          caretHidden
-          multiline={false}
-          scrollEnabled
-          pointerEvents="none"
-        />
-      </Pressable>
+      <ScrollView
+        ref={mainScrollRef}
+        style={{ flex: 1, width: '100%' }}
+        contentContainerStyle={styles.screenTextScrollContent}
+        horizontal
+        showsHorizontalScrollIndicator={false}
+        onContentSizeChange={() => {
+          mainScrollRef.current?.scrollToEnd({ animated: false });
+        }}
+      >
+        <Pressable onLongPress={copyResult}>
+          <Text style={[styles.screenText, { fontSize: dvh(7), color: textColor }]}>
+            {formatExpression(resultString)}
+          </Text>
+        </Pressable>
+      </ScrollView>
+      <ScrollView
+        ref={secondaryScrollRef}
+        style={{ flex: 1, width: '100%' }}
+        contentContainerStyle={styles.screenTextScrollContent}
+        horizontal
+        showsHorizontalScrollIndicator={false}
+        onContentSizeChange={() => {
+          secondaryScrollRef.current?.scrollToEnd({ animated: false });
+        }}
+      >
+        <Pressable onLongPress={pasteIntoExpression}>
+          <Text style={[styles.screenText, { fontSize: dvh(7), opacity: 0.5, color: textColor }]}>
+            {spam}
+          </Text>
+        </Pressable>
+      </ScrollView>
     </View>
   );
 }

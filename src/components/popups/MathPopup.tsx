@@ -1,12 +1,12 @@
 import { Text } from 'react-native';
-import { translations } from '../../data/translations';
+import { TranslationDict } from '../../data/translations';
 import { styles } from '../../styles/styles';
 import { Popup } from '../Popup';
 
 type Props = {
   visible: boolean;
   onClose: () => void;
-  t: typeof translations['en'];
+  t: TranslationDict;
 };
 
 export function MathPopup({ visible, onClose, t }: Props) {
