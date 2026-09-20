@@ -1,0 +1,16 @@
+{
+  "short_name": "CALC",
+  "name": "CALC",
+  "icons": [
+    {
+      "src": "/images/512x512(2).png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "start_url": "/",
+  "display": "standalone",
+  "theme_color": "#000000",
+  "background_color": "#000000"
+}

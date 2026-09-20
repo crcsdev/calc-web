@@ -1,5 +1,4 @@
-// Learn more https://docs.expo.dev/router/reference/static-rendering/#root-html
-
+// app/+html.tsx
 import { ScrollViewStyleReset, useServerDocumentContext } from 'expo-router/html';
 
 export default function Root({ children }: { children: React.ReactNode }) {
@@ -16,7 +15,7 @@ export default function Root({ children }: { children: React.ReactNode }) {
 
         {headNodes}
 
-        {/* Google tag (gtag.js) */}
+        {/* Google Tag Manager */}
         <script async src="https://www.googletagmanager.com/gtag/js?id=G-E23KVH0J3N" />
         <script
           dangerouslySetInnerHTML={{
@@ -29,8 +28,22 @@ export default function Root({ children }: { children: React.ReactNode }) {
           }}
         />
 
-        <meta name="google-site-verification" content="JHIhSJXzTWjiLvKi39hmhzdmLGLjc_2NpUtVe3mS7yc" />
+        {/* Register Service Worker */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              if ('serviceWorker' in navigator) {
+                window.addEventListener('load', function() {
+                  navigator.serviceWorker.register('/serviceWorker.js')
+                    .then(function(reg) { console.log('ServiceWorker registered:', reg.scope); })
+                    .catch(function(err) { console.log('ServiceWorker registration failed:', err); });
+                });
+              }
+            `,
+          }}
+        />
 
+        <meta name="google-site-verification" content="JHIhSJXzTWjiLvKi39hmhzdmLGLjc_2NpUtVe3mS7yc" />
         <meta name="description" content="CALC is a free calculator. Simple, fast and easy to use." />
         <meta name="robots" content="index, follow" />
         <link rel="canonical" href="https://calc.lat/" />
@@ -39,17 +52,16 @@ export default function Root({ children }: { children: React.ReactNode }) {
         <meta property="og:url" content="https://calc.lat/" />
         <meta property="og:title" content="CALC | Minimalist Calculator" />
         <meta property="og:description" content="CALC is a free calculator. Simple, fast and easy to use." />
-        <meta property="og:image" content="https://calc.lat/images/playstore/512x512.png" />
+        <meta property="og:image" content="https://calc.lat/images/512x512(2).png" />
 
         <meta name="twitter:card" content="summary" />
         <meta name="twitter:url" content="https://calc.lat/" />
         <meta name="twitter:title" content="CALC | Minimalist Calculator" />
         <meta name="twitter:description" content="CALC is a free calculator. Simple, fast and easy to use." />
-        <meta name="twitter:image" content="https://calc.lat/images/favicons/512x512.png" />
+        <meta name="twitter:image" content="https://calc.lat/images/512x512(2).png" />
 
         <link rel="manifest" href="/manifest.json" />
         <title>CALC | Minimalist Calculator</title>
-
       </head>
       <body {...bodyAttributes}>
         {children}
