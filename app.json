@@ -2,39 +2,52 @@
   "expo": {
     "name": "CALC",
     "slug": "REALCT",
-    "version": "2026.09.17",
+    "version": "2026.09.20",
     "orientation": "portrait",
-    "icon": "./assets/images/CALC_IMAGES/512x512(2).png",
+    "icon": "./public/images/512x512(2).png",
     "scheme": "realct",
     "userInterfaceStyle": "automatic",
     "ios": {
-      "icon": "./assets/images/CALC_IMAGES/512x512(2).png",
+      "icon": "./public/images/512x512(2).png",
       "bundleIdentifier": "lat.calc.app",
       "buildNumber": "1"
     },
     "android": {
       "package": "lat.calc.app",
-      "versionCode": 6,
       "adaptiveIcon": {
         "backgroundColor": "#FFFFFF",
-        "foregroundImage": "./assets/images/CALC_IMAGES/320x320.png",
-        "backgroundImage": "./assets/images/CALC_IMAGES/512x512(2).png",
-        "monochromeImage": "./assets/images/CALC_IMAGES/mono_512.png"
+        "foregroundImage": "./public/images/mono_512.png",
+        "backgroundImage": "./public/images/background.png",
+        "monochromeImage": "./public/images/mono_512.png"
       },
       "predictiveBackGestureEnabled": false
     },
     "web": {
       "output": "static",
-      "favicon": "./assets/images/CALC_IMAGES/512x512.png"
+      "favicon": "./public/images/512x512(2).png"
     },
     "plugins": [
       "expo-router",
       [
+        "react-native-android-widget",
+        {
+          "widgets": [
+            {
+              "name": "Calculator",
+              "label": "CALC",
+              "minWidth": "250dp",
+              "minHeight": "300dp",
+              "description": "Quick calculator widget"
+            }
+          ]
+        }
+      ],
+      [
         "expo-splash-screen",
         {
           "backgroundColor": "#FFFFFF",
-          "image": "./assets/images/CALC_IMAGES/mono_512.png",
-          "imageWidth": 76
+          "image": "./public/images/mono_512.png",
+          "imageWidth": 75
         }
       ],
       "expo-status-bar"
