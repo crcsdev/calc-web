@@ -11,7 +11,17 @@
                     .catch(function(err) { console.log('ServiceWorker registration failed:', err); });
                 });
               }
-            </script><style id="react-native-stylesheet">[stylesheet-group="0"]{}
+            </script><style>
+              html, body, #root {
+                height: 100%;
+                height: 100dvh; /* Dynamic Viewport Height */
+                width: 100%;
+                overflow: hidden;
+                margin: 0;
+                padding: 0;
+                -webkit-text-size-adjust: 100%; /* Prevents text scaling layout reflows */
+              }
+            </style><style id="react-native-stylesheet">[stylesheet-group="0"]{}
 body{margin:0;}
 button::-moz-focus-inner,input::-moz-focus-inner{border:0;padding:0;}
 html{-ms-text-size-adjust:100%;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:rgba(0,0,0,0);}
@@ -326,5 +336,5 @@ input::-webkit-search-cancel-button,input::-webkit-search-decoration,input::-web
 @keyframes r-1pzkwqh{0%{transform:translateY(100%);}100%{transform:translateY(0%);}}
 @keyframes r-imtty0{0%{opacity:0;}100%{opacity:1;}}
 @keyframes r-q67da2{0%{transform:translateX(-100%);}100%{transform:translateX(400%);}}
-@keyframes r-t2lo5v{0%{opacity:1;}100%{opacity:0;}}</style><link rel="icon" href="/favicon.ico"/><script type="module">globalThis.__EXPO_ROUTER_HYDRATE__=true;</script></head><body><div id="root"><div class="css-g5y9jx r-13awgt0"><!--$--><!--/$--></div></div><script src="/_expo/static/js/web/entry-28f66f2bdb0110afe61ea342a05fc636.js" defer></script>
+@keyframes r-t2lo5v{0%{opacity:1;}100%{opacity:0;}}</style><link rel="icon" href="/favicon.ico"/><script type="module">globalThis.__EXPO_ROUTER_HYDRATE__=true;</script></head><body><div id="root"><div class="css-g5y9jx r-13awgt0"><!--$--><!--/$--></div></div><script src="/_expo/static/js/web/entry-83794d4dfc1fe6082fd495c35ecef754.js" defer></script>
 </body></html>

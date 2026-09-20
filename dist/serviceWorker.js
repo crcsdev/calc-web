@@ -1,6 +1,6 @@
-// public/sw.js
+// public/serviceWorker.js
 
-const CACHE_NAME = '2026.09.20';
+const CACHE_NAME = '2026.09.20.1';
 const CACHE_FILES = [
   '/',
   '/index.html',
