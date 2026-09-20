@@ -36,7 +36,8 @@
           "image": "./assets/images/CALC_IMAGES/mono_512.png",
           "imageWidth": 76
         }
-      ]
+      ],
+      "expo-status-bar"
     ],
     "experiments": {
       "typedRoutes": true,
