@@ -9,6 +9,7 @@ export default function Root({ children }: { children: React.ReactNode }) {
       <head>
         <meta charSet="utf-8" />
         <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
 
         <ScrollViewStyleReset />
 
@@ -59,7 +60,23 @@ export default function Root({ children }: { children: React.ReactNode }) {
         <meta name="twitter:description" content="CALC is a free calculator. Simple, fast and easy to use." />
         <meta name="twitter:image" content="https://calc.lat/images/512x512(2).png" />
 
-        <meta name="theme-color" content="#FFFFFF" />
+        {/* Fix iOS Safari orientation layout shifts */}
+        <style
+          dangerouslySetInnerHTML={{
+            __html: `
+              html, body, #root {
+                height: 100%;
+                height: 100dvh; /* Dynamic Viewport Height */
+                width: 100%;
+                overflow: hidden;
+                margin: 0;
+                padding: 0;
+                -webkit-text-size-adjust: 100%; /* Prevents text scaling layout reflows */
+              }
+            `,
+          }}
+        />
+
         <link rel="manifest" href="/manifest.json" />
         <title>CALC | Minimalist Calculator</title>
       </head>

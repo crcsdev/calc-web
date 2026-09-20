@@ -15,22 +15,23 @@ export function useTheme() {
     setTextColor(isDark ? '#FFFFFF' : '#000000');
     setStatusBarStyle(isDark ? 'light-content' : 'dark-content');
     AsyncStorage.setItem('bgColor', hex);
-
-    if (Platform.OS === 'web' && typeof document !== 'undefined') {
-      let metaTag = document.querySelector('meta[name="theme-color"]');
-      if (!metaTag) {
-        metaTag = document.createElement('meta');
-        metaTag.setAttribute('name', 'theme-color');
-        document.head.appendChild(metaTag);
-      }
-      metaTag.setAttribute('content', hex);
-    }
   };
 
   const loadColor = async () => {
     const saved = await AsyncStorage.getItem('bgColor');
     if (saved) applyColor(saved);
   };
+
+  useEffect(() => {
+    if (Platform.OS !== 'web') return;
+    let meta = document.querySelector('meta[name="theme-color"]');
+    if (!meta) {
+      meta = document.createElement('meta');
+      meta.setAttribute('name', 'theme-color');
+      document.head.appendChild(meta);
+    }
+    meta.setAttribute('content', bgColor);
+  }, [bgColor]);
 
   useEffect(() => {
     if (Platform.OS !== 'android') return;
