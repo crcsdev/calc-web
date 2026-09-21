@@ -109,10 +109,10 @@ export default function MainScreen() {
   }, []);
 
   return (
-    <View style={[styles.mainContainer, { paddingTop: insets.top, backgroundColor: bgColor }]}>
+    <View style={[styles.mainContainer, { backgroundColor: bgColor }]}>
       <ExpoStatusBar style={statusBarStyle === 'light-content' ? 'light' : 'dark'} />
 
-      <View style={styles.workableContainer}>
+      <View style={[styles.workableContainer, { paddingTop: insets.top }]}>
         <View style={styles.screenContainer}>
           <NavBar
             dvh={dvh}
