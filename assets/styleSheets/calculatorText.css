@@ -4,7 +4,7 @@
   grid-template-rows: 1fr 1fr;
   background-color: var(--bg);
   grid-template-columns: 1fr;
-  width: calc(100% - 16dvh);
+  width: 75%;
   position: absolute;
   text-align: right;
   display: grid;
