@@ -5,9 +5,9 @@
   grid-template-columns: 1fr;
   border-radius: 100px;
   position: absolute;
-  margin: 1dvh 3dvh;
+  margin: 1dvh 1.5%;
   display: grid;
-  width: 10dvh;
+  width: 23%;
 }
 
 #menuButton, #historyButton {
