@@ -7,7 +7,7 @@ const popups = {
     aboutUs: document.getElementById('aboutUs'),
 };
 
-function openPopup(popupId) {
+export function openPopup(popupId) {
     const popup = popups[popupId];
     if (!popup) return;
     popup.classList.toggle('active');

@@ -134,7 +134,7 @@ const translations = {
         aria_all_clear: "Limpar tudo",
         aria_clear: "Limpar",
         aria_menu: "Abrir menu",
-        aria_menu: "Abrir histórico",
+        aria_history: "Abrir histórico", // Fixed key name from aria_menu to aria_history
         aria_lang_toggle: "Trocar idioma",
         about_title: "O que é o CALC?",
         about_desc: "CALC é uma calculadora simples e gratuita, desenvolvida para aprender programação.",

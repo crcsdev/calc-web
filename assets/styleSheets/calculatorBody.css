@@ -1,0 +1,22 @@
+#calculator {
+  background-color: var(--bg);
+  position: absolute;
+  height: 100dvh;
+  width: 100%;
+}
+
+#calculatorScreen {
+  height: calc( 100% - 75dvh );
+  width: 100%;
+}
+
+#buttons {
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(5, 1fr);
+  background-color: var(--bg);
+  position: absolute;
+  display: grid;
+  height: 75dvh;
+  width: 100%;
+  bottom: 0;
+}

@@ -1,0 +1,25 @@
+#navigationBar {
+  width: 10dvh;
+  height: calc( 100% - 2dvh );
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: 1fr 1fr;
+  background-color: color-mix(in srgb, var(--bg, #1a1a1a), #fff 20%);
+  border-radius: 100px;
+  margin: 1dvh;
+}
+
+#menuButton, #historyButton {
+  transition: transform 0.3s ease;
+  background: none;
+  margin: auto;
+  height: 100%;
+  width: 100%;
+  padding: 0;
+}
+
+#menuButton svg, #historyButton svg {
+  height: auto;
+  margin: auto;
+  width: 75%;
+}

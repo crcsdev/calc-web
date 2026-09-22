@@ -3,7 +3,7 @@
   "name": "CALC",
   "icons": [
     {
-      "src": "images/playStore/512x512.png",
+      "src": "assets/images/icon(512).png",
       "sizes": "512x512",
       "type": "image/png"
     }

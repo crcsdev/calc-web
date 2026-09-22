@@ -1,15 +1,10 @@
-#screen {
-  height: 100%;
-  width: 100%;
-}
-
 #screenText {
   -webkit-mask-image: linear-gradient(to right, transparent 0%, var(--bg) 15%);
   mask-image: linear-gradient(to right, transparent 0%, var(--bg) 15%);
   grid-template-rows: 1fr 1fr;
   background-color: var(--bg);
   grid-template-columns: 1fr;
-  width: calc(100% - 10dvh);
+  width: calc(100% - 12dvh);
   position: absolute;
   text-align: right;
   display: grid;
@@ -17,35 +12,6 @@
   margin: 1dvh;
   right: 0;
   top: 0;
-}
-
-#menuButton, #historyButton {
-  transition: transform 0.3s ease;
-  justify-content: center;
-  display: inline-flex;
-  align-items: center;
-  background: none;
-  position: fixed;
-  margin: 1dvh;
-  height: 7dvh;
-  width: 7dvh;
-  padding: 0;
-}
-
-#menuButton {
-  left: 0;
-  top: 0;
-}
-
-#historyButton {
-  top: 9dvh;
-  left: 0;
-}
-
-#menuButton svg, #historyButton svg {
-  height: auto;
-  margin: auto;
-  width: 75%;
 }
 
 #pResult,

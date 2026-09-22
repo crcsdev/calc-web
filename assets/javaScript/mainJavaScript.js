@@ -1,5 +1,12 @@
-// SERVICE WORKER
+// IMPORTS
+import * as mathOperations from './mathOperations.js';
+import * as popupsLogic from './popupsLogic.js';
 
+// WINDOW
+window.setColors = setColors;
+window.openPopup = popupsLogic.openPopup;
+
+// SERVICE WORKER
 async function registerServiceWorker() {
     if (!('serviceWorker' in navigator)) return;
 
@@ -27,7 +34,6 @@ async function registerServiceWorker() {
 registerServiceWorker();
 
 // SCHEME OF COLORS
-
 function setColors(colorScheme) {
     document.documentElement.setAttribute("data-theme", colorScheme);
     const rootStyle = getComputedStyle(document.documentElement);
@@ -37,5 +43,4 @@ function setColors(colorScheme) {
         metaThemeColor.setAttribute('content', actualBgColor);
     }
     localStorage.setItem('colorScheme', colorScheme);
-    closePopup();
 }
