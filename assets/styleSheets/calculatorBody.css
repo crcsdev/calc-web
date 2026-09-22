@@ -6,8 +6,11 @@
 }
 
 #calculatorScreen {
-  height: calc( 100% - 75dvh );
+  position: absolute;
+  height: 30dvh;
   width: 100%;
+  left: 0;
+  top: 0;
 }
 
 #buttons {
@@ -16,7 +19,7 @@
   background-color: var(--bg);
   position: absolute;
   display: grid;
-  height: 75dvh;
+  height: 70dvh;
   width: 100%;
   bottom: 0;
 }

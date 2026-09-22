@@ -129,8 +129,8 @@
 }
 
 #historyPopup {
-  width: 75%;
-  left: -75%;
+  width: 100%;
+  left: -100%;
 }
 
 #historyContent {

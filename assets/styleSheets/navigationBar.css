@@ -1,25 +1,29 @@
 #navigationBar {
-  width: 10dvh;
-  height: calc( 100% - 2dvh );
-  display: grid;
-  grid-template-columns: 1fr;
-  grid-template-rows: 1fr 1fr;
   background-color: color-mix(in srgb, var(--bg, #1a1a1a), #fff 20%);
+  grid-template-rows: 1fr 1fr;
+  height: calc( 100% - 2dvh );
+  grid-template-columns: 1fr;
   border-radius: 100px;
-  margin: 1dvh;
+  position: absolute;
+  margin: 1dvh 3dvh;
+  display: grid;
+  width: 10dvh;
 }
 
 #menuButton, #historyButton {
   transition: transform 0.3s ease;
+  justify-content: center;
+  display: inline-flex;
+  align-items: center;
   background: none;
-  margin: auto;
   height: 100%;
   width: 100%;
   padding: 0;
+  margin: 0;
 }
 
 #menuButton svg, #historyButton svg {
+  flex-shrink: 0;
   height: auto;
-  margin: auto;
   width: 75%;
 }

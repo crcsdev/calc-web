@@ -4,38 +4,32 @@
   grid-template-rows: 1fr 1fr;
   background-color: var(--bg);
   grid-template-columns: 1fr;
-  width: calc(100% - 12dvh);
+  width: calc(100% - 16dvh);
   position: absolute;
   text-align: right;
   display: grid;
-  height: 23dvh;
-  margin: 1dvh;
+  height: 100%;
+  margin: auto;
   right: 0;
   top: 0;
 }
 
 #pResult,
 #pSpam {
-
-  margin: auto 3vw;
   scrollbar-width: none;
   white-space: nowrap;
   overflow-x: auto;
+  margin: auto 3vw;
   direction: ltr;
   font-size: 7vh;
   min-width: 0;
-
 }
 
 #pResult::-webkit-scrollbar,
 #pSpam::-webkit-scrollbar {
-
   scrollbar-width: none;
-
 }
 
 #pSpam {
-
   opacity: 0.5;
-
 }

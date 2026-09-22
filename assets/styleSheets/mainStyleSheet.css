@@ -1,7 +1,7 @@
 /* style files */
 @import url('calculatorBody.css');
 @import url('calculatorButtons.css');
-@import url('calculatorDisplay.css');
+@import url('calculatorText.css');
 @import url('calculatorPopups.css');
 @import url('calculatorThemes.css');
 @import url('navigationBar.css');
@@ -40,8 +40,8 @@ button {
   border: none;
 }
 
-button, a {
-
+button,
+a {
   -webkit-tap-highlight-color: transparent;
 }
 
