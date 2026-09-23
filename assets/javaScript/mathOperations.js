@@ -1,5 +1,3 @@
-// Calculator LOGIC
-
 const pResult = document.getElementById('pResult');
 const divide = document.getElementById('divide');
 const pSpam = document.getElementById('pSpam');
@@ -36,6 +34,7 @@ function currentNumber() {
 } // HELPER TO CATCH THE NUMBERS AFTER THE LAST OPERATOR
 
 function fitResult() {
+    return;
     // Shrinks the font until the result fits on one line, down to a minimum readable size.
     const minSize = 2;
     const maxSize = 7;
