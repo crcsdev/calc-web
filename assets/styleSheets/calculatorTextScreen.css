@@ -18,6 +18,8 @@
   margin: auto 3vw;
   direction: ltr;
   min-width: 0;
+  height: 100%;
+  width: 100%;
 }
 
 #pResult::-webkit-scrollbar,
