@@ -26,11 +26,8 @@
 }
 
 #pResult {
-  justify-content: flex-end;
-  flex-direction: column;
   overflow-y: auto;
   font-size: 7vh;
-  display: flex;
 }
 
 #pSpam {
