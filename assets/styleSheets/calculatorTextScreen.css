@@ -26,6 +26,8 @@
 }
 
 #pResult {
+  overflow-wrap: break-word;
+  word-break: break-word;
   overflow-y: auto;
   font-size: 7vh;
 }
