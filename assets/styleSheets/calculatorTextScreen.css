@@ -1,5 +1,5 @@
 #screenText {
-  grid-template-rows: 2fr 1fr;
+  grid-template-rows: 4fr 1fr;
   background-color: var(--bg);
   grid-template-columns: 1fr;
   width: calc(100% - 15dvh);
