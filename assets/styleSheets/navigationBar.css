@@ -4,10 +4,10 @@
   height: calc( 100% - 2dvh );
   grid-template-columns: 1fr;
   border-radius: 100px;
+  margin: 1dvh 1.5dvh;
   position: absolute;
-  margin: 1dvh 1.5%;
   display: grid;
-  width: 23%;
+  width: 12dvh;
 }
 
 #menuButton, #historyButton {

@@ -1,15 +1,12 @@
 #screenText {
-  -webkit-mask-image: linear-gradient(to right, transparent 0%, var(--bg) 15%);
-  mask-image: linear-gradient(to right, transparent 0%, var(--bg) 15%);
   grid-template-rows: 1fr 1fr;
   background-color: var(--bg);
   grid-template-columns: 1fr;
-  width: 75%;
   position: absolute;
   text-align: right;
   display: grid;
   height: 100%;
-  margin: auto;
+  width: calc(100% - 15dvh);
   right: 0;
   top: 0;
 }

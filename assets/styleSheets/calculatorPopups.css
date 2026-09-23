@@ -129,13 +129,14 @@
 }
 
 #historyPopup {
-  width: 100%;
-  left: -100%;
+  max-width: 50dvh;
+  left: -50dvh;
+  width: 75%;
 }
 
 #historyContent {
   overflow-wrap: anywhere;
-  font-size: 5vw;
+  font-size: 5dvh;
   padding: 3px;
 }
 
