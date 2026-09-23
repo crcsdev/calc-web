@@ -16,7 +16,6 @@
   scrollbar-width: none;
   white-space: nowrap;
   font-weight: bold;
-  overflow-x: auto;
   margin: auto 3vw;
   direction: ltr;
   min-width: 0;
@@ -27,11 +26,13 @@
   scrollbar-width: none;
 }
 
-#pSpam {
+#pResult {
+  overflow-y: auto;
   font-size: 7vh;
 }
 
 #pSpam {
+  overflow-x: auto;
   font-size: 5vh;
   opacity: 0.5;
 }
