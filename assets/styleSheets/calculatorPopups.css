@@ -129,8 +129,9 @@
 }
 
 #historyPopup {
-  max-width: 50dvh;
-  left: -50dvh;
+  box-shadow: 10px 0 25px -5px rgba(0, 0, 0, 0.15);
+  max-width: 75dvh;
+  left: -75dvh;
   width: 75%;
 }
 
