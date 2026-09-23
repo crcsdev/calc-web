@@ -64,9 +64,9 @@ function formatExpression(expression) {
 function renderAndPreview() {
     // Single place that pushes resultString to the screen and refreshes the live preview.
     pResult.innerHTML = formatExpression(resultString);
-    pResult.scrollTop = pResult.scrollHeight; // To scroll the text to the bottom border
     fitResult(); // must run AFTER the new text is on screen, not before
     resultForSpam(resultString);
+    pResult.scrollTop = pResult.scrollHeight; // To scroll the text to the bottom border
 }
 
 let lastOperatorAndOperand = '';
