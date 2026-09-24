@@ -9,7 +9,7 @@
   overflow: auto;
   display: block;
   height: 98dvh;
-  margin: 1dvh;
+  padding: 1dvh;
   z-index: 3;
   right: 0;
   top: 0;
@@ -134,7 +134,6 @@
   box-shadow: 10px 0 25px -5px rgba(0, 0, 0, 0.15);
   width: calc(100% - 2dvh);
   height: 69dvh;
-  margin: 1dvh;
   bottom: 0;
 }
 
