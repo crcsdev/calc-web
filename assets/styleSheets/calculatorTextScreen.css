@@ -1,12 +1,13 @@
 #screenText {
   grid-template-rows: 4fr 1fr;
   background-color: var(--bg);
+  height: calc( 100% - 2dvh );
   grid-template-columns: 1fr;
   width: calc(100% - 15dvh);
   position: absolute;
   text-align: right;
+  margin: 1dvh 0;
   display: grid;
-  height: 100%;
   right: 0;
   top: 0;
 }
@@ -14,10 +15,7 @@
 #pResult,
 #pSpam {
   scrollbar-width: none;
-  font-weight: bold;
-  margin: auto 3vw;
   direction: ltr;
-  min-width: 0;
   height: 100%;
   width: 100%;
 }
@@ -31,12 +29,24 @@
   overflow-wrap: break-word;
   word-break: break-word;
   overflow-y: auto;
-  font-size: 7vh;
 }
 
 #pSpam {
   white-space: nowrap;
   overflow-x: auto;
+}
+
+#pResult p,
+#pSpam p {
+  font-weight: bold;
+  margin: auto 2dvh;
+}
+
+#pResult p {
+  font-size: 7vh;
+}
+
+#pSpam p {
   font-size: 5vh;
   opacity: 0.5;
 }
