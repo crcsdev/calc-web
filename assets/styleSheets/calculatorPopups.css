@@ -1,6 +1,7 @@
 .popup {
   background-color: color-mix(in srgb, var(--bg, #1a1a1a), #fff 20%);
   transition: transform 0.3s ease-in-out;
+  transform: translateX(100%);
   width: calc(100% - 17dvh);
   border-radius: 25px;
   color: var(--text);
@@ -9,12 +10,13 @@
   display: block;
   height: 98dvh;
   margin: 1dvh;
-  right: calc(-100% + 17dvh);
   z-index: 3;
+  right: 0;
+  top: 0;
 }
 
 .popup.active {
-  transform: translateX(calc(100% - 17dvh));
+  transform: translateX(0);
 }
 
 .popup::-webkit-scrollbar {
@@ -130,8 +132,10 @@
 
 #historyPopup {
   box-shadow: 10px 0 25px -5px rgba(0, 0, 0, 0.15);
-  left: -75%;
-  width: 75%;
+  width: calc(100% - 2dvh);
+  height: 69dvh;
+  margin: 1dvh;
+  bottom: 0;
 }
 
 #historyContent {
