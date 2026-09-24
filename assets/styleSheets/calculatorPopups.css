@@ -2,18 +2,19 @@
   background-color: color-mix(in srgb, var(--bg, #1a1a1a), #fff 20%);
   transition: transform 0.3s ease-in-out;
   width: calc(100% - 17dvh);
+  border-radius: 25px;
   color: var(--text);
   position: fixed;
   overflow: auto;
   display: block;
   height: 98dvh;
   margin: 1dvh;
+  right: calc(-100% + 17dvh);
   z-index: 3;
-  left: 100%;
 }
 
 .popup.active {
-  transform: translateX(-100%);
+  transform: translateX(calc(100% - 17dvh));
 }
 
 .popup::-webkit-scrollbar {
