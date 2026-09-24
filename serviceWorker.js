@@ -1,4 +1,4 @@
-const CACHE_NAME = '2026.09.24.6';
+const CACHE_NAME = '2026.09.24.7';
 const CACHE_FILES = [
     './'
 ];
