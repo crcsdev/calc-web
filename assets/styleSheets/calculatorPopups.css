@@ -1,13 +1,13 @@
 .popup {
   background-color: color-mix(in srgb, var(--bg, #1a1a1a), #fff 20%);
+  box-shadow: 10px 0 25px -5px rgba(0, 0, 0, 0.15);
   transition: transform 0.3s ease-in-out;
   transform: translateX(100%);
   width: calc(100% - 17dvh);
   border-radius: 25px;
   color: var(--text);
-  position: fixed;
+  position: absolute;
   overflow: auto;
-  display: block;
   height: 98dvh;
   margin: 1dvh;
   z-index: 3;
@@ -64,7 +64,7 @@
   position: absolute;
   max-width: 500px;
   overflow: auto;
-  height: 91dvh;
+  height: calc(100% - 9dvh);
   margin: auto;
   width: 90%;
   left: 50%;
@@ -131,7 +131,6 @@
 }
 
 #historyPopup {
-  box-shadow: 10px 0 25px -5px rgba(0, 0, 0, 0.15);
   width: calc(100% - 2dvh);
   height: 69dvh;
   margin-top: 30dvh;
