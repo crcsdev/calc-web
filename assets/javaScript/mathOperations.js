@@ -20,7 +20,7 @@ let resultString;
 
 function resultCleaner() {
     resultString = '0';
-    pResult.innerHTML = resultString;
+    pResult.innerHTML = `<p>${resultString}</p>`;
     pSpam.innerHTML = '';
     fitResult();
 } // HELPER TO CLEAN THE RESULT AND SPAM
@@ -63,7 +63,7 @@ function formatExpression(expression) {
 
 function renderAndPreview() {
     // Single place that pushes resultString to the screen and refreshes the live preview.
-    pResult.innerHTML = formatExpression(resultString);
+    pResult.innerHTML = `<p>${formatExpression(resultString)}</p>`;
     fitResult(); // must run AFTER the new text is on screen, not before
     resultForSpam(resultString);
     pResult.scrollTop = pResult.scrollHeight; // To scroll the text to the bottom border
@@ -88,7 +88,7 @@ function arithmeticOperations(expression) {
     resultString = Function(`"use strict"; return (${expression})`)();
     resultString = resolvedExpression = resultString.toString();
     pSpam.innerHTML = '';
-    pResult.innerHTML = formatExpression(resultString);
+    pResult.innerHTML = `<p>${formatExpression(resultString)}</p>`;
     addToHistory(expression, resultString);
     fitResult(); // must run AFTER the new text is on screen, not before
     resultConfirmation = true;
@@ -100,7 +100,7 @@ function resultForSpam(expression) {
     // throws a SyntaxError -- there's simply no preview to show yet in that case.
     try {
         const spamValue = Function(`"use strict"; return (${expression})`)();
-        pSpam.innerHTML = formatExpression(spamValue.toString());
+        pSpam.innerHTML = `<p>${formatExpression(spamValue.toString())}</p>`;
     } catch (error) {
         pSpam.innerHTML = '';
     }
