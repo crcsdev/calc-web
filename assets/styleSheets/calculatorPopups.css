@@ -134,7 +134,7 @@
   box-shadow: 10px 0 25px -5px rgba(0, 0, 0, 0.15);
   width: calc(100% - 2dvh);
   height: 69dvh;
-  top: 30dvh;
+  margin-top: 30dvh;
 }
 
 #historyContent {
