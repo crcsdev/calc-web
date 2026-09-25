@@ -25,7 +25,7 @@
 .popup-header {
   justify-content: right;
   display: inline-flex;
-  align-items: center;
+  align-items: right;
   color: var(--text);
   position: absolute;
   min-height: 9dvh;
@@ -63,7 +63,7 @@
   position: absolute;
   max-width: 500px;
   overflow: auto;
-  height: calc(100% - 9dvh);
+  height: auto;
   margin: auto;
   width: 90%;
   left: 50%;
@@ -72,7 +72,7 @@
 
 .popup-content button {
   color: var(--text);
-  text-align: right;
+  text-align: center;
   background: none;
   font-size: 3dvh;
   cursor: pointer;
