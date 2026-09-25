@@ -3,7 +3,6 @@
   box-shadow: 10px 0 25px -5px rgba(0, 0, 0, 0.15);
   transition: transform 0.3s ease-in-out;
   transform: translateX(200%);
-  width: calc(100% - 17dvh);
   border-radius: 25px;
   color: var(--text);
   position: absolute;
@@ -24,7 +23,7 @@
 }
 
 .popup-header {
-  justify-content: left;
+  justify-content: right;
   display: inline-flex;
   align-items: center;
   color: var(--text);
@@ -46,7 +45,7 @@
   height: 6dvh;
   width: 6dvh;
   padding: 0;
-  right: 0;
+  left: 0;
   top: 0;
 }
 
@@ -72,11 +71,11 @@
 }
 
 .popup-content button {
-  background: none;
   color: var(--text);
-  text-align: center;
-  cursor: pointer;
+  text-align: right;
+  background: none;
   font-size: 3dvh;
+  cursor: pointer;
   height: 10dvh;
   width: 100%;
   padding: 0;
@@ -144,4 +143,16 @@
 
 #historyContent div {
   margin: 3dvh 0;
+}
+
+@media (orientation: portrait) {
+  .popup {
+    width: calc(100% - 17dvh);
+  }
+}
+
+@media (orientation: landscape) {
+  .popup {
+    width: 25%;
+  }
 }

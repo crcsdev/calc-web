@@ -10,5 +10,9 @@ const popups = {
 export function openPopup(popupId) {
     const popup = popups[popupId];
     if (!popup) return;
+    if (popup === mainMenu && popup.classList.contains('active')) {
+        Object.values(popups).forEach(p => p.classList.remove('active'));
+        return;
+    }
     popup.classList.toggle('active');
 }
