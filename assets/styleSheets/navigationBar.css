@@ -1,16 +1,14 @@
 #navigationBar {
   background-color: color-mix(in srgb, var(--bg, #1a1a1a), #fff 20%);
-  grid-template-rows: 1fr 1fr;
-  height: calc( 100% - 2dvh );
-  grid-template-columns: 1fr;
   border-radius: 100px;
-  margin: 1dvh 1.5dvh;
   position: absolute;
   display: grid;
+  margin: 1dvh;
   width: 12dvh;
 }
 
-#menuButton, #historyButton {
+#menuButton,
+#historyButton {
   transition: transform 0.3s ease;
   justify-content: center;
   display: inline-flex;
@@ -22,8 +20,30 @@
   margin: 0;
 }
 
-#menuButton svg, #historyButton svg {
+#menuButton svg,
+#historyButton svg {
   flex-shrink: 0;
   height: auto;
   width: 75%;
+}
+
+@media (orientation: portrait) {
+  #navigationBar {
+    grid-template-rows: 1fr 1fr;
+    grid-template-columns: 1fr;
+    height: calc(100% - 2dvh);
+    display: grid;
+  }
+}
+
+@media (orientation: landscape) {
+  #navigationBar {
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr;
+    height: 12dvh;
+  }
+
+  #historyButton {
+    display: none;
+  }
 }
