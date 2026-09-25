@@ -28,7 +28,7 @@
   align-items: center;
   color: var(--text);
   position: absolute;
-  height: 9dvh;
+  min-height: 9dvh;
   width: 100%;
   left: 0;
   top: 0;
