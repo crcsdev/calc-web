@@ -2,7 +2,7 @@
   background-color: color-mix(in srgb, var(--bg, #1a1a1a), #fff 20%);
   box-shadow: 10px 0 25px -5px rgba(0, 0, 0, 0.15);
   transition: transform 0.3s ease-in-out;
-  transform: translateX(150%);
+  transform: translateX(200%);
   width: calc(100% - 17dvh);
   border-radius: 25px;
   color: var(--text);
