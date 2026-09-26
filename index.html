@@ -186,11 +186,11 @@
       </div>
   </main>
 
-  <div class="popup rightPopups" id="mainMenu">
-    <div class="popup-header">
+  <div class="popupContainer rightPopups" id="mainMenu">
+    <div class="popupHeader">
       <h1 data-i18n="brand_name">CALC</h1>
     </div>
-    <div class="popup-content">
+    <div class="mainMenuContent">
       <button onclick="openPopup('mathExplanations', event)">
         <h3 data-i18n="menu_math_basics">Math Basics</h3>
       </button>
@@ -227,16 +227,16 @@
     </div>
   </div>
 
-  <div class="popup bottomPopups" id="historyPopup">
-    <div class="popup-header">
+  <div class="popupContainer bottomPopups" id="historyPopup">
+    <div class="popupHeader">
       <h2 data-i18n="history">History</h2>
     </div>
-    <div class="popup-content" id="historyContent">
+    <div class="popupContent" id="historyContent">
     </div>
   </div>
 
-  <div class="popup rightPopups" id="mathExplanations">
-    <div class="popup-header">
+  <div class="popupContainer rightPopups" id="mathExplanations">
+    <div class="popupHeader">
       <button onclick="openPopup('mathExplanations', event)">
         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
           stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
@@ -246,7 +246,7 @@
       </button>
       <h2 data-i18n="math_header">Math Basics</h2>
     </div>
-    <div class="popup-content">
+    <div class="popupContent">
       <h3 data-i18n="math_intro_title">What's is Mathematics?</h3>
       <p data-i18n-html="math_intro_quote">"Mathematics is the abstract study of quantity, structure, space, and change.
         It acts as a universal language and tool, using logical reasoning, patterns,
@@ -309,8 +309,8 @@
     </div>
   </div>
 
-  <div class="popup rightPopups" id="colorCards">
-    <div class="popup-header">
+  <div class="popupContainer rightPopups" id="colorCards">
+    <div class="popupHeader">
       <button onclick="openPopup('colorCards', event)">
         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
           stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
@@ -320,7 +320,7 @@
       </button>
       <h2 data-i18n="colors_header">Colors</h2>
     </div>
-    <div class="popup-content colorCards">
+    <div class="popupContent colorCards">
       <div class="colorCard" onclick="setColors('white')">
         <div class="color" style="background-color: #FFFFFF;"></div>
         <h3 data-i18n="color_white">White</h3>
@@ -356,8 +356,8 @@
     </div>
   </div>
 
-  <div class="popup rightPopups" id="aboutUs">
-    <div class="popup-header">
+  <div class="popupContainer rightPopups" id="aboutUs">
+    <div class="popupHeader">
       <button onclick="openPopup('aboutUs', event)">
         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
           stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
@@ -367,7 +367,7 @@
       </button>
       <h2 data-i18n="menu_about">About Us</h2>
     </div>
-    <div class="popup-content">
+    <div class="popupContent">
       <h2 data-i18n="about_title">
         What's CALC?
       </h2>

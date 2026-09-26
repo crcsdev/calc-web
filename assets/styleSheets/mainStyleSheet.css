@@ -45,6 +45,10 @@ a {
   -webkit-tap-highlight-color: transparent;
 }
 
+a {
+  text-decoration: underline;
+  color: var(--text);
+}
 
 ::selection {
   background-color: var(--text);
