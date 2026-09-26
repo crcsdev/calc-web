@@ -64,13 +64,14 @@
 
 .popup-header h1 {
   text-align: center;
-  font-size: 7dvh;
+  font-size: 5dvh;
+  margin: auto;
 }
 
 .popup-header h2,
 .popup-header h3 {
-  margin: 3dvh;
-  font-size: 5dvh;
+  font-size: 3dvh;
+  margin: auto;
 }
 
 .popup-content {

@@ -1,13 +1,13 @@
 #screenText {
-  grid-template-rows: 4fr 1fr;
+  grid-template-rows: 2fr 1fr;
   background-color: var(--bg);
   height: calc( 100% - 2dvh );
   grid-template-columns: 1fr;
-  width: calc(100% - 15dvh);
+  width: calc(100% - 17dvh);
   position: absolute;
   text-align: right;
-  margin: 1dvh 0;
   display: grid;
+  margin: 1dvh;
   right: 0;
   top: 0;
 }
@@ -39,14 +39,14 @@
 #pResult p,
 #pSpam p {
   font-weight: bold;
-  margin: auto 2dvh;
+  margin: auto 1dvh;
 }
 
 #pResult p {
-  font-size: 7vh;
+  font-size: 7dvh;
 }
 
 #pSpam p {
-  font-size: 5vh;
+  font-size: 5dvh;
   opacity: 0.5;
 }
