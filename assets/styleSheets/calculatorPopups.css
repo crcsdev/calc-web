@@ -19,6 +19,7 @@
 .rightPopups {
   transition: width 0.3s ease;
   transform: translateX(200%);
+  z-index: 5;
 }
 
 .rightPopups.active {
@@ -137,8 +138,10 @@
   text-align: center;
 }
 
+#historyPopup,
 #historyPopup .popupHeader {
   background-color: var(--bg);
+  shadow: none;
 }
 
 #historyContent {
