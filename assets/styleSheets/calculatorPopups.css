@@ -54,7 +54,7 @@
 .popupHeader h1,
 .popupHeader h2,
 .popupHeader h3 {
-  font-size: 5dvh;
+  font-size: 3dvh;
   padding: 0;
   margin: 0;
 }
@@ -141,7 +141,7 @@
 #historyPopup,
 #historyPopup .popupHeader {
   background-color: var(--bg);
-  shadow: none;
+  box-shadow: none;
 }
 
 #historyContent {
