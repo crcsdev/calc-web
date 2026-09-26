@@ -41,7 +41,7 @@
   align-items: center;
   color: var(--text);
   position: absolute;
-  height: 10dvh;
+  height: 7dvh;
   width: 100%;
   left: 0;
   top: 0;
@@ -81,7 +81,7 @@
   position: absolute;
   max-width: 500px;
   overflow: auto;
-  height: calc(100% - 10dvh);
+  height: calc(100% - 7dvh);
   margin: auto;
   width: 90%;
   left: 50%;
@@ -149,12 +149,12 @@
 
 #historyContent {
   overflow-wrap: anywhere;
-  font-size: 5dvh;
+  font-size: 3dvh;
   padding: 3px;
 }
 
 #historyContent div {
-  margin: 3dvh 0;
+  margin: 1dvh 0;
 }
 
 @media (orientation: portrait) {
