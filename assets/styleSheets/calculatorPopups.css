@@ -41,12 +41,13 @@
 .popupHeader {
   background-color: color-mix(in srgb, var(--bg, #1a1a1a), #fff 20%);
   box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.15);
-  justify-content: left;
-  display: inline-flex;
+  justify-content: center;
+  display: flex;
   align-items: center;
   color: var(--text);
   height: 100%;
   width: 100%;
+  z-index: 1;
 }
 
 .popupHeader h1,
@@ -58,8 +59,11 @@
 }
 
 .popupHeader button {
-  height: 100%;
+  position: absolute;
+  background: none;
+  height: auto;
   width: 10dvh;
+  left: 0;
 }
 
 .popupHeader button svg {
@@ -90,7 +94,7 @@
   scrollbar-width: none;
   text-align: center;
   position: relative;
-  padding: 1dvh 4dvh;
+  padding: 1dvh 1vw;
   overflow: auto;
   height: 100%;
   width: 100%;
@@ -133,8 +137,12 @@
   text-align: center;
 }
 
+#historyPopup .popupHeader {
+  background-color: var(--bg);
+}
+
 #historyContent {
-  background-color: color-mix(in srgb, var(--bg, #1a1a1a), #fff 20%);
+  background-color: var(--bg);
   overflow-wrap: anywhere;
   font-size: 3dvh;
   padding: 3px;
@@ -162,7 +170,6 @@
   }
 
   #historyPopup {
-    background-color: var(--bg);
     transform: translateX(0);
     width: calc(30% - 2dvh);
     margin-top: 30dvh;

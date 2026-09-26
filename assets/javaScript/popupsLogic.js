@@ -14,7 +14,11 @@ export function openPopup(popupId) {
         return;
     }
     if (popup === mainMenu && popup.classList.contains('active')) {
-        Object.values(popups).forEach(p => p.classList.remove('active'));
+        Object.values(popups).forEach(p => {
+            if (p !== popups.historyPopup) {
+                p.classList.remove('active');
+            }
+        });
         return;
     }
     popup.classList.toggle('active');

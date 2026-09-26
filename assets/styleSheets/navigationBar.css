@@ -1,5 +1,6 @@
 #navigationBar {
   background-color: color-mix(in srgb, var(--bg, #1a1a1a), #fff 20%);
+  height: calc(100% - 2dvh);
   border-radius: 100px;
   position: absolute;
   display: grid;
@@ -31,7 +32,6 @@
   #navigationBar {
     grid-template-rows: 1fr 1fr;
     grid-template-columns: 1fr;
-    height: calc(100% - 2dvh);
     display: grid;
   }
 }
@@ -40,7 +40,6 @@
   #navigationBar {
     grid-template-columns: 1fr;
     grid-template-rows: 1fr;
-    height: 12dvh;
   }
 
   #historyButton {
