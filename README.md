@@ -4,8 +4,8 @@ Who am I? A guy with a dream XD! I think that everything is possible if your con
 
 ## Principles to follow in every crcs.dev app:
 
-1 - Simplicity: The app needs to be simple! Code and usability simplicity cannot be compromised.
-2 - Responsiveness: The app needs to auto-adapt to every screen size (like portrait and landscape).
+- Simplicity: The app needs to be simple! Code and usability simplicity cannot be compromised.
+- Responsiveness: The app needs to auto-adapt to every screen size (like portrait and landscape).
 
 # Core Design Especifications:
 
