@@ -46,7 +46,7 @@
   align-items: center;
   color: var(--text);
   display: flex;
-  padding: 5vw;
+  padding: 10vw;
   height: 100%;
   width: 100%;
   z-index: 1;
@@ -88,7 +88,7 @@
   background: none;
   font-size: 3dvh;
   cursor: pointer;
-  padding: 5vw;
+  padding: 0 5vw;
 }
 
 .popupContent {
