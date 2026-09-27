@@ -6,3 +6,14 @@ Who am I? A guy with a dream XD! I think that everything is possible if your con
 
 1 - Simplicity: The app needs to be simple! Code and usability simplicity cannot be compromised.
 2 - Responsiveness: The app needs to auto-adapt to every screen size (like portrait and landscape).
+
+# Core Design Especifications:
+
+This section is about the visual style of the crcs.dev application. Follow these specifications roughtly.
+
+## Navigation Bar:
+
+The Navigation Bar must have to has the same style on all apps:
+
+- Width: 10% of the screen height.
+- Must to have the Menu Button.
