@@ -42,7 +42,7 @@
 .popupHeader {
   background-color: color-mix(in srgb, var(--bg, #1a1a1a), #fff 20%);
   box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.15);
-  justify-content: center;
+  justify-content: flex-end;
   align-items: center;
   color: var(--text);
   padding: 0 7vw;
