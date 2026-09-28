@@ -45,7 +45,7 @@
   justify-content: flex-end;
   align-items: center;
   color: var(--text);
-  padding: 0 7vw;
+  padding: 0 5vw;
   display: flex;
   height: 100%;
   width: 100%;
@@ -84,7 +84,7 @@
 
 .mainMenuContent button {
   color: var(--text);
-  text-align: center;
+  text-align: right;
   background: none;
   font-size: 3dvh;
   cursor: pointer;
