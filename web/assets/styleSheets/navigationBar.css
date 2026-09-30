@@ -1,11 +1,19 @@
+#navigationBarContainer {
+  padding: 1dvh;
+  height: 100%;
+  width: 12dvh;
+  flex: none;
+  margin: 0;
+}
+
 #navigationBar {
   background-color: color-mix(in srgb, var(--bg, #1a1a1a), #fff 20%);
   height: calc(100% - 2dvh);
   border-radius: 100px;
-  position: absolute;
   display: grid;
-  margin: 1dvh;
-  width: 13dvh;
+  height: 100%;
+  width: 100%;
+  z-index: 1;
 }
 
 #menuButton,

@@ -1,50 +1,29 @@
-#calculator {
-  transition: width 0.3s ease;
-  background-color: var(--bg);
+#calculatorBody {
+  transition: width 0.3s ease, height 0.3s ease;
+  flex-direction: column;
   position: absolute;
-  height: 100dvh;
+  display: flex;
+  height: 100%;
   width: 100%;
   left: 0;
   top: 0;
 }
 
-#calculatorScreen {
-  transition: width 0.3s ease;
-  position: absolute;
+#calculatorHeader {
+  flex-direction: row;
+  display: flex;
   height: 30%;
   width: 100%;
-  left: 0;
-  top: 0;
-}
-
-#buttons {
-  grid-template-columns: repeat(4, 1fr);
-  grid-template-rows: repeat(5, 1fr);
-  background-color: var(--bg);
-  transition: width 0.3s ease;
-  position: absolute;
-  display: grid;
-  height: 70%;
-  bottom: 0;
-  right: 0;
 }
 
 @media (orientation: portrait) {
-  body:has(.bottomPopups.active) #calculator {
+  body:has(.bottomPopups.active) #calculatorBody {
     height: 75%;
-  }
-
-  #buttons {
-    width: 100%;
   }
 }
 
 @media (orientation: landscape) {
-  body:has(.rightPopups.active) #calculator {
+  body:has(.rightPopups.active) #calculatorBody {
     width: 75%;
-  }
-
-  #buttons {
-    width: 70%;
   }
 }

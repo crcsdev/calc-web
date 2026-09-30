@@ -5,8 +5,8 @@
   grid-template-rows: 1fr 9fr;
   grid-template-columns: 1fr;
   border-radius: 25px;
-  color: var(--text);
   position: absolute;
+  color: var(--text);
   overflow: auto;
   display: grid;
   height: 98dvh;
@@ -27,7 +27,7 @@
 }
 
 .bottomPopups {
-  transition: width 0.3s ease;
+  transition: height 0.3s ease;
   transform: translateY(200%);
 }
 

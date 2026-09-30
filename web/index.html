@@ -111,79 +111,91 @@
 
 </head>
 
-<body id="body">
+<body>
 
-  <main class="content">
-    <div id="calculator">
-      <div id="calculatorScreen">
-        <div id="navigationBar">
-          <button id="menuButton" onclick="openPopup('mainMenu', event)" data-i18n-attr="aria-label:aria_menu"
-            aria-label="Open menu">
+  <main>
+    <div id="calculatorBody">
+      <div id="calculatorHeader">
+
+        <div id="navigationBarContainer">
+          <div id="navigationBar">
+            <button id="menuButton" onclick="openPopup('mainMenu', event)" data-i18n-attr="aria-label:aria_menu"
+              aria-label="Open menu">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                class="lucide lucide-menu preview-icon">
+                <path d="M4 5h16" />
+                <path d="M4 12h16" />
+                <path d="M4 19h16" />
+              </svg>
+            </button>
+            <button id="historyButton" onclick="openPopup('historyPopup', event)"
+              data-i18n-attr="aria-label:aria_history" aria-label="Open history">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                class="lucide lucide-rotate-ccw-clock preview-icon">
+                <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+                <path d="M3 3v5h5" />
+                <path d="M12 7v5l4 2" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div id="screenContainer">
+          <div id="Screen">
+            <div id="pResult"></div>
+            <div id="pSpam"></div>
+          </div>
+        </div>
+
+      </div>
+
+      <div id="keyboardContainer">
+        <div id="Keyboard">
+          <button class="buttons">(</button>
+          <button class="buttons">)</button>
+          <button class="buttons" id="divide">÷</button>
+          <button class="buttons" id="mul">×</button>
+          <button class="buttons">7</button>
+          <button class="buttons">8</button>
+          <button class="buttons">9</button>
+          <button class="buttons">-</button>
+          <button class="buttons">4</button>
+          <button class="buttons">5</button>
+          <button class="buttons">6</button>
+          <button class="buttons">+</button>
+          <button class="buttons">1</button>
+          <button class="buttons">2</button>
+          <button class="buttons">3</button>
+          <button class="buttons" id="bEq">=</button>
+          <button class="buttons">0</button>
+          <button class="buttons">.</button>
+          <button class="buttons" id="aC" data-i18n-attr="aria-label:aria_all_clear" aria-label="Clear all">
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
               stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-              class="lucide lucide-menu preview-icon">
-              <path d="M4 5h16" />
-              <path d="M4 12h16" />
-              <path d="M4 19h16" />
+              class="lucide lucide-trash preview-icon">
+              <path d="M10 11v6" />
+              <path d="M14 11v6" />
+              <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" />
+              <path d="M3 6h18" />
+              <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
             </svg>
           </button>
-          <button id="historyButton" onclick="openPopup('historyPopup', event)" data-i18n-attr="aria-label:aria_history"
-            aria-label="Open history">
+          <button class="buttons" id="c" data-i18n-attr="aria-label:aria_clear" aria-label="Clear">
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
               stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-              class="lucide lucide-rotate-ccw-clock preview-icon">
-              <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
-              <path d="M3 3v5h5" />
-              <path d="M12 7v5l4 2" />
+              class="lucide lucide-delete preview-icon">
+              <path
+                d="M10 5a2 2 0 0 0-1.344.519l-6.328 5.74a1 1 0 0 0 0 1.481l6.328 5.741A2 2 0 0 0 10 19h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2z" />
+              <path d="m12 9 6 6" />
+              <path d="m18 9-6 6" />
             </svg>
           </button>
         </div>
-        <div id="screenText">
-          <div id="pResult"></div>
-          <div id="pSpam"></div>
-        </div>
       </div>
-      <div id="buttons">
-        <button class="buttons">(</button>
-        <button class="buttons">)</button>
-        <button class="buttons" id="divide">÷</button>
-        <button class="buttons" id="mul">×</button>
-        <button class="buttons">7</button>
-        <button class="buttons">8</button>
-        <button class="buttons">9</button>
-        <button class="buttons">-</button>
-        <button class="buttons">4</button>
-        <button class="buttons">5</button>
-        <button class="buttons">6</button>
-        <button class="buttons">+</button>
-        <button class="buttons">1</button>
-        <button class="buttons">2</button>
-        <button class="buttons">3</button>
-        <button class="buttons" id="bEq">=</button>
-        <button class="buttons">0</button>
-        <button class="buttons">.</button>
-        <button class="buttons" id="aC" data-i18n-attr="aria-label:aria_all_clear" aria-label="Clear all">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-            class="lucide lucide-trash preview-icon">
-            <path d="M10 11v6" />
-            <path d="M14 11v6" />
-            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" />
-            <path d="M3 6h18" />
-            <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
-          </svg>
-        </button>
-        <button class="buttons" id="c" data-i18n-attr="aria-label:aria_clear" aria-label="Clear">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-            class="lucide lucide-delete preview-icon">
-            <path
-              d="M10 5a2 2 0 0 0-1.344.519l-6.328 5.74a1 1 0 0 0 0 1.481l6.328 5.741A2 2 0 0 0 10 19h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2z" />
-            <path d="m12 9 6 6" />
-            <path d="m18 9-6 6" />
-          </svg>
-        </button>
-      </div>
+    </div>
+
   </main>
 
   <div class="popupContainer rightPopups" id="mainMenu">

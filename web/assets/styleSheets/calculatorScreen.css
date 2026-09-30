@@ -1,22 +1,25 @@
-#screenText {
+#screenContainer {
+  transition: width 0.3s ease;
+  flex: 1;
+}
+
+#Screen {
   grid-template-rows: 2fr 1fr;
   background-color: var(--bg);
-  height: calc( 100% - 2dvh );
   grid-template-columns: 1fr;
-  width: calc(100% - 17dvh);
-  position: absolute;
   text-align: right;
   display: grid;
-  margin: 1dvh;
-  right: 0;
-  top: 0;
+  padding: 1dvh;
+  height: 100%;
+  width: 100%;
+  margin: 0;
 }
 
 #pResult,
 #pSpam {
   scrollbar-width: none;
-  direction: ltr;
   max-height: 100%;
+  direction: ltr;
   width: 100%;
 }
 
