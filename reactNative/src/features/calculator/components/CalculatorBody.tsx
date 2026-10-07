@@ -25,6 +25,7 @@ const styles = StyleSheet.create({
     },
     headerContainer: {
         flex: 3,
+        width: "100%",
     },
     navigationBar: {
         height: "100%", 
@@ -34,6 +35,7 @@ const styles = StyleSheet.create({
     },
     footerContainer: {
         flex: 7,
+        width: "100%",
     },
     calculatorKeyboard: {
         flex: 1,
