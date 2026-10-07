@@ -4,10 +4,13 @@
     "strict": true,
     "paths": {
       "@/*": [
-        "./src/*"
+        "./*"
       ],
       "@/assets/*": [
         "./assets/*"
+      ],
+      "@features/*": [
+        "./src/features/*"
       ]
     }
   },

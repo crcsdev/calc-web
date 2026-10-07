@@ -18,7 +18,7 @@
       "adaptiveIcon": {
         "backgroundColor": "#FFFFFF",
         "foregroundImage": "./assets/images/plus(512).png",
-        "backgroundImage": "./assets/images/bg.png",
+        "backgroundImage": "./assets/images/bg(512).png",
         "monochromeImage": "./assets/images/plus(512).png"
       },
       "predictiveBackGestureEnabled": false
