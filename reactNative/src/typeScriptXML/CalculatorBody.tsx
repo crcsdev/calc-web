@@ -1,7 +1,7 @@
 import { StatusBar, StyleSheet, useColorScheme, View } from "react-native";
-import { NavigationBar } from '@/src/features/calculator/components/NavigationBar';
-import { CalculatorScreen } from '@/src/features/calculator/components/CalculatorScreen';
-import { CalculatorKeyboard } from '@/src/features/calculator/components/CalculatorKeyboard';
+import { NavigationBar } from '@/src/typeScriptXML/NavigationBar';
+import { CalculatorScreen } from '@/src/typeScriptXML/CalculatorScreen';
+import { CalculatorKeyboard } from '@/src/typeScriptXML/CalculatorKeyboard';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 export const CalculatorBody = () => {

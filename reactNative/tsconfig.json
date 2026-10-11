@@ -9,8 +9,11 @@
       "@/assets/*": [
         "./assets/*"
       ],
-      "@features/*": [
-        "./src/features/*"
+      "@ts/*": [
+        "./src/typescript/*"
+      ],
+      "@tsx/*": [
+        "./src/typescriptXML/*"
       ]
     }
   },
@@ -19,5 +22,5 @@
     "**/*.tsx",
     ".expo/types/**/*.ts",
     "expo-env.d.ts"
-  ]
+, "src/typeScript"  ]
 }
