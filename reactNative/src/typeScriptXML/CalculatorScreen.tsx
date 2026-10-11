@@ -1,26 +1,45 @@
-import { StyleProp, StyleSheet, View, ViewStyle } from "react-native";
+import { ScrollView, StyleProp, StyleSheet, Text, View, ViewStyle } from "react-native";
 
 interface CalculatorScreenProps {
     style?: StyleProp<ViewStyle>;
+    expression: string;
+    preview: string;
 }
 
-export const CalculatorScreen = ({ style }: CalculatorScreenProps) => {
+export const CalculatorScreen = ({ style, expression, preview }: CalculatorScreenProps) => {
     return (
-        <View style={[styles.calculatorScreenContainer, style]}>
-            <View style={ styles.calculatorScreen }>
-                <View id="mainExpression"></View>
-                <View id="previousResult"></View>
-            </View>
+        <View style={[styles.container, style]}>
+            <ScrollView style={styles.expressionScroll}>
+                <Text style={styles.expression}>
+                    {expression}
+                </Text>
+            </ScrollView>
+            <Text numberOfLines={1} adjustsFontSizeToFit style={styles.preview}>
+                {preview}
+            </Text>
         </View>
-    )
-}
+    );
+};
 
 const styles = StyleSheet.create({
-    calculatorScreenContainer: {
+    container: {
         flex: 1,
         padding: 10,
+        justifyContent: "flex-end",
     },
-    calculatorScreen: {
+    expressionScroll: {
+        flex: 2,
+    },
+    expression: {
+        flexGrow: 1,
+        justifyContent: 'flex-end',
+        fontSize: 48,
+        textAlign: "right",
+    },
+    preview: {
         flex: 1,
-    }
-})
+        fontSize: 24,
+        textAlign: "right",
+        opacity: 0.5,
+    },
+});

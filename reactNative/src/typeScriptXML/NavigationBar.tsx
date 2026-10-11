@@ -35,6 +35,7 @@ const styles = StyleSheet.create({
         alignItems: 'center',
         justifyContent: 'center',
         borderRadius: 100,
+        backgroundColor: '#CCCCCC',
     },
     menuButton: {
         width: "100%",

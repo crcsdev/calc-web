@@ -1,66 +1,55 @@
-window.addEventListener('DOMContentLoaded', () => {
-    const colorScheme = localStorage.getItem('colorScheme');
-    document.documentElement.setAttribute("data-theme", colorScheme);
-    const rootStyle = getComputedStyle(document.documentElement);
-    const actualBgColor = rootStyle.getPropertyValue('--bg');
-    const metaThemeColor = document.querySelector('meta[name="theme-color"]');
-    if (metaThemeColor && actualBgColor) {
-        metaThemeColor.setAttribute('content', actualBgColor);
+import React, { createContext, useContext, useState, useEffect } from 'react';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+
+export const THEMES = {
+  black: { bg: '#000000', text: '#FFFFFF', barStyle: 'light-content' },
+  white: { bg: '#FFFFFF', text: '#000000', barStyle: 'dark-content' },
+  blue: { bg: '#6667AB', text: '#FFFFFF', barStyle: 'light-content' },
+  green: { bg: '#90EE90', text: '#000000', barStyle: 'dark-content' },
+  pink: { bg: '#FFB6C1', text: '#000000', barStyle: 'dark-content' },
+  purple: { bg: '#CBC3E3', text: '#000000', barStyle: 'dark-content' },
+  yellow: { bg: '#F5DF4D', text: '#000000', barStyle: 'dark-content' },
+  red: { bg: '#BB2649', text: '#FFFFFF', barStyle: 'light-content' },
+};
+
+const ThemeContext = createContext();
+
+export const ThemeProvider = ({ children }) => {
+  const [themeKey, setThemeKey] = useState('black');
+  
+  useEffect(() => {
+    const loadTheme = async () => {
+      try {
+        const savedTheme = await AsyncStorage.getItem('colorScheme');
+        if (savedTheme && THEMES[savedTheme]) {
+          setThemeKey(savedTheme);
+        }
+      } catch (error) {
+        console.error('Failed to load theme:', error);
+      }
+    };
+    loadTheme();
+  }, []);
+
+  const setColors = async (newThemeKey) => {
+    if (THEMES[newThemeKey]) {
+      setThemeKey(newThemeKey);
+      try {
+        await AsyncStorage.getItem('colorScheme');
+        await AsyncStorage.setItem('colorScheme', newThemeKey);
+      } catch (error) {
+        console.error('Failed to save theme:', error);
+      }
     }
-})
+  };
 
-function setColors(colorScheme) {
-    document.documentElement.setAttribute("data-theme", colorScheme);
-    const rootStyle = getComputedStyle(document.documentElement);
-    const actualBgColor = rootStyle.getPropertyValue('--bg');
-    const metaThemeColor = document.querySelector('meta[name="theme-color"]');
-    if (metaThemeColor && actualBgColor) {
-        metaThemeColor.setAttribute('content', actualBgColor);
-    }
-    localStorage.setItem('colorScheme', colorScheme);
-}
+  const theme = THEMES[themeKey];
 
-:root {
-    --bg: #000000;
-    --text: #FFFFFF;
-}
+  return (
+    <ThemeContext.Provider value={{ theme, themeKey, setColors }}>
+      {children}
+    </ThemeContext.Provider>
+  );
+};
 
-[data - theme="white"] {
-    --bg: #FFFFFF;
-    --text: #000000;
-}
-
-[data - theme="black"] {
-    --bg: #000000;
-    --text: #FFFFFF;
-}
-
-[data - theme="blue"] {
-    --bg: #6667AB;
-    --text: #FFFFFF;
-}
-
-[data - theme="green"] {
-    --bg: #90EE90;
-    --text: #000000;
-}
-
-[data - theme="pink"] {
-    --bg: #FFB6C1;
-    --text: #000000;
-}
-
-[data - theme="purple"] {
-    --bg: #CBC3E3;
-    --text: #000000;
-}
-
-[data - theme="yellow"] {
-    --bg: #F5DF4D;
-    --text: #000000;
-}
-
-[data - theme="red"] {
-    --bg: #BB2649;
-    --text: #FFFFFF;
-}
+export const useTheme = () => useContext(ThemeContext);
