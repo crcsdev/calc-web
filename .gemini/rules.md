@@ -21,6 +21,7 @@
 - Format code using Prettier and run the linter before submitting code.
 - Avoid using `any` in TypeScript; explicitly type props, state, and API responses.
 - Always follow the Nielsen Heuristcs.
+- Keeps `.ts` files on typeScript folder and the `.tsx`ones on the typeScriptXML folder.
 
 ## UI & Styling
 - Keep styles organized, using `StyleSheet.create` or designated theme/design tokens.
