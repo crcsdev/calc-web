@@ -1,0 +1,31 @@
+{
+  "extends": "expo/tsconfig.base",
+  "compilerOptions": {
+    "strict": true,
+    "paths": {
+      "@/*": [
+        "./*"
+      ],
+      "@/assets/*": [
+        "./assets/*"
+      ],
+      "@ts/*": [
+        "./src/typescript/*"
+      ],
+      "@tsx/*": [
+        "./src/typescriptXML/*"
+      ]
+    }
+  },
+  "include": [
+    "**/*.ts",
+    "**/*.tsx",
+    ".expo/types/**/*.ts",
+    "expo-env.d.ts",
+    "src/typeScript"
+  ],
+  "exclude": [
+    "node_modules",
+    "example"
+  ]
+}

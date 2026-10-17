@@ -1,0 +1,73 @@
+import { useRef } from "react";
+import { ScrollView, StyleProp, StyleSheet, Text, View, ViewStyle } from "react-native";
+import { useTheme } from "@/src/typeScriptXML/colorScripts";
+
+interface CalculatorScreenProps {
+  style?: StyleProp<ViewStyle>;
+  expression: string;
+  preview: string;
+}
+
+export const CalculatorScreen = ({ style, expression, preview }: CalculatorScreenProps) => {
+  const { theme } = useTheme();
+  const expressionScrollRef = useRef<ScrollView>(null);
+
+  return (
+    <View style={[styles.container, style]}>
+      {/* Expression: 2/3 of the height, starts at the top, scrolls vertically */}
+      <ScrollView
+        ref={expressionScrollRef}
+        style={styles.expressionScroll}
+        showsVerticalScrollIndicator={false}
+        // Runs after the new content is measured, so the newest line is visible.
+        onContentSizeChange={() =>
+          expressionScrollRef.current?.scrollToEnd({ animated: false })
+        }
+      >
+        <Text style={[styles.expression, { color: theme.text }]}>{expression}</Text>
+      </ScrollView>
+
+      {/* Preview: 1/3 of the height, vertically centered */}
+      <View style={styles.previewContainer}>
+        <Text
+          numberOfLines={1}
+          adjustsFontSizeToFit
+          style={[styles.preview, { color: theme.text }]}
+        >
+          {preview}
+        </Text>
+      </View>
+    </View>
+  );
+};
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    width: "100%",
+    paddingHorizontal: 16,
+    paddingVertical: 8,
+  },
+  // flexGrow (not flex): ScrollView's own flexGrow: 1 would override "flex".
+  expressionScroll: {
+    flexGrow: 2,
+    flexBasis: 0,
+  },
+  // No alignItems here: the Text stretches to full width and textAlign aligns it.
+  expression: {
+    fontSize: 52,
+    fontWeight: "400",
+    textAlign: "right",
+  },
+  previewContainer: {
+    flexGrow: 1,
+    flexBasis: 0,
+    justifyContent: "center",
+  },
+  preview: {
+    fontSize: 28,
+    fontWeight: "300",
+    textAlign: "right",
+    opacity: 0.5,
+  },
+});

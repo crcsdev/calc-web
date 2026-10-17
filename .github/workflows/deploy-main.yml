@@ -22,7 +22,7 @@ jobs:
                 --exclude='node_modules' \
                 --exclude='.env' \
                 --exclude='deploy' \
-                ./web/ deploy/
+                ./dist/ deploy/
 
       - name: Enviar via SCP
         uses: appleboy/scp-action@v0.1.7

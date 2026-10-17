@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    calculator_widget_info.xml
+    Defines metadata for the Android Home Screen Widget (AppWidgetProviderInfo).
+    - updatePeriodMillis="0": We do not need polling updates since calculations
+      are triggered on demand by user button clicks (event-driven).
+    - resizeMode="horizontal|vertical": Users can resize the widget freely.
+-->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:minWidth="250dp"
+    android:minHeight="250dp"
+    android:targetCellWidth="4"
+    android:targetCellHeight="4"
+    android:minResizeWidth="180dp"
+    android:minResizeHeight="180dp"
+    android:updatePeriodMillis="0"
+    android:initialLayout="@layout/calculator_widget"
+    android:resizeMode="horizontal|vertical"
+    android:widgetCategory="home_screen" />
+
