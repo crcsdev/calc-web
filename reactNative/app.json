@@ -36,7 +36,8 @@
           "image": "./src/images/icon(512).png",
           "imageWidth": 76
         }
-      ]
+      ],
+      "./plugins/withCalculatorWidget"
     ],
     "experiments": {
       "typedRoutes": true,
