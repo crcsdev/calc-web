@@ -1,9 +1,11 @@
+import { ScrollViewStyleReset } from "expo-router/html";
 import type { PropsWithChildren } from "react";
 
 const SITE_URL = "https://calc.lat/";
 const TITLE = "CALC | Minimalist Calculator";
 const DESCRIPTION = "CALC is a free calculator. Simple, fast and easy to use.";
 const GA_ID = "G-E23KVH0J3N";
+const ICON = `${SITE_URL}icon-512.png`;
 
 // Inline script must go through dangerouslySetInnerHTML in JSX.
 const GTAG_SCRIPT = `
@@ -18,6 +20,14 @@ export default function Root({ children }: PropsWithChildren) {
     return (
         <html lang="en">
             <head>
+                <meta charSet="UTF-8" />
+                {/* Fixes the iOS zoom problem */}
+                <meta
+                    name="viewport"
+                    content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
+                />
+                <meta name="theme-color" content="#000000" />
+
                 {/* Google tag (gtag.js) */}
                 <script async src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} />
                 <script dangerouslySetInnerHTML={{ __html: GTAG_SCRIPT }} />
@@ -39,16 +49,19 @@ export default function Root({ children }: PropsWithChildren) {
                 <meta property="og:url" content={SITE_URL} />
                 <meta property="og:title" content={TITLE} />
                 <meta property="og:description" content={DESCRIPTION} />
-                <meta property="og:image" content={`${SITE_URL}icon-512.png`} />
+                <meta property="og:image" content={ICON} />
 
                 {/* Twitter */}
                 <meta name="twitter:card" content="summary" />
                 <meta name="twitter:url" content={SITE_URL} />
                 <meta name="twitter:title" content={TITLE} />
                 <meta name="twitter:description" content={DESCRIPTION} />
-                <meta name="twitter:image" content={`${SITE_URL}icon-512.png`} />
+                <meta name="twitter:image" content={ICON} />
 
                 <title>{TITLE}</title>
+
+                {/* Required: gives html, body and #root full height */}
+                <ScrollViewStyleReset />
             </head>
             <body>{children}</body>
         </html>
