@@ -21,6 +21,11 @@
     "**/*.ts",
     "**/*.tsx",
     ".expo/types/**/*.ts",
-    "expo-env.d.ts"
-, "src/typeScript"  ]
+    "expo-env.d.ts",
+    "src/typeScript"
+  ],
+  "exclude": [
+    "node_modules",
+    "example"
+  ]
 }

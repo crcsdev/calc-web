@@ -1,4 +1,5 @@
-// Helper to get the dvh
-import { useWindowDimensions } from "react-native";
-const { height } = useWindowDimensions();
-const dvh = height / 100; // Same role as "dvh" in CSS: sizes relative to the screen height.
+import { Dimensions, useWindowDimensions } from "react-native";
+
+// Same role as "dvh" in CSS: sizes relative to the screen height.
+export const getDvh = () => Dimensions.get("window").height / 100;
+export const useDvh = () => useWindowDimensions().height / 100;

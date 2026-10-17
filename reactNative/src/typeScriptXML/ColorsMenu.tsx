@@ -1,46 +1,150 @@
-<div class="popupContainer rightPopups" id="colorCards">
-    <div class="popupHeader">
-        <button onclick="openPopup('colorCards', event)">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                class="lucide lucide-chevron-right preview-icon">
-                <path d="m9 18 6-6-6-6" />
-            </svg>
-        </button>
-        <h2 data-i18n="colors_header">Colors</h2>
-    </div>
-    <div class="popupContent colorCards">
-        <div class="colorCard" onclick="setColors('white')">
-            <div class="color" style="background-color: #FFFFFF;"></div>
-            <h3 data-i18n="color_white">White</h3>
-        </div>
-        <div class="colorCard" onclick="setColors('black')">
-            <div class="color" style="background-color: #000000;"></div>
-            <h3 data-i18n="color_black">Black</h3>
-        </div>
-        <div class="colorCard" onclick="setColors('blue')">
-            <div class="color" style="background-color: #6667AB;"></div>
-            <h3 data-i18n="color_blue">Blue</h3>
-        </div>
-        <div class="colorCard" onclick="setColors('green')">
-            <div class="color" style="background-color: #90EE90;"></div>
-            <h3 data-i18n="color_green">Green</h3>
-        </div>
-        <div class="colorCard" onclick="setColors('pink')">
-            <div class="color" style="background-color: #FFB6C1;"></div>
-            <h3 data-i18n="color_pink">Pink</h3>
-        </div>
-        <div class="colorCard" onclick="setColors('purple')">
-            <div class="color" style="background-color: #CBC3E3;"></div>
-            <h3 data-i18n="color_purple">Purple</h3>
-        </div>
-        <div class="colorCard" onclick="setColors('yellow')">
-            <div class="color" style="background-color: #F5DF4D;"></div>
-            <h3 data-i18n="color_yellow">Yellow</h3>
-        </div>
-        <div class="colorCard" onclick="setColors('red')">
-            <div class="color" style="background-color: #BB2649;"></div>
-            <h3 data-i18n="color_red">Red</h3>
-        </div>
-    </div>
-</div>
+import React from "react";
+import { Modal, Pressable, StyleSheet, Text, View, ScrollView } from "react-native";
+import { ChevronRight, Check } from "lucide-react-native";
+import { THEMES, ThemeKey, useTheme } from "@/src/typeScript/colorScripts";
+import { useLanguage, TranslationKey } from "@/src/typeScript/translationData";
+
+interface ColorsMenuProps {
+  visible: boolean;
+  onClose: () => void;
+}
+
+const COLOR_KEYS: ThemeKey[] = [
+  "white",
+  "black",
+  "blue",
+  "green",
+  "pink",
+  "purple",
+  "yellow",
+  "red",
+];
+
+export const ColorsMenu = ({ visible, onClose }: ColorsMenuProps) => {
+  const { theme, themeKey, setColors } = useTheme();
+  const { t } = useLanguage();
+
+  return (
+    <Modal
+      visible={visible}
+      animationType="slide"
+      transparent={true}
+      onRequestClose={onClose}
+    >
+      <View style={styles.modalOverlay}>
+        <View style={[styles.container, { backgroundColor: theme.popupBg }]}>
+          <View style={[styles.header, { borderBottomColor: theme.text + "22" }]}>
+            <Pressable onPress={onClose} style={styles.backButton} hitSlop={10}>
+              <ChevronRight size={28} color={theme.text} />
+            </Pressable>
+            <Text style={[styles.headerTitle, { color: theme.text }]}>
+              {t("colors_header")}
+            </Text>
+          </View>
+
+          <ScrollView contentContainerStyle={styles.content}>
+            <View style={styles.grid}>
+              {COLOR_KEYS.map((key) => {
+                const colorValue = THEMES[key].bg;
+                const isSelected = themeKey === key;
+                const labelKey = `color_${key}` as TranslationKey;
+
+                return (
+                  <Pressable
+                    key={key}
+                    style={[
+                      styles.colorCard,
+                      { borderColor: isSelected ? theme.text : "transparent" },
+                    ]}
+                    onPress={() => setColors(key)}
+                  >
+                    <View
+                      style={[
+                        styles.colorSample,
+                        {
+                          backgroundColor: colorValue,
+                          borderColor: key === "white" ? "#cccccc" : "transparent",
+                          borderWidth: 1,
+                        },
+                      ]}
+                    >
+                      {isSelected && (
+                        <Check
+                          size={24}
+                          color={THEMES[key].text}
+                        />
+                      )}
+                    </View>
+                    <Text style={[styles.colorName, { color: theme.text }]}>
+                      {t(labelKey)}
+                    </Text>
+                  </Pressable>
+                );
+              })}
+            </View>
+          </ScrollView>
+        </View>
+      </View>
+    </Modal>
+  );
+};
+
+const styles = StyleSheet.create({
+  modalOverlay: {
+    flex: 1,
+    backgroundColor: "rgba(0, 0, 0, 0.4)",
+    justifyContent: "flex-end",
+  },
+  container: {
+    height: "85%",
+    borderTopLeftRadius: 24,
+    borderTopRightRadius: 24,
+    paddingHorizontal: 20,
+    paddingTop: 16,
+    paddingBottom: 32,
+    boxShadow: "0px -3px 10px rgba(0, 0, 0, 0.2)",
+    elevation: 8,
+  },
+  header: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    paddingBottom: 16,
+    borderBottomWidth: StyleSheet.hairlineWidth,
+  },
+  backButton: {
+    padding: 4,
+  },
+  headerTitle: {
+    fontSize: 20,
+    fontWeight: "600",
+  },
+  content: {
+    paddingVertical: 20,
+  },
+  grid: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+    justifyContent: "space-between",
+    rowGap: 16,
+  },
+  colorCard: {
+    width: "48%",
+    alignItems: "center",
+    padding: 10,
+    borderRadius: 16,
+    borderWidth: 2,
+  },
+  colorSample: {
+    width: "100%",
+    height: 70,
+    borderRadius: 12,
+    alignItems: "center",
+    justifyContent: "center",
+    marginBottom: 8,
+  },
+  colorName: {
+    fontSize: 16,
+    fontWeight: "500",
+  },
+});
