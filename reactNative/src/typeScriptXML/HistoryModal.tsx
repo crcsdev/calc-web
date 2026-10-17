@@ -1,5 +1,13 @@
-import React from "react";
-import { Modal, Pressable, StyleSheet, Text, View, ScrollView } from "react-native";
+import React, { useEffect, useRef } from "react";
+import {
+  Animated,
+  Modal,
+  Pressable,
+  StyleSheet,
+  Text,
+  View,
+  ScrollView,
+} from "react-native";
 import { ChevronRight, Trash2 } from "lucide-react-native";
 import { useTheme } from "@/src/typeScript/colorScripts";
 import { useLanguage } from "@/src/typeScript/translationData";
@@ -28,77 +36,124 @@ export const HistoryModal = ({
   const { theme } = useTheme();
   const { t } = useLanguage();
 
+  // ── Animation values ──────────────────────────────────────────────────────
+  const scaleAnim = useRef(new Animated.Value(0.88)).current;
+  const opacityAnim = useRef(new Animated.Value(0)).current;
+
+  useEffect(() => {
+    if (visible) {
+      // Fade in + scale up simultaneously
+      Animated.parallel([
+        Animated.timing(opacityAnim, {
+          toValue: 1,
+          duration: 180,
+          useNativeDriver: true,
+        }),
+        Animated.timing(scaleAnim, {
+          toValue: 1,
+          duration: 180,
+          useNativeDriver: true,
+        }),
+      ]).start();
+    } else {
+      // Reset so the animation plays fresh next time
+      opacityAnim.setValue(0);
+      scaleAnim.setValue(0.88);
+    }
+  }, [visible]);
+
   return (
     <Modal
       visible={visible}
-      animationType="slide"
+      animationType="fade"
       transparent={true}
       onRequestClose={onClose}
     >
-      <View style={styles.modalOverlay}>
-        <View style={[styles.container, { backgroundColor: theme.popupBg }]}>
-          <View style={[styles.header, { borderBottomColor: theme.text + "22" }]}>
-            <Pressable onPress={onClose} style={styles.iconButton} hitSlop={10}>
-              <ChevronRight size={28} color={theme.text} />
-            </Pressable>
-            <Text style={[styles.headerTitle, { color: theme.text }]}>
-              {t("history")}
-            </Text>
-            {history.length > 0 ? (
-              <Pressable
-                onPress={onClearHistory}
-                style={styles.iconButton}
-                hitSlop={10}
-              >
-                <Trash2 size={22} color={theme.text} />
+      {/*
+        Outer Pressable = backdrop.
+        The history bubble appears slightly lower than the MainMenu because
+        the History button (↺) is at the bottom of the nav bar.
+        paddingTop: 160 places the bubble near the bottom button.
+      */}
+      <Pressable style={styles.modalOverlay} onPress={onClose}>
+        {/* Inner Pressable stops tap propagation — clicking inside won't close */}
+        <Pressable onPress={() => {}}>
+          <Animated.View
+            style={[
+              styles.container,
+              {
+                backgroundColor: theme.popupBg,
+                opacity: opacityAnim,
+                transform: [{ scale: scaleAnim }],
+              },
+            ]}
+          >
+            {/* ── Header ──────────────────────────────────────────────── */}
+            <View style={[styles.header, { borderBottomColor: theme.text + "22" }]}>
+              <Pressable onPress={onClose} style={styles.iconButton} hitSlop={10}>
+                <ChevronRight size={24} color={theme.text} />
               </Pressable>
-            ) : (
-              <View style={{ width: 28 }} />
-            )}
-          </View>
+              <Text style={[styles.headerTitle, { color: theme.text }]}>
+                {t("history")}
+              </Text>
+              {history.length > 0 ? (
+                <Pressable
+                  onPress={onClearHistory}
+                  style={styles.iconButton}
+                  hitSlop={10}
+                >
+                  <Trash2 size={20} color={theme.text} />
+                </Pressable>
+              ) : (
+                // Spacer to keep the title centered
+                <View style={{ width: 28 }} />
+              )}
+            </View>
 
-          <ScrollView contentContainerStyle={styles.content}>
-            {history.length === 0 ? (
-              <View style={styles.emptyContainer}>
-                <Text style={[styles.emptyText, { color: theme.text }]}>
-                  {t("history_empty")}
-                </Text>
-              </View>
-            ) : (
-              history
-                .slice()
-                .reverse()
-                .map((item, index) => (
-                  <Pressable
-                    key={index}
-                    style={({ pressed }) => [
-                      styles.historyRow,
-                      {
-                        backgroundColor: pressed
-                          ? theme.text + "15"
-                          : "transparent",
-                        borderColor: theme.text + "22",
-                      },
-                    ]}
-                    onPress={() => {
-                      onSelectEntry(item);
-                      onClose();
-                    }}
-                  >
-                    <Text
-                      style={[styles.expressionText, { color: theme.text }]}
+            {/* ── History list ────────────────────────────────────────── */}
+            <ScrollView contentContainerStyle={styles.content}>
+              {history.length === 0 ? (
+                <View style={styles.emptyContainer}>
+                  <Text style={[styles.emptyText, { color: theme.text }]}>
+                    {t("history_empty")}
+                  </Text>
+                </View>
+              ) : (
+                history
+                  .slice()
+                  .reverse()
+                  .map((item, index) => (
+                    <Pressable
+                      key={index}
+                      style={({ pressed }) => [
+                        styles.historyRow,
+                        {
+                          backgroundColor: pressed
+                            ? theme.text + "15"
+                            : "transparent",
+                          borderColor: theme.text + "22",
+                        },
+                      ]}
+                      onPress={() => {
+                        onSelectEntry(item);
+                        onClose();
+                      }}
                     >
-                      {formatExpression(item.expression)}
-                    </Text>
-                    <Text style={[styles.resultText, { color: theme.text }]}>
-                      = {formatExpression(item.result)}
-                    </Text>
-                  </Pressable>
-                ))
-            )}
-          </ScrollView>
-        </View>
-      </View>
+                      <Text
+                        style={[styles.expressionText, { color: theme.text }]}
+                      >
+                        {formatExpression(item.expression)}
+                      </Text>
+                      <Text style={[styles.resultText, { color: theme.text }]}>
+                        = {formatExpression(item.result)}
+                      </Text>
+                    </Pressable>
+                  ))
+              )}
+            </ScrollView>
+          </Animated.View>
+        </Pressable>
+      </Pressable>
     </Modal>
   );
 };
@@ -106,60 +161,63 @@ export const HistoryModal = ({
 const styles = StyleSheet.create({
   modalOverlay: {
     flex: 1,
-    backgroundColor: "rgba(0, 0, 0, 0.4)",
-    justifyContent: "flex-end",
+    backgroundColor: "rgba(0, 0, 0, 0.08)",
+    justifyContent: "flex-start",
+    alignItems: "flex-start",
+    // History button is in the lower half of the nav bar — offset lower
+    paddingTop: 160,
+    paddingLeft: 104,
   },
   container: {
-    height: "85%",
-    borderTopLeftRadius: 24,
-    borderTopRightRadius: 24,
-    paddingHorizontal: 20,
-    paddingTop: 16,
-    paddingBottom: 32,
-    boxShadow: "0px -3px 10px rgba(0, 0, 0, 0.2)",
-    elevation: 8,
+    width: 300,
+    maxHeight: 520, // taller — history can have many entries
+    borderRadius: 20,
+    paddingHorizontal: 16,
+    paddingTop: 14,
+    paddingBottom: 20,
+    boxShadow: "0px 8px 24px rgba(0, 0, 0, 0.25)",
+    elevation: 12,
   },
   header: {
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
-    paddingBottom: 16,
+    paddingBottom: 12,
     borderBottomWidth: StyleSheet.hairlineWidth,
   },
   iconButton: {
     padding: 4,
   },
   headerTitle: {
-    fontSize: 20,
+    fontSize: 18,
     fontWeight: "600",
   },
   content: {
-    paddingVertical: 12,
+    paddingVertical: 8,
   },
   emptyContainer: {
-    paddingVertical: 60,
+    paddingVertical: 40,
     alignItems: "center",
     justifyContent: "center",
   },
   emptyText: {
-    fontSize: 16,
+    fontSize: 15,
     opacity: 0.6,
   },
   historyRow: {
-    paddingVertical: 14,
-    paddingHorizontal: 12,
-    borderRadius: 12,
+    paddingVertical: 12,
+    paddingHorizontal: 8,
+    borderRadius: 10,
     borderBottomWidth: StyleSheet.hairlineWidth,
     alignItems: "flex-end",
-    gap: 4,
+    gap: 2,
   },
   expressionText: {
-    fontSize: 16,
+    fontSize: 14,
     opacity: 0.7,
   },
   resultText: {
-    fontSize: 22,
+    fontSize: 20,
     fontWeight: "600",
   },
 });
-

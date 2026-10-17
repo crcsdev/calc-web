@@ -1,5 +1,13 @@
-import React from "react";
-import { Modal, Pressable, StyleSheet, Text, View, ScrollView } from "react-native";
+import React, { useEffect, useRef } from "react";
+import {
+  Animated,
+  Modal,
+  Pressable,
+  StyleSheet,
+  Text,
+  View,
+  ScrollView,
+} from "react-native";
 import { ChevronRight, Check } from "lucide-react-native";
 import { THEMES, ThemeKey, useTheme } from "@/src/typeScript/colorScripts";
 import { useLanguage, TranslationKey } from "@/src/typeScript/translationData";
@@ -24,67 +32,105 @@ export const ColorsMenu = ({ visible, onClose }: ColorsMenuProps) => {
   const { theme, themeKey, setColors } = useTheme();
   const { t } = useLanguage();
 
+  // ── Animation values ──────────────────────────────────────────────────────
+  const scaleAnim = useRef(new Animated.Value(0.88)).current;
+  const opacityAnim = useRef(new Animated.Value(0)).current;
+
+  useEffect(() => {
+    if (visible) {
+      // Fade in + scale up when the bubble appears
+      Animated.parallel([
+        Animated.timing(opacityAnim, {
+          toValue: 1,
+          duration: 180,
+          useNativeDriver: true,
+        }),
+        Animated.timing(scaleAnim, {
+          toValue: 1,
+          duration: 180,
+          useNativeDriver: true,
+        }),
+      ]).start();
+    } else {
+      opacityAnim.setValue(0);
+      scaleAnim.setValue(0.88);
+    }
+  }, [visible]);
+
   return (
     <Modal
       visible={visible}
-      animationType="slide"
+      animationType="fade"
       transparent={true}
       onRequestClose={onClose}
     >
-      <View style={styles.modalOverlay}>
-        <View style={[styles.container, { backgroundColor: theme.popupBg }]}>
-          <View style={[styles.header, { borderBottomColor: theme.text + "22" }]}>
-            <Pressable onPress={onClose} style={styles.backButton} hitSlop={10}>
-              <ChevronRight size={28} color={theme.text} />
-            </Pressable>
-            <Text style={[styles.headerTitle, { color: theme.text }]}>
-              {t("colors_header")}
-            </Text>
-          </View>
-
-          <ScrollView contentContainerStyle={styles.content}>
-            <View style={styles.grid}>
-              {COLOR_KEYS.map((key) => {
-                const colorValue = THEMES[key].bg;
-                const isSelected = themeKey === key;
-                const labelKey = `color_${key}` as TranslationKey;
-
-                return (
-                  <Pressable
-                    key={key}
-                    style={[
-                      styles.colorCard,
-                      { borderColor: isSelected ? theme.text : "transparent" },
-                    ]}
-                    onPress={() => setColors(key)}
-                  >
-                    <View
-                      style={[
-                        styles.colorSample,
-                        {
-                          backgroundColor: colorValue,
-                          borderColor: key === "white" ? "#cccccc" : "transparent",
-                          borderWidth: 1,
-                        },
-                      ]}
-                    >
-                      {isSelected && (
-                        <Check
-                          size={24}
-                          color={THEMES[key].text}
-                        />
-                      )}
-                    </View>
-                    <Text style={[styles.colorName, { color: theme.text }]}>
-                      {t(labelKey)}
-                    </Text>
-                  </Pressable>
-                );
-              })}
+      {/* Backdrop — tap outside to close */}
+      <Pressable style={styles.modalOverlay} onPress={onClose}>
+        {/* Inner wrapper stops tap from propagating to the backdrop */}
+        <Pressable onPress={() => {}}>
+          <Animated.View
+            style={[
+              styles.container,
+              {
+                backgroundColor: theme.popupBg,
+                opacity: opacityAnim,
+                transform: [{ scale: scaleAnim }],
+              },
+            ]}
+          >
+            {/* ── Header ──────────────────────────────────────────────── */}
+            <View style={[styles.header, { borderBottomColor: theme.text + "22" }]}>
+              <Pressable onPress={onClose} style={styles.backButton} hitSlop={10}>
+                <ChevronRight size={24} color={theme.text} />
+              </Pressable>
+              <Text style={[styles.headerTitle, { color: theme.text }]}>
+                {t("colors_header")}
+              </Text>
             </View>
-          </ScrollView>
-        </View>
-      </View>
+
+            {/* ── Color grid ──────────────────────────────────────────── */}
+            <ScrollView contentContainerStyle={styles.content}>
+              <View style={styles.grid}>
+                {COLOR_KEYS.map((key) => {
+                  const colorValue = THEMES[key].bg;
+                  const isSelected = themeKey === key;
+                  const labelKey = `color_${key}` as TranslationKey;
+
+                  return (
+                    <Pressable
+                      key={key}
+                      style={[
+                        styles.colorCard,
+                        { borderColor: isSelected ? theme.text : "transparent" },
+                      ]}
+                      onPress={() => setColors(key)}
+                    >
+                      {/* Color swatch */}
+                      <View
+                        style={[
+                          styles.colorSample,
+                          {
+                            backgroundColor: colorValue,
+                            borderColor: key === "white" ? "#cccccc" : "transparent",
+                            borderWidth: 1,
+                          },
+                        ]}
+                      >
+                        {isSelected && (
+                          <Check size={20} color={THEMES[key].text} />
+                        )}
+                      </View>
+                      <Text style={[styles.colorName, { color: theme.text }]}>
+                        {t(labelKey)}
+                      </Text>
+                    </Pressable>
+                  );
+                })}
+              </View>
+            </ScrollView>
+          </Animated.View>
+        </Pressable>
+      </Pressable>
     </Modal>
   );
 };
@@ -92,59 +138,62 @@ export const ColorsMenu = ({ visible, onClose }: ColorsMenuProps) => {
 const styles = StyleSheet.create({
   modalOverlay: {
     flex: 1,
-    backgroundColor: "rgba(0, 0, 0, 0.4)",
-    justifyContent: "flex-end",
+    backgroundColor: "rgba(0, 0, 0, 0.08)",
+    justifyContent: "flex-start",
+    alignItems: "flex-start",
+    paddingTop: 60,
+    paddingLeft: 104,
   },
   container: {
-    height: "85%",
-    borderTopLeftRadius: 24,
-    borderTopRightRadius: 24,
-    paddingHorizontal: 20,
-    paddingTop: 16,
-    paddingBottom: 32,
-    boxShadow: "0px -3px 10px rgba(0, 0, 0, 0.2)",
-    elevation: 8,
+    width: 300,
+    maxHeight: 480,
+    borderRadius: 20,
+    paddingHorizontal: 16,
+    paddingTop: 14,
+    paddingBottom: 20,
+    boxShadow: "0px 8px 24px rgba(0, 0, 0, 0.25)",
+    elevation: 12,
   },
   header: {
     flexDirection: "row",
     alignItems: "center",
-    justifyContent: "space-between",
-    paddingBottom: 16,
+    paddingBottom: 12,
     borderBottomWidth: StyleSheet.hairlineWidth,
+    gap: 8,
   },
   backButton: {
     padding: 4,
   },
   headerTitle: {
-    fontSize: 20,
+    fontSize: 18,
     fontWeight: "600",
   },
   content: {
-    paddingVertical: 20,
+    paddingVertical: 16,
   },
   grid: {
     flexDirection: "row",
     flexWrap: "wrap",
     justifyContent: "space-between",
-    rowGap: 16,
+    rowGap: 12,
   },
   colorCard: {
     width: "48%",
     alignItems: "center",
-    padding: 10,
-    borderRadius: 16,
+    padding: 8,
+    borderRadius: 14,
     borderWidth: 2,
   },
   colorSample: {
     width: "100%",
-    height: 70,
-    borderRadius: 12,
+    height: 56,
+    borderRadius: 10,
     alignItems: "center",
     justifyContent: "center",
-    marginBottom: 8,
+    marginBottom: 6,
   },
   colorName: {
-    fontSize: 16,
+    fontSize: 14,
     fontWeight: "500",
   },
 });

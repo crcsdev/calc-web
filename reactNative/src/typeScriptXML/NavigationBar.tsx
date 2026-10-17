@@ -17,6 +17,7 @@ export const NavigationBar = ({
   const { theme } = useTheme();
 
   return (
+    // Outer container: 1.5× wider than before (64 → 96)
     <View style={[styles.navigationBarContainer, style]}>
       <View
         style={[
@@ -24,6 +25,7 @@ export const NavigationBar = ({
           { backgroundColor: theme.popupBg },
         ]}
       >
+        {/* Menu button (☰) — opens the main menu bubble */}
         <Pressable
           style={({ pressed }) => [
             styles.menuButton,
@@ -32,8 +34,10 @@ export const NavigationBar = ({
           onPress={onPressMenu}
           hitSlop={8}
         >
-          <Menu size={28} color={theme.text} />
+          <Menu size={34} color={theme.text} />
         </Pressable>
+
+        {/* History button (↺) — opens the history bubble */}
         <Pressable
           style={({ pressed }) => [
             styles.menuButton,
@@ -42,7 +46,7 @@ export const NavigationBar = ({
           onPress={onPressHistory}
           hitSlop={8}
         >
-          <RotateCcwClock size={28} color={theme.text} />
+          <RotateCcwClock size={34} color={theme.text} />
         </Pressable>
       </View>
     </View>
@@ -51,7 +55,8 @@ export const NavigationBar = ({
 
 const styles = StyleSheet.create({
   navigationBarContainer: {
-    width: 64,
+    // 1.5× the original 64px width
+    width: 96,
     paddingVertical: 8,
     paddingHorizontal: 8,
     alignItems: "center",
@@ -63,13 +68,16 @@ const styles = StyleSheet.create({
     flexDirection: "column",
     alignItems: "center",
     justifyContent: "space-around",
-    borderRadius: 32,
-    paddingVertical: 12,
+    // 1.5× the original 32px radius (keeps the pill shape)
+    borderRadius: 48,
+    // 1.5× the original 12px vertical padding
+    paddingVertical: 18,
   },
   menuButton: {
     width: "100%",
     alignItems: "center",
     justifyContent: "center",
-    paddingVertical: 12,
+    // 1.5× the original 12px vertical padding
+    paddingVertical: 18,
   },
 });
