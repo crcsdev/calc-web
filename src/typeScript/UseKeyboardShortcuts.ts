@@ -4,6 +4,7 @@ import { Platform } from "react-native";
 interface KeyboardShortcutsOptions {
     onKey: (key: string) => void; // same handler the on-screen keyboard uses
     getText: () => string; // text copied with Ctrl+C
+    enabled?: boolean; // false while a modal is open
 }
 
 // Physical keys that map to a different calculator key.
@@ -25,17 +26,25 @@ const toCalculatorKey = (key: string) =>
     KEY_ALIASES[key] ?? (DIRECT_KEYS.has(key) ? key : undefined);
 
 // Web only: physical keyboard, Ctrl+C and paste support.
-export const useKeyboardShortcuts = ({ onKey, getText }: KeyboardShortcutsOptions) => {
-    // Refs keep the listeners attached once while always calling the latest handlers.
+export const useKeyboardShortcuts = ({
+    onKey,
+    getText,
+    enabled = true,
+}: KeyboardShortcutsOptions) => {
+    // Refs keep the listeners attached once while always calling the latest values.
     const onKeyRef = useRef(onKey);
     const getTextRef = useRef(getText);
+    const enabledRef = useRef(enabled);
     onKeyRef.current = onKey;
     getTextRef.current = getText;
+    enabledRef.current = enabled;
 
     useEffect(() => {
         if (Platform.OS !== "web") return;
 
         const handleKeyDown = (event: KeyboardEvent) => {
+            if (!enabledRef.current) return;
+
             if (event.ctrlKey || event.metaKey) {
                 if (event.key.toLowerCase() === "c") {
                     navigator.clipboard?.writeText(getTextRef.current()).catch(console.error);
@@ -51,6 +60,8 @@ export const useKeyboardShortcuts = ({ onKey, getText }: KeyboardShortcutsOption
         };
 
         const handlePaste = (event: ClipboardEvent) => {
+            if (!enabledRef.current) return;
+
             const pasted = event.clipboardData?.getData("text") ?? "";
             pasted
                 .replace(/[^0-9.+\-*/()]/g, "")

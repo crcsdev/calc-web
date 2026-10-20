@@ -1,7 +1,6 @@
-import React from "react";
+import { useTheme } from "@/src/typeScriptXML/ColorScripts";
+import { Delete, Trash2 } from "lucide-react-native";
 import { Pressable, StyleProp, StyleSheet, Text, View, ViewStyle } from "react-native";
-import { Trash2, Delete } from "lucide-react-native";
-import { useTheme } from "@/src/typeScriptXML/colorScripts";
 
 interface CalculatorKeyboardProps {
   style?: StyleProp<ViewStyle>;

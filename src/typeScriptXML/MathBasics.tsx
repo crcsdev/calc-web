@@ -1,16 +1,16 @@
-import React, { useEffect, useRef } from "react";
-import {
-  Animated,
-  Modal,
-  Pressable,
-  StyleSheet,
-  Text,
-  View,
-  ScrollView,
-} from "react-native";
+import { useTheme } from "@/src/typeScriptXML/ColorScripts";
+import { useLanguage } from "@/src/typeScriptXML/TranslationData";
 import { ChevronRight } from "lucide-react-native";
-import { useTheme } from "@/src/typeScriptXML/colorScripts";
-import { useLanguage } from "@/src/typeScriptXML/translationData";
+import { useEffect, useRef } from "react";
+import {
+    Animated,
+    Modal,
+    Pressable,
+    ScrollView,
+    StyleSheet,
+    Text,
+    View,
+} from "react-native";
 
 interface MathBasicsProps {
   visible: boolean;

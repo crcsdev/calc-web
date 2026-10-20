@@ -1,17 +1,17 @@
-import React, { useEffect, useRef } from "react";
-import {
-  Animated,
-  Modal,
-  Pressable,
-  StyleSheet,
-  Text,
-  View,
-  ScrollView,
-} from "react-native";
+import { formatExpression } from "@/src/typeScript/MathOperations";
+import { useTheme } from "@/src/typeScriptXML/ColorScripts";
+import { useLanguage } from "@/src/typeScriptXML/TranslationData";
 import { ChevronRight, Trash2 } from "lucide-react-native";
-import { useTheme } from "@/src/typeScriptXML/colorScripts";
-import { useLanguage } from "@/src/typeScriptXML/translationData";
-import { formatExpression } from "@/src/typeScript/mathOperations";
+import { useEffect, useRef } from "react";
+import {
+    Animated,
+    Modal,
+    Pressable,
+    ScrollView,
+    StyleSheet,
+    Text,
+    View,
+} from "react-native";
 
 export interface HistoryItem {
   expression: string;

@@ -1,6 +1,6 @@
+import { useTheme } from "@/src/typeScriptXML/ColorScripts";
 import { useRef } from "react";
 import { ScrollView, StyleProp, StyleSheet, Text, View, ViewStyle } from "react-native";
-import { useTheme } from "@/src/typeScriptXML/colorScripts";
 
 interface CalculatorScreenProps {
   style?: StyleProp<ViewStyle>;

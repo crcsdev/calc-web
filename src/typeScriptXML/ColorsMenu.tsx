@@ -1,16 +1,16 @@
-import React, { useEffect, useRef } from "react";
+import { THEMES, ThemeKey, useTheme } from "@/src/typeScriptXML/ColorScripts";
+import { TranslationKey, useLanguage } from "@/src/typeScriptXML/TranslationData";
+import { Check, ChevronRight } from "lucide-react-native";
+import { useEffect, useRef } from "react";
 import {
-  Animated,
-  Modal,
-  Pressable,
-  StyleSheet,
-  Text,
-  View,
-  ScrollView,
+    Animated,
+    Modal,
+    Pressable,
+    ScrollView,
+    StyleSheet,
+    Text,
+    View,
 } from "react-native";
-import { ChevronRight, Check } from "lucide-react-native";
-import { THEMES, ThemeKey, useTheme } from "@/src/typeScriptXML/colorScripts";
-import { useLanguage, TranslationKey } from "@/src/typeScriptXML/translationData";
 
 interface ColorsMenuProps {
   visible: boolean;

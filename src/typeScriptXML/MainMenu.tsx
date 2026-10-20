@@ -1,17 +1,17 @@
-import React, { useEffect, useRef } from "react";
-import {
-  Animated,
-  Modal,
-  Pressable,
-  StyleSheet,
-  Text,
-  View,
-  ScrollView,
-} from "react-native";
-import { ChevronRight, X } from "lucide-react-native";
+import { useTheme } from "@/src/typeScriptXML/ColorScripts";
+import { useLanguage } from "@/src/typeScriptXML/TranslationData";
 import * as Linking from "expo-linking";
-import { useTheme } from "@/src/typeScriptXML/colorScripts";
-import { useLanguage } from "@/src/typeScriptXML/translationData";
+import { ChevronRight, X } from "lucide-react-native";
+import { useEffect, useRef } from "react";
+import {
+    Animated,
+    Modal,
+    Pressable,
+    ScrollView,
+    StyleSheet,
+    Text,
+    View,
+} from "react-native";
 
 interface MainMenuProps {
   visible: boolean;

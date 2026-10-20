@@ -1,7 +1,6 @@
-import React from "react";
-import { Pressable, StyleProp, StyleSheet, View, ViewStyle } from "react-native";
+import { useTheme } from "@/src/typeScriptXML/ColorScripts";
 import { Menu, RotateCcwClock } from "lucide-react-native";
-import { useTheme } from "@/src/typeScriptXML/colorScripts";
+import { Pressable, StyleProp, StyleSheet, View, ViewStyle } from "react-native";
 
 interface NavigationBarProps {
   style?: StyleProp<ViewStyle>;
