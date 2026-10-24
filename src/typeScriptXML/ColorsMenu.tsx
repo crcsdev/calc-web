@@ -1,15 +1,15 @@
 import { THEMES, ThemeKey, useTheme } from "@/src/typeScriptXML/ColorScripts";
 import { TranslationKey, useLanguage } from "@/src/typeScriptXML/TranslationData";
-import { Check, ChevronRight } from "lucide-react-native";
+import { Check } from "lucide-react-native";
 import { useEffect, useRef } from "react";
 import {
-    Animated,
-    Modal,
-    Pressable,
-    ScrollView,
-    StyleSheet,
-    Text,
-    View,
+  Animated,
+  Modal,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  View,
 } from "react-native";
 
 interface ColorsMenuProps {
@@ -80,12 +80,14 @@ export const ColorsMenu = ({ visible, onClose }: ColorsMenuProps) => {
           >
             {/* ── Header ──────────────────────────────────────────────── */}
             <View style={[styles.header, { borderBottomColor: theme.text + "22" }]}>
-              <Pressable onPress={onClose} style={styles.backButton} hitSlop={10}>
-                <ChevronRight size={24} color={theme.text} />
-              </Pressable>
               <Text style={[styles.headerTitle, { color: theme.text }]}>
                 {t("colors_header")}
               </Text>
+              <Pressable onPress={onClose} style={styles.backButton} hitSlop={10}>
+                <Text style={[styles.backText, { color: theme.text }]}>
+                  {t("header_return")}
+                </Text>
+              </Pressable>
             </View>
 
             {/* ── Color grid ──────────────────────────────────────────── */}
@@ -143,13 +145,13 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: "rgba(0, 0, 0, 0.08)",
     justifyContent: "flex-start",
-    alignItems: "flex-start",
+    alignItems: "flex-end",
     paddingTop: 8,
-    paddingLeft: 104,
+    paddingRight: 8,
   },
   container: {
-    maxWidth: 200,
-    maxHeight: 480,
+    width: 300,
+    maxHeight: 400,
     borderRadius: 20,
     paddingHorizontal: 16,
     paddingTop: 14,
@@ -162,12 +164,19 @@ const styles = StyleSheet.create({
     borderBottomWidth: StyleSheet.hairlineWidth,
     gap: 8,
   },
+  headerTitle: {
+    fontSize: 25,
+    fontWeight: "600",
+    flex: 1,
+  },
   backButton: {
+    flex: 1,
     padding: 4,
   },
-  headerTitle: {
-    fontSize: 18,
-    fontWeight: "600",
+  backText: {
+    fontSize: 25,
+    fontWeight: "500",
+    textAlign: 'right',
   },
   content: {
     paddingVertical: 16,
@@ -194,7 +203,7 @@ const styles = StyleSheet.create({
     marginBottom: 6,
   },
   colorName: {
-    fontSize: 14,
+    fontSize: 20,
     fontWeight: "500",
   },
 });

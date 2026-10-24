@@ -1,16 +1,16 @@
 import { formatExpression } from "@/src/typeScript/MathOperations";
 import { useTheme } from "@/src/typeScriptXML/ColorScripts";
 import { useLanguage } from "@/src/typeScriptXML/TranslationData";
-import { ChevronRight, Trash2 } from "lucide-react-native";
+import { Trash2 } from "lucide-react-native";
 import { useEffect, useRef } from "react";
 import {
-    Animated,
-    Modal,
-    Pressable,
-    ScrollView,
-    StyleSheet,
-    Text,
-    View,
+  Animated,
+  Modal,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  View,
 } from "react-native";
 
 export interface HistoryItem {
@@ -90,9 +90,6 @@ export const HistoryModal = ({
           >
             {/* ── Header ──────────────────────────────────────────────── */}
             <View style={[styles.header, { borderBottomColor: theme.text + "22" }]}>
-              <Pressable onPress={onClose} style={styles.iconButton} hitSlop={10}>
-                <ChevronRight size={24} color={theme.text} />
-              </Pressable>
               <Text style={[styles.headerTitle, { color: theme.text }]}>
                 {t("history")}
               </Text>
@@ -161,16 +158,15 @@ export const HistoryModal = ({
 const styles = StyleSheet.create({
   modalOverlay: {
     flex: 1,
-    backgroundColor: "rgba(0, 0, 0, 0.08)",
+    backgroundColor: "rgba(0, 0, 0, 0.05)",
     justifyContent: "flex-start",
-    alignItems: "flex-start",
-    // History button is in the lower half of the nav bar — offset lower
-    paddingTop: 160,
-    paddingLeft: 104,
+    alignItems: "flex-end",
+    paddingTop: 8,
+    paddingRight: 8,
   },
   container: {
-    maxWidth: 200,
-    maxHeight: 250, // taller — history can have many entries
+    width: 300,
+    maxHeight: 400, // taller — history can have many entries
     borderRadius: 20,
     paddingHorizontal: 16,
     paddingTop: 14,
@@ -179,9 +175,8 @@ const styles = StyleSheet.create({
     elevation: 12,
   },
   header: {
-    flexDirection: "row",
     alignItems: "center",
-    justifyContent: "space-between",
+    justifyContent: "center",
     paddingBottom: 12,
     borderBottomWidth: StyleSheet.hairlineWidth,
   },

@@ -46,7 +46,6 @@ const styles = StyleSheet.create({
     flex: 1,
     width: "100%",
     paddingHorizontal: 16,
-    paddingVertical: 8,
   },
   // flexGrow (not flex): ScrollView's own flexGrow: 1 would override "flex".
   expressionScroll: {
@@ -65,7 +64,7 @@ const styles = StyleSheet.create({
     justifyContent: "center",
   },
   preview: {
-    fontSize: 28,
+    fontSize: 30,
     fontWeight: "300",
     textAlign: "right",
     opacity: 0.5,

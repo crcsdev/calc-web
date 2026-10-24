@@ -10,8 +10,8 @@
  * 3. Simple `t(key)` helper function to retrieve the current translation.
  */
 
-import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { createContext, ReactNode, useContext, useEffect, useState } from 'react';
 
 export type Language = 'en' | 'pt-BR';
 
@@ -25,6 +25,7 @@ export const translations = {
     history_empty: "No calculations yet",
     menu_math_basics: "Math Basics",
     menu_colors: "Colors",
+    header_return: "Return",
     menu_about: "About Us",
     menu_privacy: "Privacy Policy",
     menu_terms: "Terms of Use",
@@ -98,6 +99,7 @@ export const translations = {
     history_empty: "Nenhum cálculo ainda",
     menu_math_basics: "Matemática Básica",
     menu_colors: "Cores",
+    header_return: "Retornar",
     menu_about: "Sobre Nós",
     menu_privacy: "Política de Privacidade",
     menu_terms: "Termos de Uso",
