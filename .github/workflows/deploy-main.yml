@@ -10,27 +10,35 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout do código
+      - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Preparar arquivos
-        run: |
-          mkdir -p deploy
-          rsync -av \
-                --exclude='.git' \
-                --exclude='.github' \
-                --exclude='node_modules' \
-                --exclude='.env' \
-                --exclude='deploy' \
-                ./dist/ deploy/
-
-      - name: Enviar via SCP
-        uses: appleboy/scp-action@v0.1.7
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
         with:
-          host: ${{ secrets.SERVER_IP }}
-          username: ${{ secrets.SERVER_USER }}
-          key: ${{ secrets.SERVER_SSH_KEY }}
-          source: "deploy/*"
-          target: "/var/www/CALC"
-          strip_components: 1
-          overwrite: true
+          node-version: 20
+          cache: npm
+
+      # A new cache name per deploy makes the service worker refresh users' pages.
+      - name: Stamp service worker version
+        run: sed -i "s/^const CACHE_NAME = .*/const CACHE_NAME = \"${GITHUB_SHA::7}\";/" public/sw.js
+
+      - name: Install & build
+        run: |
+          npm ci
+          npm run build
+
+      # Prepares SSH access for rsync.
+      - name: Setup SSH
+        run: |
+          mkdir -p ~/.ssh
+          echo "${{ secrets.SERVER_SSH_KEY }}" > ~/.ssh/id_rsa
+          chmod 600 ~/.ssh/id_rsa
+          ssh-keyscan -H "${{ secrets.SERVER_IP }}" >> ~/.ssh/known_hosts
+
+      # Uploads the new files, then deletes whatever is no longer in dist/.
+      # --chmod makes files readable by Nginx, so no extra permission step is needed.
+      - name: Deploy via rsync
+        run: |
+          rsync -az --delete --chmod=D755,F644 \
+            dist/ "${{ secrets.SERVER_USER }}@${{ secrets.SERVER_IP }}:/var/www/CALC/"
