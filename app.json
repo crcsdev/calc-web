@@ -2,7 +2,7 @@
   "expo": {
     "name": "CALC",
     "slug": "CALC",
-    "version": "2026.10.17",
+    "version": "2026.10.24",
     "orientation": "portrait",
     "icon": "./src/images/icon(512).png",
     "scheme": "calc",
@@ -14,7 +14,6 @@
     },
     "android": {
       "package": "lat.calc.app",
-      "versionCode": 7,
       "adaptiveIcon": {
         "backgroundColor": "#FFFFFF",
         "foregroundImage": "./src/images/plus(512).png",
