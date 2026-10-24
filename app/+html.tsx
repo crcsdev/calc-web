@@ -34,9 +34,12 @@ export default function Root({ children }: PropsWithChildren) {
     const THEME_SCRIPT = `
 try {
   var bgs = ${JSON.stringify(THEME_BG)};
-  var saved = localStorage.getItem('colorScheme');
-  document.documentElement.style.backgroundColor = bgs[saved] || bgs.black;
-} catch (e) {}`;
+  var bg = bgs[localStorage.getItem('colorScheme')] || bgs.black;
+  document.documentElement.style.backgroundColor = bg;
+  var meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute('content', bg);
+} catch (e) {}
+`;
     return (
         <html lang="en">
             <head>
@@ -47,6 +50,8 @@ try {
                     content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
                 />
                 <meta name="theme-color" content="#000000" />
+                <meta name="apple-mobile-web-app-capable" content="yes" />
+                <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 
                 {/* Google tag (gtag.js) */}
                 <script async src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} />
