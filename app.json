@@ -37,7 +37,7 @@
           "imageWidth": 76
         }
       ],
-      "./plugins/withCalculatorWidget"
+      "./plugins/withCalcWidget"
     ],
     "experiments": {
       "typedRoutes": true,
