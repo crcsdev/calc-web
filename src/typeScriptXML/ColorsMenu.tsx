@@ -11,6 +11,7 @@ import {
   Text,
   View,
 } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 interface ColorsMenuProps {
   visible: boolean;
@@ -57,15 +58,26 @@ export const ColorsMenu = ({ visible, onClose }: ColorsMenuProps) => {
     }
   }, [visible]);
 
+  const insets = useSafeAreaInsets();
+
   return (
     <Modal
       visible={visible}
       animationType="fade"
       transparent={true}
       onRequestClose={onClose}
+      statusBarTranslucent
+      navigationBarTranslucent
     >
       {/* Backdrop — tap outside to close */}
-      <Pressable style={styles.modalOverlay} onPress={onClose}>
+      <Pressable
+        style={[
+          styles.modalOverlay,
+          // statusBarTranslucent draws under the status bar, so offset by the insets.
+          { paddingTop: insets.top + 8, paddingRight: insets.right + 8 },
+        ]}
+        onPress={onClose}
+      >
         {/* Inner wrapper stops tap from propagating to the backdrop */}
         <Pressable onPress={() => { }}>
           <Animated.View
@@ -146,8 +158,6 @@ const styles = StyleSheet.create({
     backgroundColor: "rgba(0, 0, 0, 0.08)",
     justifyContent: "flex-start",
     alignItems: "flex-end",
-    paddingTop: 8,
-    paddingRight: 8,
   },
   container: {
     width: 300,

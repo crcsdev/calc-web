@@ -12,6 +12,7 @@ import {
   Text,
   View,
 } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 export interface HistoryItem {
   expression: string;
@@ -62,12 +63,16 @@ export const HistoryModal = ({
     }
   }, [visible]);
 
+  const insets = useSafeAreaInsets();
+
   return (
     <Modal
       visible={visible}
       animationType="fade"
       transparent={true}
       onRequestClose={onClose}
+      statusBarTranslucent
+      navigationBarTranslucent
     >
       {/*
         Outer Pressable = backdrop.
@@ -75,9 +80,16 @@ export const HistoryModal = ({
         the History button (↺) is at the bottom of the nav bar.
         paddingTop: 160 places the bubble near the bottom button.
       */}
-      <Pressable style={styles.modalOverlay} onPress={onClose}>
+      <Pressable
+        style={[
+          styles.modalOverlay,
+          // statusBarTranslucent draws under the status bar, so offset by the insets.
+          { paddingTop: insets.top + 8, paddingRight: insets.right + 8 },
+        ]}
+        onPress={onClose}
+      >
         {/* Inner Pressable stops tap propagation — clicking inside won't close */}
-        <Pressable onPress={() => {}}>
+        <Pressable onPress={() => { }}>
           <Animated.View
             style={[
               styles.container,
@@ -161,8 +173,6 @@ const styles = StyleSheet.create({
     backgroundColor: "rgba(0, 0, 0, 0.05)",
     justifyContent: "flex-start",
     alignItems: "flex-end",
-    paddingTop: 8,
-    paddingRight: 8,
   },
   container: {
     width: 300,

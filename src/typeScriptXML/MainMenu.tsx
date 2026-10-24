@@ -12,6 +12,7 @@ import {
   Text,
   View,
 } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 interface MainMenuProps {
   visible: boolean;
@@ -59,19 +60,30 @@ export const MainMenu = ({
     Linking.openURL(url);
   };
 
+  const insets = useSafeAreaInsets();
+
   return (
     <Modal
       visible={visible}
       animationType="fade"  // Modal itself fades; our Animated.View adds scale
       transparent={true}
       onRequestClose={onClose}
+      statusBarTranslucent
+      navigationBarTranslucent
     >
       {/*
         Outer Pressable = the backdrop.
         Tapping anywhere outside the bubble triggers onClose.
         Very subtle dark overlay (0.08 alpha) instead of the heavy 0.4 sheet dim.
       */}
-      <Pressable style={styles.modalOverlay} onPress={onClose}>
+      <Pressable
+        style={[
+          styles.modalOverlay,
+          // statusBarTranslucent draws under the status bar, so offset by the insets.
+          { paddingTop: insets.top + 8, paddingRight: insets.right + 8 },
+        ]}
+        onPress={onClose}
+      >
         {/*
           Inner Pressable wraps the bubble panel.
           onPress={() => {}} stops the tap from bubbling up to the backdrop,
@@ -187,8 +199,6 @@ const styles = StyleSheet.create({
     backgroundColor: "rgba(0, 0, 0, 0.08)",
     justifyContent: "flex-start",
     alignItems: "flex-end",
-    paddingTop: 8,
-    paddingRight: 8,
   },
   container: {
     // Compact floating bubble — NOT full-height
