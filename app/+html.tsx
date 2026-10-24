@@ -17,6 +17,26 @@ gtag('config', '${GA_ID}');
 
 // Root HTML for web only. Runs at build time, so no browser APIs here.
 export default function Root({ children }: PropsWithChildren) {
+    // Keep these colors in sync with THEMES in colorScripts.tsx (bg values only).
+    // To add a theme, add its key and bg here too.
+    const THEME_BG = {
+        black: "#000000",
+        white: "#FFFFFF",
+        blue: "#6667AB",
+        green: "#90EE90",
+        pink: "#FFB6C1",
+        purple: "#CBC3E3",
+        yellow: "#F5DF4D",
+        red: "#BB2649",
+    };
+
+    // Runs before first paint. AsyncStorage on web uses localStorage with the same key.
+    const THEME_SCRIPT = `
+try {
+  var bgs = ${JSON.stringify(THEME_BG)};
+  var saved = localStorage.getItem('colorScheme');
+  document.documentElement.style.backgroundColor = bgs[saved] || bgs.black;
+} catch (e) {}`;
     return (
         <html lang="en">
             <head>
@@ -59,6 +79,8 @@ export default function Root({ children }: PropsWithChildren) {
                 <meta name="twitter:image" content={ICON} />
 
                 <title>{TITLE}</title>
+
+                <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
 
                 {/* Required: gives html, body and #root full height */}
                 <ScrollViewStyleReset />
