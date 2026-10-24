@@ -23,18 +23,6 @@ export const NavigationBar = ({
           { backgroundColor: theme.popupBg },
         ]}
       >
-        {/* Menu button (☰) — opens the main menu bubble */}
-        <Pressable
-          style={({ pressed }) => [
-            styles.menuButton,
-            { opacity: pressed ? 0.7 : 1 },
-          ]}
-          onPress={onPressMenu}
-          hitSlop={8}
-        >
-          <Menu size={50} color={theme.text} />
-        </Pressable>
-
         {/* History button (↺) — opens the history bubble */}
         <Pressable
           style={({ pressed }) => [
@@ -44,7 +32,18 @@ export const NavigationBar = ({
           onPress={onPressHistory}
           hitSlop={8}
         >
-          <RotateCcwClock size={50} color={theme.text} />
+          <RotateCcwClock size={30} color={theme.text} />
+        </Pressable>
+        {/* Menu button (☰) — opens the main menu bubble */}
+        <Pressable
+          style={({ pressed }) => [
+            styles.menuButton,
+            { opacity: pressed ? 0.7 : 1 },
+          ]}
+          onPress={onPressMenu}
+          hitSlop={8}
+        >
+          <Menu size={30} color={theme.text} />
         </Pressable>
       </View>
     </View>
@@ -53,23 +52,24 @@ export const NavigationBar = ({
 
 const styles = StyleSheet.create({
   navigationBarContainer: {
-    width: 94,
+    height: 60,
+    width: '100%',
     paddingVertical: 8,
     paddingHorizontal: 8,
-    alignItems: "center",
+    alignItems: "flex-end",
     justifyContent: "center",
   },
   navigationBar: {
     flex: 1,
-    width: "100%",
-    flexDirection: "column",
+    width: 150,
+    flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-around",
     borderRadius: 100,
     paddingVertical: 12,
   },
   menuButton: {
-    width: "100%",
+    flex: 1,
     alignItems: "center",
     justifyContent: "center",
     paddingVertical: 12,

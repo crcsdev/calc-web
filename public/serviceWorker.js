@@ -1,5 +1,5 @@
 // Bump on every deploy: it is the only thing that refreshes cached pages.
-const CACHE_NAME = "2026.10.20.4";
+const CACHE_NAME = "2026.10.24";
 const CACHE_FILES = ["./"];
 
 const log = (error) => console.log("Error on cache:", error);

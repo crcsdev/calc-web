@@ -1,32 +1,29 @@
 import { useTheme } from "@/src/typeScriptXML/ColorScripts";
 import { useLanguage } from "@/src/typeScriptXML/TranslationData";
 import * as Linking from "expo-linking";
-import { ChevronRight, X } from "lucide-react-native";
+import { ChevronRight } from "lucide-react-native";
 import { useEffect, useRef } from "react";
 import {
-    Animated,
-    Modal,
-    Pressable,
-    ScrollView,
-    StyleSheet,
-    Text,
-    View,
+  Animated,
+  Modal,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  View,
 } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 interface MainMenuProps {
   visible: boolean;
   onClose: () => void;
-  onOpenMathBasics: () => void;
   onOpenColors: () => void;
-  onOpenAbout: () => void;
 }
 
 export const MainMenu = ({
   visible,
   onClose,
-  onOpenMathBasics,
   onOpenColors,
-  onOpenAbout,
 }: MainMenuProps) => {
   const { theme } = useTheme();
   const { t, toggleLanguage } = useLanguage();
@@ -63,19 +60,30 @@ export const MainMenu = ({
     Linking.openURL(url);
   };
 
+  const insets = useSafeAreaInsets();
+
   return (
     <Modal
       visible={visible}
       animationType="fade"  // Modal itself fades; our Animated.View adds scale
       transparent={true}
       onRequestClose={onClose}
+      statusBarTranslucent
+      navigationBarTranslucent
     >
       {/*
         Outer Pressable = the backdrop.
         Tapping anywhere outside the bubble triggers onClose.
         Very subtle dark overlay (0.08 alpha) instead of the heavy 0.4 sheet dim.
       */}
-      <Pressable style={styles.modalOverlay} onPress={onClose}>
+      <Pressable
+        style={[
+          styles.modalOverlay,
+          // statusBarTranslucent draws under the status bar, so offset by the insets.
+          { paddingTop: insets.top + 8, paddingRight: insets.right + 8 },
+        ]}
+        onPress={onClose}
+      >
         {/*
           Inner Pressable wraps the bubble panel.
           onPress={() => {}} stops the tap from bubbling up to the backdrop,
@@ -97,9 +105,6 @@ export const MainMenu = ({
               <Text style={[styles.brandTitle, { color: theme.text }]}>
                 {t("brand_name")}
               </Text>
-              <Pressable onPress={onClose} style={styles.closeButton} hitSlop={10}>
-                <X size={22} color={theme.text} />
-              </Pressable>
             </View>
 
             {/* ── Menu items ──────────────────────────────────────────── */}
@@ -107,21 +112,6 @@ export const MainMenu = ({
               showsVerticalScrollIndicator={false}
               showsHorizontalScrollIndicator={false}
               contentContainerStyle={styles.menuItemsList}>
-              <Pressable
-                style={({ pressed }) => [
-                  styles.menuItem,
-                  { backgroundColor: pressed ? theme.text + "15" : "transparent" },
-                ]}
-                onPress={() => {
-                  onClose();
-                  onOpenMathBasics();
-                }}
-              >
-                <Text style={[styles.menuItemText, { color: theme.text }]}>
-                  {t("menu_math_basics")}
-                </Text>
-                <ChevronRight size={20} color={theme.text} opacity={0.6} />
-              </Pressable>
 
               <Pressable
                 style={({ pressed }) => [
@@ -149,22 +139,6 @@ export const MainMenu = ({
                 <Text style={[styles.menuItemText, { color: theme.text }]}>
                   {t("lang_button_text")}
                 </Text>
-              </Pressable>
-
-              <Pressable
-                style={({ pressed }) => [
-                  styles.menuItem,
-                  { backgroundColor: pressed ? theme.text + "15" : "transparent" },
-                ]}
-                onPress={() => {
-                  onClose();
-                  onOpenAbout();
-                }}
-              >
-                <Text style={[styles.menuItemText, { color: theme.text }]}>
-                  {t("menu_about")}
-                </Text>
-                <ChevronRight size={20} color={theme.text} opacity={0.6} />
               </Pressable>
 
               <Pressable
@@ -210,18 +184,6 @@ export const MainMenu = ({
                   Play Store
                 </Text>
               </Pressable>
-
-              <Pressable
-                style={({ pressed }) => [
-                  styles.menuItem,
-                  { backgroundColor: pressed ? theme.text + "15" : "transparent" },
-                ]}
-                onPress={() => handleOpenLink("https://calc.lat/TEST")}
-              >
-                <Text style={[styles.menuItemText, { color: theme.text }]}>
-                  Beta
-                </Text>
-              </Pressable>
             </ScrollView>
           </Animated.View>
         </Pressable>
@@ -236,14 +198,12 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: "rgba(0, 0, 0, 0.08)",
     justifyContent: "flex-start",
-    alignItems: "flex-start",
-    paddingTop: 8,
-    paddingLeft: 104,
+    alignItems: "flex-end",
   },
   container: {
     // Compact floating bubble — NOT full-height
-    maxWidth: 200,
-    maxHeight: 480,
+    width: 300,
+    maxHeight: 500,
     borderRadius: 20,          // all 4 corners rounded (iOS style)
     paddingHorizontal: 16,
     paddingTop: 14,
@@ -257,7 +217,7 @@ const styles = StyleSheet.create({
     borderBottomWidth: StyleSheet.hairlineWidth,
   },
   brandTitle: {
-    fontSize: 20,
+    fontSize: 25,
     fontWeight: "700",
     letterSpacing: 1,
   },
@@ -276,7 +236,7 @@ const styles = StyleSheet.create({
     borderRadius: 10,
   },
   menuItemText: {
-    fontSize: 16,
+    fontSize: 20,
     fontWeight: "500",
   },
 });

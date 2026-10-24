@@ -10,8 +10,9 @@
  * is remembered when the app is closed and reopened.
  */
 
-import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { createContext, ReactNode, useContext, useEffect, useState } from 'react';
+import { Platform } from 'react-native';
 
 // Union type of all supported color scheme names
 export type ThemeKey = 'black' | 'white' | 'blue' | 'green' | 'pink' | 'purple' | 'yellow' | 'red';
@@ -46,7 +47,7 @@ interface ThemeContextType {
 const ThemeContext = createContext<ThemeContextType>({
   theme: THEMES.black,
   themeKey: 'black',
-  setColors: async () => {},
+  setColors: async () => { },
 });
 
 /**
@@ -84,6 +85,16 @@ export const ThemeProvider = ({ children }: { children: ReactNode }) => {
   };
 
   const theme = THEMES[themeKey];
+
+  // Web only: color the page behind the iOS status bar and update theme-color.
+  useEffect(() => {
+    if (Platform.OS !== 'web') return;
+    document.documentElement.style.backgroundColor = theme.bg;
+    document.body.style.backgroundColor = theme.bg;
+    document
+      .querySelector('meta[name="theme-color"]')
+      ?.setAttribute('content', theme.bg);
+  }, [theme.bg]);
 
   return (
     <ThemeContext.Provider value={{ theme, themeKey, setColors }}>

@@ -17,6 +17,29 @@ gtag('config', '${GA_ID}');
 
 // Root HTML for web only. Runs at build time, so no browser APIs here.
 export default function Root({ children }: PropsWithChildren) {
+    // Keep these colors in sync with THEMES in colorScripts.tsx (bg values only).
+    // To add a theme, add its key and bg here too.
+    const THEME_BG = {
+        black: "#000000",
+        white: "#FFFFFF",
+        blue: "#6667AB",
+        green: "#90EE90",
+        pink: "#FFB6C1",
+        purple: "#CBC3E3",
+        yellow: "#F5DF4D",
+        red: "#BB2649",
+    };
+
+    // Runs before first paint. AsyncStorage on web uses localStorage with the same key.
+    const THEME_SCRIPT = `
+try {
+  var bgs = ${JSON.stringify(THEME_BG)};
+  var bg = bgs[localStorage.getItem('colorScheme')] || bgs.black;
+  document.documentElement.style.backgroundColor = bg;
+  var meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute('content', bg);
+} catch (e) {}
+`;
     return (
         <html lang="en">
             <head>
@@ -27,6 +50,8 @@ export default function Root({ children }: PropsWithChildren) {
                     content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
                 />
                 <meta name="theme-color" content="#000000" />
+                <meta name="apple-mobile-web-app-capable" content="yes" />
+                <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 
                 {/* Google tag (gtag.js) */}
                 <script async src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} />
@@ -59,6 +84,8 @@ export default function Root({ children }: PropsWithChildren) {
                 <meta name="twitter:image" content={ICON} />
 
                 <title>{TITLE}</title>
+
+                <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
 
                 {/* Required: gives html, body and #root full height */}
                 <ScrollViewStyleReset />

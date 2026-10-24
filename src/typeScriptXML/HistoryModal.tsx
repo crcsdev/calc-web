@@ -1,17 +1,18 @@
 import { formatExpression } from "@/src/typeScript/MathOperations";
 import { useTheme } from "@/src/typeScriptXML/ColorScripts";
 import { useLanguage } from "@/src/typeScriptXML/TranslationData";
-import { ChevronRight, Trash2 } from "lucide-react-native";
+import { Trash2 } from "lucide-react-native";
 import { useEffect, useRef } from "react";
 import {
-    Animated,
-    Modal,
-    Pressable,
-    ScrollView,
-    StyleSheet,
-    Text,
-    View,
+  Animated,
+  Modal,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  View,
 } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 export interface HistoryItem {
   expression: string;
@@ -62,12 +63,16 @@ export const HistoryModal = ({
     }
   }, [visible]);
 
+  const insets = useSafeAreaInsets();
+
   return (
     <Modal
       visible={visible}
       animationType="fade"
       transparent={true}
       onRequestClose={onClose}
+      statusBarTranslucent
+      navigationBarTranslucent
     >
       {/*
         Outer Pressable = backdrop.
@@ -75,9 +80,16 @@ export const HistoryModal = ({
         the History button (↺) is at the bottom of the nav bar.
         paddingTop: 160 places the bubble near the bottom button.
       */}
-      <Pressable style={styles.modalOverlay} onPress={onClose}>
+      <Pressable
+        style={[
+          styles.modalOverlay,
+          // statusBarTranslucent draws under the status bar, so offset by the insets.
+          { paddingTop: insets.top + 8, paddingRight: insets.right + 8 },
+        ]}
+        onPress={onClose}
+      >
         {/* Inner Pressable stops tap propagation — clicking inside won't close */}
-        <Pressable onPress={() => {}}>
+        <Pressable onPress={() => { }}>
           <Animated.View
             style={[
               styles.container,
@@ -90,9 +102,6 @@ export const HistoryModal = ({
           >
             {/* ── Header ──────────────────────────────────────────────── */}
             <View style={[styles.header, { borderBottomColor: theme.text + "22" }]}>
-              <Pressable onPress={onClose} style={styles.iconButton} hitSlop={10}>
-                <ChevronRight size={24} color={theme.text} />
-              </Pressable>
               <Text style={[styles.headerTitle, { color: theme.text }]}>
                 {t("history")}
               </Text>
@@ -161,16 +170,13 @@ export const HistoryModal = ({
 const styles = StyleSheet.create({
   modalOverlay: {
     flex: 1,
-    backgroundColor: "rgba(0, 0, 0, 0.08)",
+    backgroundColor: "rgba(0, 0, 0, 0.05)",
     justifyContent: "flex-start",
-    alignItems: "flex-start",
-    // History button is in the lower half of the nav bar — offset lower
-    paddingTop: 160,
-    paddingLeft: 104,
+    alignItems: "flex-end",
   },
   container: {
-    maxWidth: 200,
-    maxHeight: 250, // taller — history can have many entries
+    width: 300,
+    maxHeight: 400, // taller — history can have many entries
     borderRadius: 20,
     paddingHorizontal: 16,
     paddingTop: 14,
@@ -179,9 +185,8 @@ const styles = StyleSheet.create({
     elevation: 12,
   },
   header: {
-    flexDirection: "row",
     alignItems: "center",
-    justifyContent: "space-between",
+    justifyContent: "center",
     paddingBottom: 12,
     borderBottomWidth: StyleSheet.hairlineWidth,
   },
