@@ -50,19 +50,33 @@ const ThemeContext = createContext<ThemeContextType>({
   setColors: async () => { },
 });
 
-// MAINTENANCE: must match the key used in +html.tsx (STORAGE_KEY).
+// MAINTENANCE: iOS Safari may ignore setAttribute on an existing theme-color
+// tag while an overlay is open. Replacing the tag forces it to re-read the color.
+const applyWebThemeColor = (bg: string) => {
+  document.documentElement.style.backgroundColor = bg;
+  document.body.style.backgroundColor = bg;
+
+  // Remove every existing tag (avoids duplicates), then add a fresh one.
+  document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.remove());
+  const meta = document.createElement('meta');
+  meta.name = 'theme-color';
+  meta.content = bg;
+  document.head.appendChild(meta);
+};
+
+// MAINTENANCE: must match STORAGE_KEY in +html.tsx.
 const STORAGE_KEY = 'colorScheme';
 
-// Type guard: true only if the stored value is a known theme name.
+// Type guard: true only for known theme names.
 const isThemeKey = (value: unknown): value is ThemeKey =>
   typeof value === 'string' && value in THEMES;
 
 export const ThemeProvider = ({ children }: { children: ReactNode }) => {
   const [themeKey, setThemeKey] = useState<ThemeKey>('black');
-  // False until the saved theme is read. Prevents rendering with the wrong colors.
+  // False until the saved theme is read. This is the missing `ready`.
   const [ready, setReady] = useState(false);
 
-  // Load the saved theme once on mount, then allow rendering.
+  // Load the saved theme once, then allow rendering.
   useEffect(() => {
     let cancelled = false;
 
@@ -77,13 +91,12 @@ export const ThemeProvider = ({ children }: { children: ReactNode }) => {
       }
     })();
 
-    // Avoid state updates after unmount.
     return () => {
       cancelled = true;
     };
   }, []);
 
-  // Update state first (instant UI), then persist in the background.
+  // Update state first (instant UI), then persist.
   const setColors = useCallback(async (newThemeKey: ThemeKey) => {
     if (!isThemeKey(newThemeKey)) return;
     setThemeKey(newThemeKey);
@@ -96,25 +109,19 @@ export const ThemeProvider = ({ children }: { children: ReactNode }) => {
 
   const theme = THEMES[themeKey];
 
-  // Web only: keep <html>, <body> and theme-color in sync with the active theme.
-  // MAINTENANCE: must wait for `ready`. Before that, themeKey is still the
-  // default 'black' and would overwrite the color set by the head script in +html.tsx.
+  // Web only: wait for `ready`, otherwise the default 'black' overwrites
+  // the color set by the head script in +html.tsx.
   useEffect(() => {
     if (Platform.OS !== 'web' || !ready) return;
-    document.documentElement.style.backgroundColor = theme.bg;
-    document.body.style.backgroundColor = theme.bg;
-    document
-      .querySelector('meta[name="theme-color"]')
-      ?.setAttribute('content', theme.bg);
+    applyWebThemeColor(theme.bg);
   }, [theme.bg, ready]);
 
-  // Memoized so consumers only re-render when the theme actually changes.
   const value = useMemo(
     () => ({ theme, themeKey, setColors }),
     [theme, themeKey, setColors]
   );
 
-  // Render nothing until ready; the head script already painted the right <html> color.
+  // Render nothing until the saved theme is known.
   if (!ready) return null;
 
   return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;

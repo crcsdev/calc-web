@@ -1,11 +1,11 @@
 import {
-    SYMBOL_TO_OPERATOR,
-    appendKey,
-    evaluateExpression,
-    formatExpression,
-    getLastOperatorAndOperand,
-    isOperatorLike,
-    previewExpression,
+  SYMBOL_TO_OPERATOR,
+  appendKey,
+  evaluateExpression,
+  formatExpression,
+  getLastOperatorAndOperand,
+  isOperatorLike,
+  previewExpression,
 } from "@/src/typeScript/MathOperations";
 import { useKeyboardShortcuts } from "@/src/typeScript/UseKeyboardShortcuts";
 import { CalculatorKeyboard } from "@/src/typeScriptXML/CalculatorKeyboard";
@@ -17,7 +17,7 @@ import { MainMenu } from "@/src/typeScriptXML/MainMenu";
 import { NavigationBar } from "@/src/typeScriptXML/NavigationBar";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useEffect, useRef, useState } from "react";
-import { StatusBar, StyleSheet, View } from "react-native";
+import { Platform, StatusBar, StyleSheet, View, ViewStyle } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 const HISTORY_STORAGE_KEY = "calc_history";
@@ -137,10 +137,25 @@ export const CalculatorBody = () => {
     enabled: popup === null,
   });
 
+  // MAINTENANCE: on web, use CSS env() so the browser updates the insets itself
+  // (including after rotation). Native keeps SafeAreaView. env() works because
+  // +html.tsx has viewport-fit=cover.
+  const WEB_SAFE_AREA = {
+    paddingTop: "env(safe-area-inset-top)",
+    paddingLeft: "env(safe-area-inset-left)",
+    paddingRight: "env(safe-area-inset-right)",
+  } as unknown as ViewStyle; // RN types don't accept strings here, but RN Web does
+
+  const Container = Platform.OS === "web" ? View : SafeAreaView;
+
   return (
-    <SafeAreaView
-      style={[styles.safeAreaView, { backgroundColor: theme.bg }]}
-      edges={["top", "left", "right"]}
+    <Container
+      style={[
+        styles.safeAreaView,
+        { backgroundColor: theme.bg },
+        Platform.OS === "web" && WEB_SAFE_AREA,
+      ]}
+      {...(Platform.OS !== "web" && { edges: ["top", "left", "right"] as const })}
     >
       <StatusBar barStyle={theme.barStyle} backgroundColor={theme.bg} />
       <View style={styles.headerContainer}>
@@ -171,7 +186,7 @@ export const CalculatorBody = () => {
         onSelectEntry={handleSelectHistoryEntry}
         onClearHistory={clearHistory}
       />
-    </SafeAreaView>
+    </Container>
   );
 };
 
