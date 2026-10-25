@@ -11,7 +11,7 @@
  */
 
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { createContext, ReactNode, useContext, useEffect, useState } from 'react';
+import { createContext, ReactNode, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { Platform } from 'react-native';
 
 // Union type of all supported color scheme names
@@ -50,57 +50,81 @@ const ThemeContext = createContext<ThemeContextType>({
   setColors: async () => { },
 });
 
-/**
- * ThemeProvider component that wraps the root application.
- * It loads saved preferences on mount and updates the active theme.
- */
+// MAINTENANCE: iOS Safari may ignore setAttribute on an existing theme-color
+// tag while an overlay is open. Replacing the tag forces it to re-read the color.
+const applyWebThemeColor = (bg: string) => {
+  document.documentElement.style.backgroundColor = bg;
+  document.body.style.backgroundColor = bg;
+
+  // Remove every existing tag (avoids duplicates), then add a fresh one.
+  document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.remove());
+  const meta = document.createElement('meta');
+  meta.name = 'theme-color';
+  meta.content = bg;
+  document.head.appendChild(meta);
+};
+
+// MAINTENANCE: must match STORAGE_KEY in +html.tsx.
+const STORAGE_KEY = 'colorScheme';
+
+// Type guard: true only for known theme names.
+const isThemeKey = (value: unknown): value is ThemeKey =>
+  typeof value === 'string' && value in THEMES;
+
 export const ThemeProvider = ({ children }: { children: ReactNode }) => {
   const [themeKey, setThemeKey] = useState<ThemeKey>('black');
+  // False until the saved theme is read. This is the missing `ready`.
+  const [ready, setReady] = useState(false);
 
-  // Load saved theme from storage on initial mount
+  // Load the saved theme once, then allow rendering.
   useEffect(() => {
-    const loadTheme = async () => {
+    let cancelled = false;
+
+    (async () => {
       try {
-        const savedTheme = await AsyncStorage.getItem('colorScheme');
-        if (savedTheme && (savedTheme as ThemeKey) in THEMES) {
-          setThemeKey(savedTheme as ThemeKey);
-        }
+        const saved = await AsyncStorage.getItem(STORAGE_KEY);
+        if (!cancelled && isThemeKey(saved)) setThemeKey(saved);
       } catch (error) {
         console.error('Failed to load theme:', error);
+      } finally {
+        if (!cancelled) setReady(true);
       }
+    })();
+
+    return () => {
+      cancelled = true;
     };
-    loadTheme();
   }, []);
 
-  // Update state and save preference to AsyncStorage
-  const setColors = async (newThemeKey: ThemeKey) => {
-    if (THEMES[newThemeKey]) {
-      setThemeKey(newThemeKey);
-      try {
-        await AsyncStorage.setItem('colorScheme', newThemeKey);
-      } catch (error) {
-        console.error('Failed to save theme:', error);
-      }
+  // Update state first (instant UI), then persist.
+  const setColors = useCallback(async (newThemeKey: ThemeKey) => {
+    if (!isThemeKey(newThemeKey)) return;
+    setThemeKey(newThemeKey);
+    try {
+      await AsyncStorage.setItem(STORAGE_KEY, newThemeKey);
+    } catch (error) {
+      console.error('Failed to save theme:', error);
     }
-  };
+  }, []);
 
   const theme = THEMES[themeKey];
 
-  // Web only: color the page behind the iOS status bar and update theme-color.
+  // Web only: wait for `ready`, otherwise the default 'black' overwrites
+  // the color set by the head script in +html.tsx.
   useEffect(() => {
-    if (Platform.OS !== 'web') return;
-    document.documentElement.style.backgroundColor = theme.bg;
-    document.body.style.backgroundColor = theme.bg;
-    document
-      .querySelector('meta[name="theme-color"]')
-      ?.setAttribute('content', theme.bg);
-  }, [theme.bg]);
+    if (Platform.OS !== 'web' || !ready) return;
+    applyWebThemeColor(theme.bg);
+  }, [theme.bg, ready]);
 
-  return (
-    <ThemeContext.Provider value={{ theme, themeKey, setColors }}>
-      {children}
-    </ThemeContext.Provider>
+  const value = useMemo(
+    () => ({ theme, themeKey, setColors }),
+    [theme, themeKey, setColors]
   );
+
+  // Render nothing until the saved theme is known.
+  if (!ready) return null;
+
+  return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
 };
 
 // Custom hook to consume the theme from any component
