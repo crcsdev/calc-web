@@ -15,7 +15,8 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 interface ColorsMenuProps {
   visible: boolean;
-  onClose: () => void;
+  onClose:    () => void; // To close all menus
+  onCloseSub: () => void; // To close only the submenu
 }
 
 const COLOR_KEYS: ThemeKey[] = [
@@ -29,7 +30,7 @@ const COLOR_KEYS: ThemeKey[] = [
   "red",
 ];
 
-export const ColorsMenu = ({ visible, onClose }: ColorsMenuProps) => {
+export const ColorsMenu = ({ visible, onClose, onCloseSub }: ColorsMenuProps) => {
   const { theme, themeKey, setColors } = useTheme();
   const { t } = useLanguage();
 
@@ -65,7 +66,7 @@ export const ColorsMenu = ({ visible, onClose }: ColorsMenuProps) => {
       visible={visible}
       animationType="fade"
       transparent={true}
-      onRequestClose={onClose}
+      onRequestClose={onCloseSub}
       statusBarTranslucent
       navigationBarTranslucent
     >
@@ -95,7 +96,7 @@ export const ColorsMenu = ({ visible, onClose }: ColorsMenuProps) => {
               <Text style={[styles.headerTitle, { color: theme.text }]}>
                 {t("colors_header")}
               </Text>
-              <Pressable onPress={onClose} style={styles.backButton} hitSlop={10}>
+              <Pressable onPress={onCloseSub} style={styles.backButton} hitSlop={10}>
                 <Text style={[styles.backText, { color: theme.text }]}>
                   {t("header_return")}
                 </Text>

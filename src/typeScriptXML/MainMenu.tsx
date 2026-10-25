@@ -1,5 +1,5 @@
 import { useTheme } from "@/src/typeScriptXML/ColorScripts";
-import { useLanguage } from "@/src/typeScriptXML/TranslationData";
+import { Language, useLanguage } from "@/src/typeScriptXML/TranslationData";
 import * as Linking from "expo-linking";
 import { ChevronRight } from "lucide-react-native";
 import { useEffect, useRef } from "react";
@@ -26,7 +26,6 @@ export const MainMenu = ({
   onOpenColors,
 }: MainMenuProps) => {
   const { theme } = useTheme();
-  const { t, toggleLanguage } = useLanguage();
 
   // ── Animation values ──────────────────────────────────────────────────────
   // We animate opacity (fade) and scale simultaneously when the bubble opens.
@@ -61,6 +60,16 @@ export const MainMenu = ({
   };
 
   const insets = useSafeAreaInsets();
+
+  // MAINTENANCE: to add a language, add it to `Language` and
+  // `translations` in TranslationData, then add one entry here.
+  // Names stay in their own language, so they are not translated.
+  const LANGUAGE_OPTIONS: { code: Language; label: string }[] = [
+    { code: "en", label: "English" },
+    { code: "pt-BR", label: "Português" },
+  ];
+
+  const { t, lang, setLanguage } = useLanguage();
 
   return (
     <Modal
@@ -113,6 +122,36 @@ export const MainMenu = ({
               showsHorizontalScrollIndicator={false}
               contentContainerStyle={styles.menuItemsList}>
 
+              {/* ── Language Toggle ───────────────────────────────────── */}
+              <View style={ styles.languageToggle } accessibilityLabel={t("aria_lang_toggle")}>
+                {LANGUAGE_OPTIONS.map(({ code, label }) => {
+                  const isActive = code === lang;
+                  return (
+                    <Pressable
+                      key={code}
+                      onPress={() => !isActive && setLanguage(code)} // ignore taps on the active one
+                      accessibilityRole="button"
+                      accessibilityState={{ selected: isActive }}
+                      style={[
+                        styles.toggleButton,
+                        { borderColor: theme.text + "55" },
+                        // MAINTENANCE: the "toggled" look. Edit here to restyle.
+                        isActive && { backgroundColor: theme.text, borderColor: theme.text },
+                      ]}
+                    >
+                      <Text
+                        style={[
+                          styles.langButtonText,
+                          { color: isActive ? theme.popupBg : theme.text },
+                        ]}
+                      >
+                        {label}
+                      </Text>
+                    </Pressable>
+                  );
+                })}
+              </View>
+
               <Pressable
                 style={({ pressed }) => [
                   styles.menuItem,
@@ -127,18 +166,6 @@ export const MainMenu = ({
                   {t("menu_colors")}
                 </Text>
                 <ChevronRight size={20} color={theme.text} opacity={0.6} />
-              </Pressable>
-
-              <Pressable
-                style={({ pressed }) => [
-                  styles.menuItem,
-                  { backgroundColor: pressed ? theme.text + "15" : "transparent" },
-                ]}
-                onPress={toggleLanguage}
-              >
-                <Text style={[styles.menuItemText, { color: theme.text }]}>
-                  {t("lang_button_text")}
-                </Text>
               </Pressable>
 
               <Pressable
@@ -238,5 +265,23 @@ const styles = StyleSheet.create({
   menuItemText: {
     fontSize: 20,
     fontWeight: "500",
+  },
+  languageToggle: {
+    width: "100%",
+    height: 50,
+    flexDirection: "row",
+    alignItems: "stretch",
+    justifyContent: "space-between",
+    overflow: "hidden",
+  },
+  toggleButton: {
+    flex: 1,
+    justifyContent: "center",
+    borderRadius: 100,
+    alignItems: "center",
+  },
+  langButtonText: {
+    fontSize: 20,
+    fontWeight: "600",
   },
 });

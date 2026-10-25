@@ -7,5 +7,5 @@ export const registerServiceWorker = () => {
     // The dev server has no real build, so caching there causes stale pages.
     if (process.env.NODE_ENV !== "production") return;
 
-    navigator.serviceWorker.register("/sw.js").catch(console.error);
+    navigator.serviceWorker.register("/serviceWorker.js").catch(console.error);
 };

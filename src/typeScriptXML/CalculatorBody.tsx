@@ -178,7 +178,7 @@ export const CalculatorBody = () => {
         onClose={closeAll}
         onOpenColors={() => setPopup("colors")}
       />
-      <ColorsMenu visible={popup === "colors"} onClose={closeSubMenu} />
+      <ColorsMenu visible={popup === "colors"} onClose={closeAll} onCloseSub={closeSubMenu} />
       <HistoryModal
         visible={popup === "history"}
         history={history}
