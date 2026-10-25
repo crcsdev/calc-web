@@ -15,31 +15,42 @@ gtag('js', new Date());
 gtag('config', '${GA_ID}');
 `;
 
-// Root HTML for web only. Runs at build time, so no browser APIs here.
-export default function Root({ children }: PropsWithChildren) {
-    // Keep these colors in sync with THEMES in colorScripts.tsx (bg values only).
-    // To add a theme, add its key and bg here too.
-    const THEME_BG = {
-        black: "#000000",
-        white: "#FFFFFF",
-        blue: "#6667AB",
-        green: "#90EE90",
-        pink: "#FFB6C1",
-        purple: "#CBC3E3",
-        yellow: "#F5DF4D",
-        red: "#BB2649",
-    };
+// Keep in sync with THEMES in colorScripts.tsx (bg values only).
+// MAINTENANCE: to add a theme, add its key and bg here.
+const THEME_BG = {
+    black: "#000000",
+    white: "#FFFFFF",
+    blue: "#6667AB",
+    green: "#90EE90",
+    pink: "#FFB6C1",
+    purple: "#CBC3E3",
+    yellow: "#F5DF4D",
+    red: "#BB2649",
+};
 
-    // Runs before first paint. AsyncStorage on web uses localStorage with the same key.
-    const THEME_SCRIPT = `
+// MAINTENANCE: must match the AsyncStorage key used by your theme code.
+const STORAGE_KEY = "colorScheme";
+
+// Runs before first paint, so no theme flash.
+const THEME_SCRIPT = `
 try {
   var bgs = ${JSON.stringify(THEME_BG)};
-  var bg = bgs[localStorage.getItem('colorScheme')] || bgs.black;
-  document.documentElement.style.backgroundColor = bg;
+  var raw = localStorage.getItem('${STORAGE_KEY}');
+  // Strip quotes in case the value was saved with JSON.stringify
+  var key = raw ? raw.replace(/^"|"$/g, '') : null;
+  var bg = bgs[key] || bgs.black;
+  // CSS variable is consumed by the <style> tag below
+  document.documentElement.style.setProperty('--app-bg', bg);
   var meta = document.querySelector('meta[name="theme-color"]');
   if (meta) meta.setAttribute('content', bg);
 } catch (e) {}
 `;
+
+// Must come AFTER ScrollViewStyleReset to win the cascade.
+const BG_STYLE = `html, body { background-color: var(--app-bg, #000000); }`;
+
+// Root HTML for web only. Runs at build time, so no browser APIs here.
+export default function Root({ children }: PropsWithChildren) {
     return (
         <html lang="en">
             <head>
@@ -87,8 +98,13 @@ try {
 
                 <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
 
+                <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+
                 {/* Required: gives html, body and #root full height */}
                 <ScrollViewStyleReset />
+
+                {/* Keep AFTER ScrollViewStyleReset, otherwise its body background wins */}
+                <style dangerouslySetInnerHTML={{ __html: BG_STYLE }} />
             </head>
             <body>{children}</body>
         </html>

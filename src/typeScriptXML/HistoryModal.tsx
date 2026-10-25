@@ -185,16 +185,19 @@ const styles = StyleSheet.create({
     elevation: 12,
   },
   header: {
+    flexDirection: "row",
     alignItems: "center",
     justifyContent: "center",
     paddingBottom: 12,
     borderBottomWidth: StyleSheet.hairlineWidth,
   },
   iconButton: {
+    width: 30,
     padding: 4,
   },
   headerTitle: {
-    fontSize: 18,
+    flex: 1,
+    fontSize: 25,
     fontWeight: "600",
   },
   content: {
@@ -206,7 +209,7 @@ const styles = StyleSheet.create({
     justifyContent: "center",
   },
   emptyText: {
-    fontSize: 15,
+    fontSize: 20,
     opacity: 0.6,
   },
   historyRow: {
@@ -218,11 +221,11 @@ const styles = StyleSheet.create({
     gap: 2,
   },
   expressionText: {
-    fontSize: 14,
+    fontSize: 20,
     opacity: 0.7,
   },
   resultText: {
-    fontSize: 20,
+    fontSize: 25,
     fontWeight: "600",
   },
 });

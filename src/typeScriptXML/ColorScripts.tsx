@@ -11,7 +11,7 @@
  */
 
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { createContext, ReactNode, useContext, useEffect, useState } from 'react';
+import { createContext, ReactNode, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { Platform } from 'react-native';
 
 // Union type of all supported color scheme names
@@ -50,57 +50,74 @@ const ThemeContext = createContext<ThemeContextType>({
   setColors: async () => { },
 });
 
-/**
- * ThemeProvider component that wraps the root application.
- * It loads saved preferences on mount and updates the active theme.
- */
+// MAINTENANCE: must match the key used in +html.tsx (STORAGE_KEY).
+const STORAGE_KEY = 'colorScheme';
+
+// Type guard: true only if the stored value is a known theme name.
+const isThemeKey = (value: unknown): value is ThemeKey =>
+  typeof value === 'string' && value in THEMES;
+
 export const ThemeProvider = ({ children }: { children: ReactNode }) => {
   const [themeKey, setThemeKey] = useState<ThemeKey>('black');
+  // False until the saved theme is read. Prevents rendering with the wrong colors.
+  const [ready, setReady] = useState(false);
 
-  // Load saved theme from storage on initial mount
+  // Load the saved theme once on mount, then allow rendering.
   useEffect(() => {
-    const loadTheme = async () => {
+    let cancelled = false;
+
+    (async () => {
       try {
-        const savedTheme = await AsyncStorage.getItem('colorScheme');
-        if (savedTheme && (savedTheme as ThemeKey) in THEMES) {
-          setThemeKey(savedTheme as ThemeKey);
-        }
+        const saved = await AsyncStorage.getItem(STORAGE_KEY);
+        if (!cancelled && isThemeKey(saved)) setThemeKey(saved);
       } catch (error) {
         console.error('Failed to load theme:', error);
+      } finally {
+        if (!cancelled) setReady(true);
       }
+    })();
+
+    // Avoid state updates after unmount.
+    return () => {
+      cancelled = true;
     };
-    loadTheme();
   }, []);
 
-  // Update state and save preference to AsyncStorage
-  const setColors = async (newThemeKey: ThemeKey) => {
-    if (THEMES[newThemeKey]) {
-      setThemeKey(newThemeKey);
-      try {
-        await AsyncStorage.setItem('colorScheme', newThemeKey);
-      } catch (error) {
-        console.error('Failed to save theme:', error);
-      }
+  // Update state first (instant UI), then persist in the background.
+  const setColors = useCallback(async (newThemeKey: ThemeKey) => {
+    if (!isThemeKey(newThemeKey)) return;
+    setThemeKey(newThemeKey);
+    try {
+      await AsyncStorage.setItem(STORAGE_KEY, newThemeKey);
+    } catch (error) {
+      console.error('Failed to save theme:', error);
     }
-  };
+  }, []);
 
   const theme = THEMES[themeKey];
 
-  // Web only: color the page behind the iOS status bar and update theme-color.
+  // Web only: keep <html>, <body> and theme-color in sync with the active theme.
+  // MAINTENANCE: must wait for `ready`. Before that, themeKey is still the
+  // default 'black' and would overwrite the color set by the head script in +html.tsx.
   useEffect(() => {
-    if (Platform.OS !== 'web') return;
+    if (Platform.OS !== 'web' || !ready) return;
     document.documentElement.style.backgroundColor = theme.bg;
     document.body.style.backgroundColor = theme.bg;
     document
       .querySelector('meta[name="theme-color"]')
       ?.setAttribute('content', theme.bg);
-  }, [theme.bg]);
+  }, [theme.bg, ready]);
 
-  return (
-    <ThemeContext.Provider value={{ theme, themeKey, setColors }}>
-      {children}
-    </ThemeContext.Provider>
+  // Memoized so consumers only re-render when the theme actually changes.
+  const value = useMemo(
+    () => ({ theme, themeKey, setColors }),
+    [theme, themeKey, setColors]
   );
+
+  // Render nothing until ready; the head script already painted the right <html> color.
+  if (!ready) return null;
+
+  return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
 };
 
 // Custom hook to consume the theme from any component
