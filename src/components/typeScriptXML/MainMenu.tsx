@@ -4,13 +4,13 @@ import * as Linking from "expo-linking";
 import { ChevronRight } from "lucide-react-native";
 import { useEffect, useRef } from "react";
 import {
-    Animated,
-    Modal,
-    Pressable,
-    ScrollView,
-    StyleSheet,
-    Text,
-    View,
+  Animated,
+  Modal,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  View,
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
@@ -234,7 +234,6 @@ const styles = StyleSheet.create({
     borderRadius: 20,          // all 4 corners rounded (iOS style)
     paddingHorizontal: 16,
     paddingTop: 14,
-    paddingBottom: 20,
   },
   header: {
     flexDirection: "row",

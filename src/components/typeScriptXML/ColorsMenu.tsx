@@ -166,7 +166,6 @@ const styles = StyleSheet.create({
     borderRadius: 20,
     paddingHorizontal: 16,
     paddingTop: 14,
-    paddingBottom: 20,
   },
   header: {
     flexDirection: "row",
