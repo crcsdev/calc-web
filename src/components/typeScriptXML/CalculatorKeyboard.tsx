@@ -1,4 +1,4 @@
-import { useTheme } from "@/src/typeScriptXML/ColorScripts";
+import { useTheme } from "@/src/components/typeScriptXML/ColorScripts";
 import { Delete, Trash2 } from "lucide-react-native";
 import { Pressable, StyleProp, StyleSheet, Text, View, ViewStyle } from "react-native";
 

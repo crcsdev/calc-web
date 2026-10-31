@@ -10,10 +10,10 @@
         "./assets/*"
       ],
       "@ts/*": [
-        "./src/typescript/*"
+        "./src/components/typescript/*"
       ],
       "@tsx/*": [
-        "./src/typescriptXML/*"
+        "./src/components/typescriptXML/*"
       ]
     }
   },
@@ -22,7 +22,7 @@
     "**/*.tsx",
     ".expo/types/**/*.ts",
     "expo-env.d.ts",
-    "src/typeScript"
+    "src/components/typeScript"
   ],
   "exclude": [
     "node_modules",

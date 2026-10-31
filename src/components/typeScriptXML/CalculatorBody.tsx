@@ -1,20 +1,20 @@
 import {
-  SYMBOL_TO_OPERATOR,
-  appendKey,
-  evaluateExpression,
-  formatExpression,
-  getLastOperatorAndOperand,
-  isOperatorLike,
-  previewExpression,
-} from "@/src/typeScript/MathOperations";
-import { useKeyboardShortcuts } from "@/src/typeScript/UseKeyboardShortcuts";
-import { CalculatorKeyboard } from "@/src/typeScriptXML/CalculatorKeyboard";
-import { CalculatorScreen } from "@/src/typeScriptXML/CalculatorScreen";
-import { useTheme } from "@/src/typeScriptXML/ColorScripts";
-import { ColorsMenu } from "@/src/typeScriptXML/ColorsMenu";
-import { HistoryItem, HistoryModal } from "@/src/typeScriptXML/HistoryModal";
-import { MainMenu } from "@/src/typeScriptXML/MainMenu";
-import { NavigationBar } from "@/src/typeScriptXML/NavigationBar";
+    SYMBOL_TO_OPERATOR,
+    appendKey,
+    evaluateExpression,
+    formatExpression,
+    getLastOperatorAndOperand,
+    isOperatorLike,
+    previewExpression,
+} from "@/src/components/typeScript/MathOperations";
+import { useKeyboardShortcuts } from "@/src/components/typeScript/UseKeyboardShortcuts";
+import { CalculatorKeyboard } from "@/src/components/typeScriptXML/CalculatorKeyboard";
+import { CalculatorScreen } from "@/src/components/typeScriptXML/CalculatorScreen";
+import { useTheme } from "@/src/components/typeScriptXML/ColorScripts";
+import { ColorsMenu } from "@/src/components/typeScriptXML/ColorsMenu";
+import { HistoryItem, HistoryModal } from "@/src/components/typeScriptXML/HistoryModal";
+import { MainMenu } from "@/src/components/typeScriptXML/MainMenu";
+import { NavigationBar } from "@/src/components/typeScriptXML/NavigationBar";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useEffect, useRef, useState } from "react";
 import { Platform, StatusBar, StyleSheet, View, ViewStyle } from "react-native";

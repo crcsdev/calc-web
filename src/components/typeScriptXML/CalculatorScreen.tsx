@@ -1,4 +1,4 @@
-import { useTheme } from "@/src/typeScriptXML/ColorScripts";
+import { useTheme } from "@/src/components/typeScriptXML/ColorScripts";
 import { useRef } from "react";
 import { ScrollView, StyleProp, StyleSheet, Text, View, ViewStyle } from "react-native";
 

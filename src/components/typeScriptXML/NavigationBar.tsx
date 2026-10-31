@@ -1,4 +1,4 @@
-import { useTheme } from "@/src/typeScriptXML/ColorScripts";
+import { useTheme } from "@/src/components/typeScriptXML/ColorScripts";
 import { Menu, RotateCcwClock } from "lucide-react-native";
 import { Pressable, StyleProp, StyleSheet, View, ViewStyle } from "react-native";
 

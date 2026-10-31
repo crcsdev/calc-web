@@ -1,6 +1,6 @@
-import { registerServiceWorker } from "@/src/typeScript/RegisterServiceWorker";
-import { ThemeProvider } from "@/src/typeScriptXML/ColorScripts";
-import { LanguageProvider } from "@/src/typeScriptXML/TranslationData";
+import { registerServiceWorker } from "@/src/components/typeScript/RegisterServiceWorker";
+import { ThemeProvider } from "@/src/components/typeScriptXML/ColorScripts";
+import { LanguageProvider } from "@/src/components/typeScriptXML/TranslationData";
 import { Stack } from "expo-router";
 import { useEffect } from "react";
 

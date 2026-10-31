@@ -1,16 +1,16 @@
-import { useTheme } from "@/src/typeScriptXML/ColorScripts";
-import { Language, useLanguage } from "@/src/typeScriptXML/TranslationData";
+import { useTheme } from "@/src/components/typeScriptXML/ColorScripts";
+import { Language, useLanguage } from "@/src/components/typeScriptXML/TranslationData";
 import * as Linking from "expo-linking";
 import { ChevronRight } from "lucide-react-native";
 import { useEffect, useRef } from "react";
 import {
-  Animated,
-  Modal,
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  Text,
-  View,
+    Animated,
+    Modal,
+    Pressable,
+    ScrollView,
+    StyleSheet,
+    Text,
+    View,
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
