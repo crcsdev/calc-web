@@ -53,7 +53,6 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     paddingHorizontal: 8,
-    paddingBottom: 12,
   },
   row: {
     flex: 1,
