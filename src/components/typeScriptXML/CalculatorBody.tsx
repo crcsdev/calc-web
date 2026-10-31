@@ -1,11 +1,11 @@
 import {
-    SYMBOL_TO_OPERATOR,
-    appendKey,
-    evaluateExpression,
-    formatExpression,
-    getLastOperatorAndOperand,
-    isOperatorLike,
-    previewExpression,
+  SYMBOL_TO_OPERATOR,
+  appendKey,
+  evaluateExpression,
+  formatExpression,
+  getLastOperatorAndOperand,
+  isOperatorLike,
+  previewExpression,
 } from "@/src/components/typeScript/MathOperations";
 import { useKeyboardShortcuts } from "@/src/components/typeScript/UseKeyboardShortcuts";
 import { CalculatorKeyboard } from "@/src/components/typeScriptXML/CalculatorKeyboard";
@@ -157,7 +157,9 @@ export const CalculatorBody = () => {
       ]}
       {...(Platform.OS !== "web" && { edges: ["top", "left", "right"] as const })}
     >
-      <StatusBar barStyle={theme.barStyle} backgroundColor={theme.bg} />
+      {/* MAINTENANCE: the status bar is transparent (edge-to-edge), so the container's
+    theme.bg shows through. Only the icon style (light/dark) is set here. */}
+      <StatusBar barStyle={theme.barStyle} />
       <View style={styles.headerContainer}>
         <NavigationBar
           onPressMenu={() => setPopup("main")}

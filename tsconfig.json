@@ -10,10 +10,10 @@
         "./assets/*"
       ],
       "@ts/*": [
-        "./src/components/typescript/*"
+        "./src/components/typeScript/*"
       ],
       "@tsx/*": [
-        "./src/components/typescriptXML/*"
+        "./src/components/typeScriptXML/*"
       ]
     }
   },

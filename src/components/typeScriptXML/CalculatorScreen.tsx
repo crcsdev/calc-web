@@ -1,5 +1,5 @@
 import { useTheme } from "@/src/components/typeScriptXML/ColorScripts";
-import { useRef } from "react";
+import { ComponentRef, useRef } from "react";
 import { ScrollView, StyleProp, StyleSheet, Text, View, ViewStyle } from "react-native";
 
 interface CalculatorScreenProps {
@@ -10,7 +10,9 @@ interface CalculatorScreenProps {
 
 export const CalculatorScreen = ({ style, expression, preview }: CalculatorScreenProps) => {
   const { theme } = useTheme();
-  const expressionScrollRef = useRef<ScrollView>(null);
+  // MAINTENANCE: ScrollView is typed as a function component in newer RN versions,
+  // so the ref type is derived from it. This stays correct if RN renames the type.
+  const expressionScrollRef = useRef<ComponentRef<typeof ScrollView>>(null);
 
   return (
     <View style={[styles.container, style]}>
