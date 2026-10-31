@@ -120,10 +120,7 @@ export const ThemeProvider = ({ children }: { children: ReactNode }) => {
     () => ({ theme, themeKey, setColors }),
     [theme, themeKey, setColors]
   );
-
-  // Render nothing until the saved theme is known.
-  if (!ready) return null;
-
+  
   return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
 };
 
