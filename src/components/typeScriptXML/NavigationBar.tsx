@@ -70,6 +70,7 @@ const styles = StyleSheet.create({
   },
   menuButton: {
     flex: 1,
+    height: '100%',
     alignItems: "center",
     justifyContent: "center",
     paddingVertical: 12,

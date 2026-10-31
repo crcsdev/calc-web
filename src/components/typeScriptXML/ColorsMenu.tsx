@@ -3,13 +3,13 @@ import { TranslationKey, useLanguage } from "@/src/components/typeScriptXML/Tran
 import { Check } from "lucide-react-native";
 import { useEffect, useRef } from "react";
 import {
-    Animated,
-    Modal,
-    Pressable,
-    ScrollView,
-    StyleSheet,
-    Text,
-    View,
+  Animated,
+  Modal,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  View,
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
@@ -162,7 +162,7 @@ const styles = StyleSheet.create({
   },
   container: {
     width: 300,
-    maxHeight: 400,
+    maxHeight: '100%',
     borderRadius: 20,
     paddingHorizontal: 16,
     paddingTop: 14,
