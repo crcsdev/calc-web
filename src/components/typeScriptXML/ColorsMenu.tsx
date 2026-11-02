@@ -5,6 +5,7 @@ import { useEffect, useRef } from "react";
 import {
   Animated,
   Modal,
+  Platform,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -59,49 +60,84 @@ export const ColorsMenu = ({ visible, onClose, onCloseSub }: ColorsMenuProps) =>
     }
   }, [visible]);
 
+  const handleClose = () => {
+    Animated.parallel([
+      Animated.timing(opacityAnim, {
+        toValue: 0,
+        duration: 150,
+        useNativeDriver: true,
+      }),
+      Animated.timing(scaleAnim, {
+        toValue: 0.88,
+        duration: 150,
+        useNativeDriver: true,
+      }),
+    ]).start(() => {
+      onClose();
+    });
+  };
+
+  const handleCloseSub = () => {
+    Animated.parallel([
+      Animated.timing(opacityAnim, {
+        toValue: 0,
+        duration: 150,
+        useNativeDriver: true,
+      }),
+      Animated.timing(scaleAnim, {
+        toValue: 0.88,
+        duration: 150,
+        useNativeDriver: true,
+      }),
+    ]).start(() => {
+      onCloseSub();
+    });
+  };
+
   const insets = useSafeAreaInsets();
 
   return (
     <Modal
       visible={visible}
-      animationType="fade"
+      animationType="none"
       transparent={true}
-      onRequestClose={onCloseSub}
+      onRequestClose={handleCloseSub}
       statusBarTranslucent
       navigationBarTranslucent
     >
-      {/* Backdrop — tap outside to close */}
-      <Pressable
+      <Animated.View
         style={[
           styles.modalOverlay,
           // statusBarTranslucent draws under the status bar, so offset by the insets.
-          { paddingTop: insets.top + 8, paddingRight: insets.right + 8 },
+          {
+            paddingTop: insets.top + 8,
+            paddingRight: insets.right + 8,
+            opacity: opacityAnim,
+          },
         ]}
-        onPress={onClose}
       >
-        {/* Inner wrapper stops tap from propagating to the backdrop */}
-        <Pressable onPress={() => { }}>
-          <Animated.View
-            style={[
-              styles.container,
-              {
-                backgroundColor: theme.popupBg,
-                opacity: opacityAnim,
-                transform: [{ scale: scaleAnim }],
-              },
-            ]}
-          >
-            {/* ── Header ──────────────────────────────────────────────── */}
-            <View style={[styles.header, { borderBottomColor: theme.text + "22" }]}>
-              <Text style={[styles.headerTitle, { color: theme.text }]}>
-                {t("colors_header")}
+        {/* Backdrop tap target */}
+        <Pressable style={StyleSheet.absoluteFill} onPress={handleClose} />
+        <Animated.View
+          style={[
+            styles.container,
+            {
+              backgroundColor: theme.popupBg,
+              transform: [{ scale: scaleAnim }],
+            },
+          ]}
+        >
+          {/* ── Header ──────────────────────────────────────────────── */}
+          <View style={[styles.header, { borderBottomColor: theme.text + "22" }]}>
+            <Text style={[styles.headerTitle, { color: theme.text }]}>
+              {t("colors_header")}
+            </Text>
+            <Pressable onPress={handleCloseSub} style={styles.backButton} hitSlop={10}>
+              <Text style={[styles.backText, { color: theme.text }]}>
+                {t("header_return")}
               </Text>
-              <Pressable onPress={onCloseSub} style={styles.backButton} hitSlop={10}>
-                <Text style={[styles.backText, { color: theme.text }]}>
-                  {t("header_return")}
-                </Text>
-              </Pressable>
-            </View>
+            </Pressable>
+          </View>
 
             {/* ── Color grid ──────────────────────────────────────────── */}
             <ScrollView
@@ -147,9 +183,8 @@ export const ColorsMenu = ({ visible, onClose, onCloseSub }: ColorsMenuProps) =>
               </View>
             </ScrollView>
           </Animated.View>
-        </Pressable>
-      </Pressable>
-    </Modal>
+        </Animated.View>
+      </Modal>
   );
 };
 
@@ -159,6 +194,9 @@ const styles = StyleSheet.create({
     backgroundColor: "rgba(0, 0, 0, 0.08)",
     justifyContent: "flex-start",
     alignItems: "flex-end",
+    ...(Platform.OS === "web" && {
+      marginTop: 4,
+    }),
   },
   container: {
     width: 300,

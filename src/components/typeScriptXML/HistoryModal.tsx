@@ -6,6 +6,7 @@ import { useEffect, useRef } from "react";
 import {
     Animated,
     Modal,
+    Platform,
     Pressable,
     ScrollView,
     StyleSheet,
@@ -63,46 +64,65 @@ export const HistoryModal = ({
     }
   }, [visible]);
 
+  const handleClose = () => {
+    Animated.parallel([
+      Animated.timing(opacityAnim, {
+        toValue: 0,
+        duration: 150,
+        useNativeDriver: true,
+      }),
+      Animated.timing(scaleAnim, {
+        toValue: 0.88,
+        duration: 150,
+        useNativeDriver: true,
+      }),
+    ]).start(() => {
+      onClose();
+    });
+  };
+
   const insets = useSafeAreaInsets();
 
   return (
     <Modal
       visible={visible}
-      animationType="fade"
+      animationType="none"
       transparent={true}
-      onRequestClose={onClose}
+      onRequestClose={handleClose}
       statusBarTranslucent
       navigationBarTranslucent
     >
       {/*
-        Outer Pressable = backdrop.
+        Outer Animated.View = backdrop.
         The history bubble appears slightly lower than the MainMenu because
         the History button (↺) is at the bottom of the nav bar.
         paddingTop: 160 places the bubble near the bottom button.
       */}
-      <Pressable
+      <Animated.View
         style={[
           styles.modalOverlay,
           // statusBarTranslucent draws under the status bar, so offset by the insets.
-          { paddingTop: insets.top + 8, paddingRight: insets.right + 8 },
+          {
+            paddingTop: insets.top + 8,
+            paddingRight: insets.right + 8,
+            opacity: opacityAnim,
+          },
         ]}
-        onPress={onClose}
       >
-        {/* Inner Pressable stops tap propagation — clicking inside won't close */}
-        <Pressable onPress={() => { }}>
-          <Animated.View
-            style={[
-              styles.container,
-              {
-                backgroundColor: theme.popupBg,
-                opacity: opacityAnim,
-                transform: [{ scale: scaleAnim }],
-              },
-            ]}
-          >
-            {/* ── Header ──────────────────────────────────────────────── */}
-            <View style={[styles.header, { borderBottomColor: theme.text + "22" }]}>
-              <Text style={[styles.headerTitle, { color: theme.text }]}>
+        {/* Backdrop tap target */}
+        <Pressable style={StyleSheet.absoluteFill} onPress={handleClose} />
+        <Animated.View
+          style={[
+            styles.container,
+            {
+              backgroundColor: theme.popupBg,
+              transform: [{ scale: scaleAnim }],
+            },
+          ]}
+        >
+          {/* ── Header ──────────────────────────────────────────────── */}
+          <View style={[styles.header, { borderBottomColor: theme.text + "22" }]}>
+            <Text style={[styles.headerTitle, { color: theme.text }]}>
                 {t("history")}
               </Text>
               {history.length > 0 ? (
@@ -145,7 +165,7 @@ export const HistoryModal = ({
                       ]}
                       onPress={() => {
                         onSelectEntry(item);
-                        onClose();
+                        handleClose();
                       }}
                     >
                       <Text
@@ -161,9 +181,8 @@ export const HistoryModal = ({
               )}
             </ScrollView>
           </Animated.View>
-        </Pressable>
-      </Pressable>
-    </Modal>
+        </Animated.View>
+      </Modal>
   );
 };
 
@@ -173,6 +192,9 @@ const styles = StyleSheet.create({
     backgroundColor: "rgba(0, 0, 0, 0.05)",
     justifyContent: "flex-start",
     alignItems: "flex-end",
+    ...(Platform.OS === "web" && {
+      marginTop: 4,
+    }),
   },
   container: {
     width: 300,

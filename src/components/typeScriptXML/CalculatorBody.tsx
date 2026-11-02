@@ -144,6 +144,7 @@ export const CalculatorBody = () => {
     paddingTop: "env(safe-area-inset-top)",
     paddingLeft: "env(safe-area-inset-left)",
     paddingRight: "env(safe-area-inset-right)",
+    paddingBottom: "env(safe-area-inset-bottom)",
   } as unknown as ViewStyle; // RN types don't accept strings here, but RN Web does
 
   const Container = Platform.OS === "web" ? View : SafeAreaView;

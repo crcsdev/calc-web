@@ -50,18 +50,34 @@ const ThemeContext = createContext<ThemeContextType>({
   setColors: async () => { },
 });
 
-// MAINTENANCE: iOS Safari may ignore setAttribute on an existing theme-color
-// tag while an overlay is open. Replacing the tag forces it to re-read the color.
+// MAINTENANCE: iOS Safari may ignore updates to theme-color while a fixed
+// overlay is open. Setting document/body/root background colors and updating
+// the meta tag content dynamically, alongside dispatching a resize event,
+// forces WebKit to re-sample the top viewport chrome color.
 const applyWebThemeColor = (bg: string) => {
+  if (typeof document === 'undefined') return;
+
   document.documentElement.style.backgroundColor = bg;
   document.body.style.backgroundColor = bg;
 
-  // Remove every existing tag (avoids duplicates), then add a fresh one.
-  document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.remove());
-  const meta = document.createElement('meta');
-  meta.name = 'theme-color';
-  meta.content = bg;
-  document.head.appendChild(meta);
+  const root = document.getElementById('root');
+  if (root) {
+    root.style.backgroundColor = bg;
+  }
+
+  // Update or create meta[name="theme-color"]
+  let meta = document.querySelector('meta[name="theme-color"]');
+  if (!meta) {
+    meta = document.createElement('meta');
+    meta.setAttribute('name', 'theme-color');
+    document.head.appendChild(meta);
+  }
+  meta.setAttribute('content', bg);
+
+  // Force WebKit/Safari to re-sample viewport colors
+  if (typeof window !== 'undefined') {
+    window.dispatchEvent(new Event('resize'));
+  }
 };
 
 // MAINTENANCE: must match STORAGE_KEY in +html.tsx.

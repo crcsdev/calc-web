@@ -6,6 +6,7 @@ import { useEffect, useRef } from "react";
 import {
   Animated,
   Modal,
+  Platform,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -55,6 +56,23 @@ export const MainMenu = ({
     }
   }, [visible]);
 
+  const handleClose = () => {
+    Animated.parallel([
+      Animated.timing(opacityAnim, {
+        toValue: 0,
+        duration: 150,
+        useNativeDriver: true,
+      }),
+      Animated.timing(scaleAnim, {
+        toValue: 0.88,
+        duration: 150,
+        useNativeDriver: true,
+      }),
+    ]).start(() => {
+      onClose();
+    });
+  };
+
   const handleOpenLink = (url: string) => {
     Linking.openURL(url);
   };
@@ -74,44 +92,37 @@ export const MainMenu = ({
   return (
     <Modal
       visible={visible}
-      animationType="fade"  // Modal itself fades; our Animated.View adds scale
+      animationType="none"
       transparent={true}
-      onRequestClose={onClose}
+      onRequestClose={handleClose}
       statusBarTranslucent
       navigationBarTranslucent
     >
-      {/*
-        Outer Pressable = the backdrop.
-        Tapping anywhere outside the bubble triggers onClose.
-        Very subtle dark overlay (0.08 alpha) instead of the heavy 0.4 sheet dim.
-      */}
-      <Pressable
+      <Animated.View
         style={[
           styles.modalOverlay,
           // statusBarTranslucent draws under the status bar, so offset by the insets.
-          { paddingTop: insets.top + 8, paddingRight: insets.right + 8 },
+          {
+            paddingTop: insets.top + 8,
+            paddingRight: insets.right + 8,
+            opacity: opacityAnim,
+          },
         ]}
-        onPress={onClose}
       >
-        {/*
-          Inner Pressable wraps the bubble panel.
-          onPress={() => {}} stops the tap from bubbling up to the backdrop,
-          so clicking INSIDE the bubble does NOT close it.
-        */}
-        <Pressable onPress={() => { }}>
-          <Animated.View
-            style={[
-              styles.container,
-              {
-                backgroundColor: theme.popupBg,
-                opacity: opacityAnim,
-                transform: [{ scale: scaleAnim }],
-              },
-            ]}
-          >
-            {/* ── Header ──────────────────────────────────────────────── */}
-            <View style={[styles.header, { borderBottomColor: theme.text + "22" }]}>
-              <Text style={[styles.brandTitle, { color: theme.text }]}>
+        {/* Backdrop tap target */}
+        <Pressable style={StyleSheet.absoluteFill} onPress={handleClose} />
+        <Animated.View
+          style={[
+            styles.container,
+            {
+              backgroundColor: theme.popupBg,
+              transform: [{ scale: scaleAnim }],
+            },
+          ]}
+        >
+          {/* ── Header ──────────────────────────────────────────────── */}
+          <View style={[styles.header, { borderBottomColor: theme.text + "22" }]}>
+            <Text style={[styles.brandTitle, { color: theme.text }]}>
                 {t("brand_name")}
               </Text>
             </View>
@@ -213,9 +224,8 @@ export const MainMenu = ({
               </Pressable>
             </ScrollView>
           </Animated.View>
-        </Pressable>
-      </Pressable>
-    </Modal>
+        </Animated.View>
+      </Modal>
   );
 };
 
@@ -226,6 +236,9 @@ const styles = StyleSheet.create({
     backgroundColor: "rgba(0, 0, 0, 0.08)",
     justifyContent: "flex-start",
     alignItems: "flex-end",
+    ...(Platform.OS === "web" && {
+      marginTop: 4,
+    }),
   },
   container: {
     // Compact floating bubble — NOT full-height
