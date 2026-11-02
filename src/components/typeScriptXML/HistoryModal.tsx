@@ -4,14 +4,13 @@ import { useLanguage } from "@/src/components/typeScriptXML/TranslationData";
 import { Trash2 } from "lucide-react-native";
 import { useEffect, useRef } from "react";
 import {
-    Animated,
-    Modal,
-    Platform,
-    Pressable,
-    ScrollView,
-    StyleSheet,
-    Text,
-    View,
+  Animated,
+  Modal,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  View
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
@@ -189,12 +188,9 @@ export const HistoryModal = ({
 const styles = StyleSheet.create({
   modalOverlay: {
     flex: 1,
-    backgroundColor: "rgba(0, 0, 0, 0.05)",
+    backgroundColor: "rgba(0, 0, 0, 0)",
     justifyContent: "flex-start",
     alignItems: "flex-end",
-    ...(Platform.OS === "web" && {
-      marginTop: 4,
-    }),
   },
   container: {
     width: 300,

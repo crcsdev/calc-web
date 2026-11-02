@@ -6,12 +6,11 @@ import { useEffect, useRef } from "react";
 import {
   Animated,
   Modal,
-  Platform,
   Pressable,
   ScrollView,
   StyleSheet,
   Text,
-  View,
+  View
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
@@ -233,12 +232,9 @@ const styles = StyleSheet.create({
   modalOverlay: {
     // Full-screen backdrop — very subtle dim so the app content is still visible
     flex: 1,
-    backgroundColor: "rgba(0, 0, 0, 0.08)",
+    backgroundColor: "rgba(0, 0, 0, 0)",
     justifyContent: "flex-start",
     alignItems: "flex-end",
-    ...(Platform.OS === "web" && {
-      marginTop: 4,
-    }),
   },
   container: {
     // Compact floating bubble — NOT full-height

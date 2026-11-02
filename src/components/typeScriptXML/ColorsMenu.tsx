@@ -5,12 +5,11 @@ import { useEffect, useRef } from "react";
 import {
   Animated,
   Modal,
-  Platform,
   Pressable,
   ScrollView,
   StyleSheet,
   Text,
-  View,
+  View
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
@@ -191,12 +190,9 @@ export const ColorsMenu = ({ visible, onClose, onCloseSub }: ColorsMenuProps) =>
 const styles = StyleSheet.create({
   modalOverlay: {
     flex: 1,
-    backgroundColor: "rgba(0, 0, 0, 0.08)",
+    backgroundColor: "rgba(0, 0, 0, 0)",
     justifyContent: "flex-start",
     alignItems: "flex-end",
-    ...(Platform.OS === "web" && {
-      marginTop: 4,
-    }),
   },
   container: {
     width: 300,
