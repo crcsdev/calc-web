@@ -10,6 +10,8 @@ Add `screenOptions={{ headerShown: false }}` to the `<Stack />` tag on the _layo
 
 ## Git usefull commands:
 
+`git switch -c <branch_name>` - To create a new branch and switch to.
+`git push -u origin <branch_name>` - To push the new branch to remote.
 `git branch -d <branch_name>`- To delete a local branch.
 `git push origin --delete <branch_name>`- To delete a remote branch.
 
