@@ -160,7 +160,9 @@ export const CalculatorBody = () => {
     >
       {/* MAINTENANCE: the status bar is transparent (edge-to-edge), so the container's
     theme.bg shows through. Only the icon style (light/dark) is set here. */}
-      <StatusBar barStyle={theme.barStyle} />
+      <StatusBar
+        barStyle={theme.barStyle}
+        translucent={false} />
       <View style={styles.headerContainer}>
         <NavigationBar
           onPressMenu={() => setPopup("main")}
