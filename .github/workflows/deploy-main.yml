@@ -20,8 +20,8 @@ jobs:
           cache: npm
 
       # A new cache name per deploy makes the service worker refresh users' pages.
-      - name: Stamp service worker version
-        run: sed -i "s/^const CACHE_NAME = .*/const CACHE_NAME = \"${GITHUB_SHA::7}\";/" public/serviceWorker.js
+      #- name: Stamp service worker version
+      #  run: sed -i "s/^const CACHE_NAME = .*/const CACHE_NAME = \"${GITHUB_SHA::7}\";/" public/serviceWorker.js
 
       - name: Install & build
         run: |
