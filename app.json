@@ -2,29 +2,28 @@
   "expo": {
     "name": "CALC",
     "slug": "CALC",
-    "version": "2026.11.02",
+    "version": "2026.11.07",
     "orientation": "portrait",
-    "icon": "./src/images/icon(512).png",
+    "icon": "./assets/images/icon_520.png",
     "scheme": "calc",
     "userInterfaceStyle": "automatic",
     "ios": {
       "bundleIdentifier": "lat.calc.app",
       "buildNumber": "1",
-      "icon": "./src/images/icon(512).png"
+      "icon": "./assets/images/icon_520.png"
     },
     "android": {
       "package": "lat.calc.app",
       "adaptiveIcon": {
         "backgroundColor": "#FFFFFF",
-        "foregroundImage": "./src/images/plus(512).png",
-        "backgroundImage": "./src/images/bg(512).png",
-        "monochromeImage": "./src/images/plus(512).png"
+        "foregroundImage": "./assets/images/icon_520.png",
+        "monochromeImage": "./assets/images/plus_520.png"
       },
       "predictiveBackGestureEnabled": false
     },
     "web": {
-      "output": "static",
-      "favicon": "./src/images/icon(512).png"
+      "output": "single",
+      "favicon": "./assets/images/icon_520.png"
     },
     "plugins": [
       "expo-router",
@@ -32,7 +31,7 @@
         "expo-splash-screen",
         {
           "backgroundColor": "#FFFFFF",
-          "image": "./src/images/icon(512).png",
+          "image": "./assets/images/icon_520.png",
           "imageWidth": 76
         }
       ]
