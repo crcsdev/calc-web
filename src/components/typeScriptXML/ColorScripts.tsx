@@ -57,8 +57,11 @@ const ThemeContext = createContext<ThemeContextType>({
 const applyWebThemeColor = (bg: string) => {
   if (typeof document === 'undefined') return;
 
+  document.documentElement.style.setProperty('--app-bg', bg);
   document.documentElement.style.backgroundColor = bg;
-  document.body.style.backgroundColor = bg;
+  if (document.body) {
+    document.body.style.backgroundColor = bg;
+  }
 
   const root = document.getElementById('root');
   if (root) {
@@ -80,20 +83,38 @@ const applyWebThemeColor = (bg: string) => {
   }
 };
 
-// MAINTENANCE: must match STORAGE_KEY in +html.tsx.
+// STORAGE_KEY used across AsyncStorage and web localStorage.
 const STORAGE_KEY = 'colorScheme';
 
 // Type guard: true only for known theme names.
 const isThemeKey = (value: unknown): value is ThemeKey =>
   typeof value === 'string' && value in THEMES;
 
-export const ThemeProvider = ({ children }: { children: ReactNode }) => {
-  const [themeKey, setThemeKey] = useState<ThemeKey>('black');
-  // False until the saved theme is read. This is the missing `ready`.
-  const [ready, setReady] = useState(false);
+// Synchronously read saved theme on Web to avoid flashing default black.
+const getInitialThemeKey = (): ThemeKey => {
+  if (Platform.OS === 'web' && typeof window !== 'undefined') {
+    try {
+      const saved = window.localStorage.getItem(STORAGE_KEY);
+      if (isThemeKey(saved)) return saved;
+    } catch {
+      // localStorage may be unavailable/restricted
+    }
+  }
+  return 'black';
+};
 
-  // Load the saved theme once, then allow rendering.
+export const ThemeProvider = ({ children }: { children: ReactNode }) => {
+  const [themeKey, setThemeKey] = useState<ThemeKey>(getInitialThemeKey);
+  // On Web, initial theme is loaded synchronously from localStorage, so ready is immediately true.
+  const [ready, setReady] = useState(() => Platform.OS === 'web');
+
+  // Load the saved theme for native devices (or fallback).
   useEffect(() => {
+    if (Platform.OS === 'web') {
+      applyWebThemeColor(THEMES[themeKey].bg);
+      return;
+    }
+
     let cancelled = false;
 
     (async () => {
@@ -112,10 +133,17 @@ export const ThemeProvider = ({ children }: { children: ReactNode }) => {
     };
   }, []);
 
-  // Update state first (instant UI), then persist.
+  // Update state first (instant UI), then persist to localStorage (web) and AsyncStorage.
   const setColors = useCallback(async (newThemeKey: ThemeKey) => {
     if (!isThemeKey(newThemeKey)) return;
     setThemeKey(newThemeKey);
+    if (Platform.OS === 'web' && typeof window !== 'undefined') {
+      try {
+        window.localStorage.setItem(STORAGE_KEY, newThemeKey);
+      } catch {
+        // ignore
+      }
+    }
     try {
       await AsyncStorage.setItem(STORAGE_KEY, newThemeKey);
     } catch (error) {

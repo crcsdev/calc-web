@@ -1,0 +1,10 @@
+# CALC Changelog
+
+Changes...
+
+### 13/11/2026 - 20:09:09 - America/Sao_Paulo - (UTC-3)
+
+- Add a new script on the `public/index.html` to fix the FOUC on PWA load.
+- Padronize the `manifest.json` with anothers projects.
+- Padronize icons sizes with anothers projects.
+- Add SEO tags on the `public/index.html`.

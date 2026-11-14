@@ -6,28 +6,10 @@
   <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
   <title>%WEB_TITLE%</title>
-  <!-- The `react-native-web` recommended style reset: https://necolas.github.io/react-native-web/docs/setup/#root-element -->
-  <style id="expo-reset">
-    /* These styles make the body full-height */
-    html,
-    body {
-      height: 100%;
-    }
 
-    /* These styles disable body scrolling if you are using <ScrollView> */
-    body {
-      overflow: hidden;
-    }
-
-    /* These styles make the root element full-height */
-    #root {
-      display: flex;
-      height: 100%;
-      flex: 1;
-    }
-  </style>
-
+  <!-- Modified Tags by crcs.dev ================================================= -->
   <link rel="manifest" href="/manifest.json" />
+
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
@@ -43,40 +25,97 @@
     }
   </script>
 
-<!-- Open Graph (Facebook, WhatsApp, LinkedIn, Telegram) -->
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="CALC">
-<meta property="og:url" content="https://calc.lat/">
-<meta property="og:title" content="CALC – Calculator">
-<meta property="og:description" content="Calculator.">
-<meta property="og:image" content="https://calc.lat/icon512.png">
-<meta property="og:image:width" content="512">
-<meta property="og:image:height" content="512">
-<meta property="og:image:alt" content="CALC calculator icon">
-<meta property="og:locale" content="en_US">
-<meta property="og:locale:alternate" content="pt_BR">
+  <!-- Basic -->
+  <meta name="description" content="Minimalist calculator.">
+  <meta name="keywords" content="calculator, PWA">
+  <meta name="author" content="crcs.dev">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://calc.lat/">
 
-<!-- X (Twitter) -->
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="CALC – Calculator">
-<meta name="twitter:description" content="Calculator.">
-<meta name="twitter:image" content="https://calc.lat/icon512.png">
-<meta name="twitter:image:alt" content="CALC calculator icon">
+  <!-- Mobile / PWA -->
+  <link rel="apple-touch-icon" href="/logo192.png">
 
-<!-- Google rich result (optional) -->
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebApplication",
-  "name": "CALC",
-  "url": "https://calc.lat/",
-  "description": "Calculator.",
-  "applicationCategory": "UtilitiesApplication",
-  "operatingSystem": "Any",
-  "image": "https://calc.lat/icon512.png",
-  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
-}
-</script>
+  <!-- MAINTENANCE: keep these colors equal to bgColor in @TS/Colors -->
+  <meta name="theme-color" content="#000000">
+
+  <!-- Open Graph (WhatsApp, Facebook, Telegram) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="CALC">
+  <meta property="og:title" content="CALC">
+  <meta property="og:description" content="Minimalist calculator.">
+  <meta property="og:url" content="https://calc.lat/">
+  <meta property="og:image" content="https://calc.lat/og-image.png">
+  <meta property="og:locale" content="en-US">
+
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="CALC">
+  <meta name="twitter:description" content="Minimalist calculator.">
+  <meta name="twitter:image" content="https://calc.lat/og-image.png">
+
+  <!-- Google rich result (optional) -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "CALC",
+      "url": "https://calc.lat/",
+      "description": "Calculator.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any",
+      "image": "https://calc.lat/icon512.png",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+    }
+  </script>
+
+  <script>
+    (function () {
+      try {
+        var themes = {
+          black: '#000000',
+          white: '#FFFFFF',
+          blue: '#6667AB',
+          green: '#90EE90',
+          pink: '#FFB6C1',
+          purple: '#CBC3E3',
+          yellow: '#F5DF4D',
+          red: '#BB2649'
+        };
+        var saved = localStorage.getItem('colorScheme');
+        var bg = (saved && themes[saved]) ? themes[saved] : '#000000';
+        var tag = document.querySelector('meta[name="theme-color"]');
+        if (tag) {
+          tag.setAttribute('content', bg);
+        }
+        document.documentElement.style.setProperty('--app-bg', bg);
+        document.documentElement.style.backgroundColor = bg;
+      } catch (e) { }
+    })();
+  </script>
+  <!-- Modified Tags by crcs.dev ================================================= -->
+
+  <!-- The `react-native-web` recommended style reset: https://necolas.github.io/react-native-web/docs/setup/#root-element -->
+  <style id="expo-reset">
+    /* These styles make the body full-height */
+    html,
+    body {
+      height: 100%;
+      background-color: var(--app-bg, #000000);
+    }
+
+    /* These styles disable body scrolling if you are using <ScrollView> */
+    body {
+      overflow: hidden;
+    }
+
+    /* These styles make the root element full-height */
+    #root {
+      background-color: var(--app-bg, #000000);
+      display: flex;
+      height: 100%;
+      flex: 1;
+    }
+  </style>
 
 </head>
 
