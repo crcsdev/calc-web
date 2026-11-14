@@ -8,3 +8,7 @@ Changes...
 - Padronize the `manifest.json` with anothers projects.
 - Padronize icons sizes with anothers projects.
 - Add SEO tags on the `public/index.html`.
+
+### 13/11/2026 - 22:11:14 - America/Sao_Paulo - (UTC-3)
+
+- Adjust `src/app/_layout.tsx` and `index.html` to complement the FOUC fix.
