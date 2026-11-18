@@ -1,4 +1,4 @@
-import { formatExpression } from "@/src/components/typeScript/MathOperations";
+import { tokenizeExpression } from "@/src/components/typeScript/MathOperations";
 import { useTheme } from "@/src/components/typeScriptXML/ColorScripts";
 import { useLanguage } from "@/src/components/typeScriptXML/TranslationData";
 import { Trash2 } from "lucide-react-native";
@@ -170,10 +170,10 @@ export const HistoryModal = ({
                       <Text
                         style={[styles.expressionText, { color: theme.text }]}
                       >
-                        {formatExpression(item.expression)}
+                        {tokenizeExpression(item.expression)}
                       </Text>
                       <Text style={[styles.resultText, { color: theme.text }]}>
-                        = {formatExpression(item.result)}
+                        = {tokenizeExpression(item.result)}
                       </Text>
                     </Pressable>
                   ))

@@ -2,10 +2,10 @@ import {
   SYMBOL_TO_OPERATOR,
   appendKey,
   evaluateExpression,
-  formatExpression,
   getLastOperatorAndOperand,
   isOperatorLike,
   previewExpression,
+  tokenizeExpression,
 } from "@/src/components/typeScript/MathOperations";
 import { useKeyboardShortcuts } from "@/src/components/typeScript/UseKeyboardShortcuts";
 import { CalculatorKeyboard } from "@/src/components/typeScriptXML/CalculatorKeyboard";
@@ -17,8 +17,8 @@ import { MainMenu } from "@/src/components/typeScriptXML/MainMenu";
 import { NavigationBar } from "@/src/components/typeScriptXML/NavigationBar";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useEffect, useRef, useState } from "react";
-import { Platform, StatusBar, StyleSheet, View, ViewStyle } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { Platform, StatusBar, StyleSheet, View } from "react-native";
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 const HISTORY_STORAGE_KEY = "calc_history";
 
@@ -137,26 +137,13 @@ export const CalculatorBody = () => {
     enabled: popup === null,
   });
 
-  // MAINTENANCE: on web, use CSS env() so the browser updates the insets itself
-  // (including after rotation). Native keeps SafeAreaView. env() works because
-  // +html.tsx has viewport-fit=cover.
-  const WEB_SAFE_AREA = {
-    paddingTop: "env(safe-area-inset-top)",
-    paddingLeft: "env(safe-area-inset-left)",
-    paddingRight: "env(safe-area-inset-right)",
-    paddingBottom: "env(safe-area-inset-bottom)",
-  } as unknown as ViewStyle; // RN types don't accept strings here, but RN Web does
-
-  const Container = Platform.OS === "web" ? View : SafeAreaView;
+  const insets = useSafeAreaInsets();
 
   return (
-    <Container
+    <View
       style={[
-        styles.safeAreaView,
-        { backgroundColor: theme.bg },
-        Platform.OS === "web" && WEB_SAFE_AREA,
-      ]}
-      {...(Platform.OS !== "web" && { edges: ["top", "left", "right"] as const })}
+        styles.mainContainer,
+        { backgroundColor: theme.bg, paddingTop: insets.top, paddingBottom: Platform.OS === 'ios' ? 0 : insets.bottom }]}
     >
       {/* MAINTENANCE: the status bar is transparent (edge-to-edge), so the container's
     theme.bg shows through. Only the icon style (light/dark) is set here. */}
@@ -168,8 +155,8 @@ export const CalculatorBody = () => {
           onPressHistory={() => setPopup("history")}
         />
         <CalculatorScreen
-          expression={formatExpression(resultString)}
-          preview={formatExpression(shownPreview)}
+          expression={tokenizeExpression(resultString)}
+          preview={tokenizeExpression(shownPreview)}
         />
       </View>
       <View style={styles.footerContainer}>
@@ -190,12 +177,12 @@ export const CalculatorBody = () => {
         onSelectEntry={handleSelectHistoryEntry}
         onClearHistory={clearHistory}
       />
-    </Container>
+    </View>
   );
 };
 
 const styles = StyleSheet.create({
-  safeAreaView: { flex: 1 },
+  mainContainer: { flex: 1 },
   headerContainer: { flex: 4 },
   footerContainer: { flex: 6 },
 });

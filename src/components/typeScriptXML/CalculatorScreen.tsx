@@ -1,11 +1,11 @@
 import { useTheme } from "@/src/components/typeScriptXML/ColorScripts";
 import { ComponentRef, useRef } from "react";
-import { ScrollView, StyleProp, StyleSheet, Text, View, ViewStyle } from "react-native";
+import { Platform, ScrollView, StyleProp, StyleSheet, Text, View, ViewStyle } from "react-native";
 
 interface CalculatorScreenProps {
   style?: StyleProp<ViewStyle>;
-  expression: string;
-  preview: string;
+  expression: string[];
+  preview: string[];
 }
 
 export const CalculatorScreen = ({ style, expression, preview }: CalculatorScreenProps) => {
@@ -13,6 +13,7 @@ export const CalculatorScreen = ({ style, expression, preview }: CalculatorScree
   // MAINTENANCE: ScrollView is typed as a function component in newer RN versions,
   // so the ref type is derived from it. This stays correct if RN renames the type.
   const expressionScrollRef = useRef<ComponentRef<typeof ScrollView>>(null);
+  const tokens = expression;
 
   return (
     <View style={[styles.container, style]}>
@@ -26,7 +27,13 @@ export const CalculatorScreen = ({ style, expression, preview }: CalculatorScree
           expressionScrollRef.current?.scrollToEnd({ animated: false })
         }
       >
-        <Text style={[styles.expression, { color: theme.text }]}>{expression}</Text>
+        <View style={styles.expression}>
+          {tokens.map((token, index) => (
+            <Text key={`${token}-${index}`} style={[styles.tokenText, { color: theme.text }]}>
+              {token}
+            </Text>
+          ))}
+        </View>
       </ScrollView>
 
       {/* Preview: 1/3 of the height, vertically centered */}
@@ -54,11 +61,24 @@ const styles = StyleSheet.create({
     flexGrow: 2,
     flexBasis: 0,
   },
-  // No alignItems here: the Text stretches to full width and textAlign aligns it.
   expression: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'flex-end',
+    alignItems: 'center',
+  },
+  tokenText: {
     fontSize: 52,
     fontWeight: "400",
     textAlign: "right",
+    marginHorizontal: 1,
+    ...Platform.select({
+      web: {
+        wordBreak: 'break-word',
+        overflowWrap: 'anywhere',
+        maxWidth: '100%',
+      },
+    }),
   },
   previewContainer: {
     flexGrow: 1,

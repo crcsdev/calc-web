@@ -12,3 +12,8 @@ Changes...
 ### 13/11/2026 - 22:11:14 - America/Sao_Paulo - (UTC-3)
 
 - Adjust `src/app/_layout.tsx` and `index.html` to complement the FOUC fix.
+
+### 18/11/2026 - 16:07:30 - America/Sao_Paulo - (UTC-3)
+
+- Começa a tokenizar a expressão para melhorar a quebra de linha.
+- Corrige a margem para a barra de navegação do android.

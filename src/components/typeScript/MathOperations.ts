@@ -26,17 +26,55 @@ export const getLastOperatorAndOperand = (expression: string) => {
     return match ? match[1] + match[2] : "";
 };
 
-// Adds thousand separators and swaps * and / for display symbols.
-export const formatExpression = (expression: string) =>
-    expression
-        .replace(/\*/g, "×")
-        .replace(/\//g, "÷")
-        .replace(/\d+(?:\.\d*)?/g, (match) => {
-            const [intPart, decPart] = match.split(".");
-            const groupedInt = intPart.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
-            if (match.endsWith(".")) return groupedInt + ".";
-            return decPart !== undefined ? `${groupedInt}.${decPart}` : groupedInt;
-        });
+// Formata um número individual (com separador de milhar)
+const formatNumberToken = (numStr: string): string => {
+    const [intPart, decPart] = numStr.split(".");
+    const groupedInt = intPart.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    if (numStr.endsWith(".")) return groupedInt + ".";
+    return decPart !== undefined ? `${groupedInt}.${decPart}` : groupedInt;
+};
+
+// Transforma a expressão em tokens (bloquinhos que não devem ser divididos)
+export const tokenizeExpression = (expression: string): string[] => {
+    if (!expression) return [];
+
+    // Regex que separa números (incluindo decimais e sinal negativo inicial/após operador) e operadores
+    const tokenRegex = /(?:(?<=^|[\+\-\*\/\(])-\d+(?:\.\d*)?|\d+(?:\.\d*)?|[\+\-\*\/\(\)])/g;
+    const rawTokens = expression.match(tokenRegex) || [];
+
+    return rawTokens.map((token) => {
+        // Substituição visual de operadores
+        if (token === "*") return "×";
+        if (token === "/") return "÷";
+
+        // Se for um número (positivo ou negativo)
+        if (/^-?\d/.test(token)) {
+            const isNegative = token.startsWith("-");
+            const cleanNum = isNegative ? token.slice(1) : token;
+            const formatted = formatNumberToken(cleanNum);
+
+            // Retorna o número formatado mantendo o sinal
+            return isNegative ? `-${formatted}` : formatted;
+        }
+
+        return token;
+    });
+};
+
+// Adiciona caractere invisível de não-quebra (\uFEFF) entre os caracteres do número/sinal
+export const formatExpressionNoBreak = (expression: string): string => {
+    const tokens = tokenizeExpression(expression);
+
+    return tokens
+        .map((token) => {
+            // Se for número ou número negativo, junta seus caracteres com Zero-Width No-Break Space
+            if (/^-?\d/.test(token)) {
+                return token.split("").join("\uFEFF");
+            }
+            return token;
+        })
+        .join("");
+};
 
 const parser = new Parser();
 
