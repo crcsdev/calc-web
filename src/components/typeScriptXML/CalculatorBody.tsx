@@ -111,10 +111,10 @@ export const CalculatorBody = () => {
     const button = SYMBOL_TO_OPERATOR[key] ?? key; // "÷" -> "/", "×" -> "*"
     let current = expressionRef.current;
 
-    // After a result, an operator continues it; anything else starts fresh.
+    // After a result, an operator or "%" continues it; anything else starts fresh.
     if (resultConfirmation.current && button !== "=") {
       resultConfirmation.current = false;
-      if (!isOperatorLike(button)) current = "0";
+      if (!isOperatorLike(button) && button !== "%") current = "0";
     }
 
     if (button === "=") return handleEquals();

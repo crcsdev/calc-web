@@ -3,8 +3,8 @@ import { Platform } from "react-native";
 
 interface KeyboardShortcutsOptions {
     onKey: (key: string) => void; // same handler the on-screen keyboard uses
-    getText: () => string; // text copied with Ctrl+C
-    enabled?: boolean; // false while a modal is open
+    getText: () => string;        // text copied with Ctrl+C
+    enabled?: boolean;            // false while a modal is open
 }
 
 // Physical keys that map to a different calculator key.
@@ -16,10 +16,13 @@ const KEY_ALIASES: Record<string, string> = {
     x: "*",
     X: "*",
     ",": ".",
+    // Parentheses from physical keyboard map to the smart "( )" toggle
+    "(": "( )",
+    ")": "( )",
 };
 
 // Keys that pass through unchanged.
-const DIRECT_KEYS = new Set("0123456789+-*/.()".split(""));
+const DIRECT_KEYS = new Set("0123456789+-*/%.".split(""));
 
 // Returns the calculator key for a physical key, or undefined if it is not used.
 const toCalculatorKey = (key: string) =>
@@ -64,7 +67,7 @@ export const useKeyboardShortcuts = ({
 
             const pasted = event.clipboardData?.getData("text") ?? "";
             pasted
-                .replace(/[^0-9.+\-*/()]/g, "")
+                .replace(/[^0-9.+\-*/()%]/g, "")
                 .split("")
                 .forEach((char) => onKeyRef.current(char));
         };

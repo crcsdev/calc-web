@@ -17,3 +17,8 @@ Changes...
 
 - Começa a tokenizar a expressão para melhorar a quebra de linha.
 - Corrige a margem para a barra de navegação do android.
+
+### 19/11/2026 - 00:16:44 - America/Sao_Paulo - (UTC-3)
+
+- Limita os decimais até 8 dígitos.
+- Adiciona o botão de porcentagem. 

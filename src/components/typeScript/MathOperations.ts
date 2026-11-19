@@ -4,6 +4,21 @@ const DIGITS = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"];
 // "." is grouped with the operators: it can't be typed right after one.
 const OPERATOR_LIKE = ["+", "-", "*", "/", "."];
 
+// Counts unmatched open parentheses in the expression (how many "(" lack a ")").
+export const countUnclosedParens = (expression: string): number => {
+    let count = 0;
+    for (const ch of expression) {
+        if (ch === "(") count++;
+        else if (ch === ")") count--;
+    }
+    return Math.max(0, count);
+};
+
+// Expands "%" into "/100" for evaluation.
+// e.g. "50%" → "50/100", "200+50%" → "200+50/100"
+export const expandPercent = (expression: string): string =>
+    expression.replace(/%/g, "/100");
+
 // Maps the display symbol back to the raw operator used in the expression.
 export const SYMBOL_TO_OPERATOR: Record<string, string> = {
     "÷": "/",
@@ -16,7 +31,7 @@ export const isOperatorLike = (ch?: string) =>
 
 // Returns the number the user is currently typing (after the last operator).
 export const currentNumber = (expression: string) => {
-    const match = expression.match(/[^+\-*/()]+$/);
+    const match = expression.match(/[^+\-*/()%]+$/);
     return match ? match[0] : "";
 };
 
@@ -26,20 +41,32 @@ export const getLastOperatorAndOperand = (expression: string) => {
     return match ? match[1] + match[2] : "";
 };
 
-// Formata um número individual (com separador de milhar)
-const formatNumberToken = (numStr: string): string => {
+// Formata um número individual limitando os decimais visíveis
+const formatNumberToken = (numStr: string, maxDecimals: number = 8): string => {
     const [intPart, decPart] = numStr.split(".");
+
+    // Aplica o separador de milhar na parte inteira
     const groupedInt = intPart.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+
+    // Mantém o ponto se o usuário acabou de digitá-lo (ex: "3.")
     if (numStr.endsWith(".")) return groupedInt + ".";
-    return decPart !== undefined ? `${groupedInt}.${decPart}` : groupedInt;
+
+    if (decPart !== undefined) {
+        // Se a quantidade de dígitos passar do limite, trunca ou arredonda a exibição
+        const truncatedDec = decPart.slice(0, maxDecimals);
+        return `${groupedInt}.${truncatedDec}`;
+    }
+
+    return groupedInt;
 };
 
 // Transforma a expressão em tokens (bloquinhos que não devem ser divididos)
 export const tokenizeExpression = (expression: string): string[] => {
     if (!expression) return [];
 
-    // Regex que separa números (incluindo decimais e sinal negativo inicial/após operador) e operadores
-    const tokenRegex = /(?:(?<=^|[\+\-\*\/\(])-\d+(?:\.\d*)?|\d+(?:\.\d*)?|[\+\-\*\/\(\)])/g;
+    // Regex que separa números (incluindo decimais e sinal negativo inicial/após operador),
+    // operadores, parênteses e o símbolo "%"
+    const tokenRegex = /(?:(?<=^|[\+\-\*\/\(])-\d+(?:\.\d*)?|\d+(?:\.\d*)?|[\+\-\*\/\(\)%])/g;
     const rawTokens = expression.match(tokenRegex) || [];
 
     return rawTokens.map((token) => {
@@ -78,9 +105,9 @@ export const formatExpressionNoBreak = (expression: string): string => {
 
 const parser = new Parser();
 
-// Evaluates an expression. Throws on invalid input.
+// Evaluates an expression (expanding "%" first). Throws on invalid input.
 export const evaluateExpression = (expression: string): string =>
-    parser.evaluate(expression).toString();
+    parser.evaluate(expandPercent(expression)).toString();
 
 // Live preview: returns "" while the expression is incomplete.
 export const previewExpression = (expression: string): string => {
@@ -91,7 +118,7 @@ export const previewExpression = (expression: string): string => {
     }
 };
 
-// Applies a typed key (digit, operator, "." or parenthesis) to the expression.
+// Applies a typed key (digit, operator, ".", "%", or parenthesis) to the expression.
 // Returns the same expression when the key is not allowed in that position.
 export const appendKey = (expression: string, button: string): string => {
     const lastChar = expression.at(-1);
@@ -103,7 +130,30 @@ export const appendKey = (expression: string, button: string): string => {
         return expression + (needsLeadingZero ? "0." : ".");
     }
 
-    // "+"/"-" right after another "+"/"-" replaces it (e.g. "5+-" -> "5-").
+    // "%": only allowed after a digit or closing parenthesis, and not doubled.
+    if (button === "%") {
+        if (lastChar === "%" || lastChar === undefined) return expression;
+        if (!isDigit(lastChar) && lastChar !== ")") return expression;
+        return expression === "0" ? "0" : expression + "%";
+    }
+
+    // "( )": smart toggle — open if balanced or unclosed < 1, close otherwise.
+    if (button === "( )") {
+        const unclosed = countUnclosedParens(expression);
+        // Open a new parenthesis
+        if (unclosed === 0 || isOperatorLike(lastChar) || lastChar === "(") {
+            // Replace the initial "0" placeholder with "("
+            if (expression === "0") return "(";
+            // Don't open right after a digit/close paren without an operator
+            if (isDigit(lastChar) || lastChar === ")" || lastChar === "%") return expression;
+            return expression + "(";
+        }
+        // Close — only when there's something inside (not right after an open paren)
+        if (lastChar === "(") return expression;
+        return expression + ")";
+    }
+
+    // "+"/"-" right after another "+"/"-" replaces it (e.g. "5+-" → "5-").
     if ((button === "+" || button === "-") && (lastChar === "+" || lastChar === "-")) {
         return expression.slice(0, -1) + button;
     }
@@ -126,8 +176,10 @@ export const appendKey = (expression: string, button: string): string => {
         return expression === "0" ? "(" : expression;
     }
 
-    // Digits can't be typed directly after a closing parenthesis.
-    if (isDigit(button) && lastChar === ")") return expression;
+    // Digit after "%" or ")" auto-inserts multiplication (e.g. 10%2 → 10%*2).
+    if (isDigit(button) && (lastChar === "%")) {
+        return expression + "*" + button;
+    }
 
     // Default: append, replacing the initial "0" placeholder.
     const next = (expression === "0" ? "" : expression) + button;
