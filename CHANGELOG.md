@@ -25,4 +25,5 @@ Changes...
 
 ### 23/11/2026 - 18:33:25 - America/Sao_Paulo - (UTC-3)
 
+- Muda o output do `app.json` para static.
 - Ajusta o tamanho da logo no ícone.
