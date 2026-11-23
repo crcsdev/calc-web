@@ -21,4 +21,8 @@ Changes...
 ### 19/11/2026 - 00:16:44 - America/Sao_Paulo - (UTC-3)
 
 - Limita os decimais até 8 dígitos.
-- Adiciona o botão de porcentagem. 
+- Adiciona o botão de porcentagem.
+
+### 23/11/2026 - 18:33:25 - America/Sao_Paulo - (UTC-3)
+
+- Ajusta o tamanho da logo no ícone.
