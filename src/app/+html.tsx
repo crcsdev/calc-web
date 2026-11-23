@@ -21,26 +21,26 @@ export default function Root({ children }: PropsWithChildren) {
                 {/* Bootstrap the service worker. */}
                 <script dangerouslySetInnerHTML={{ __html: sw }} />
 
-  <meta name="description" content="Minimalist calculator.">
-  <meta name="keywords" content="calculator, PWA">
-  <meta name="author" content="crcs.dev">
-  <meta name="robots" content="index, follow">
-  <link rel="canonical" href="https://calc.lat/">
+                <meta name="description" content="Minimalist calculator." />
+                <meta name="keywords" content="calculator, PWA" />
+                <meta name="author" content="crcs.dev" />
+                <meta name="robots" content="index, follow" />
+                <link rel="canonical" href="https://calc.lat/" />
 
-  <link rel="apple-touch-icon" href="/apple-icon.png">
+                <link rel="apple-touch-icon" href="/apple-icon.png" />
 
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="CALC">
-  <meta property="og:title" content="CALC">
-  <meta property="og:description" content="Minimalist calculator.">
-  <meta property="og:url" content="https://calc.lat/">
-  <meta property="og:image" content="https://calc.lat/og-image.png">
-  <meta property="og:locale" content="en-US">
+                <meta property="og:type" content="website" />
+                <meta property="og:site_name" content="CALC" />
+                <meta property="og:title" content="CALC" />
+                <meta property="og:description" content="Minimalist calculator." />
+                <meta property="og:url" content="https://calc.lat/" />
+                <meta property="og:image" content="https://calc.lat/og-image.png" />
+                <meta property="og:locale" content="en-US" />
 
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="CALC">
-  <meta name="twitter:description" content="Minimalist calculator.">
-  <meta name="twitter:image" content="https://calc.lat/og-image.png">
+                <meta name="twitter:card" content="summary_large_image" />
+                <meta name="twitter:title" content="CALC" />
+                <meta name="twitter:description" content="Minimalist calculator." />
+                <meta name="twitter:image" content="https://calc.lat/og-image.png" />
 
                 {/*
                     Disable body scrolling on web. This makes ScrollView components work closer to how they do on native.
