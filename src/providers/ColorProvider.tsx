@@ -12,7 +12,7 @@
 
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { createContext, ReactNode, useCallback, useContext, useEffect, useMemo, useState } from 'react';
-import { Platform, View } from 'react-native';
+import { Platform } from 'react-native';
 
 // Union type of all supported color scheme names
 export type ThemeKey = 'black' | 'white' | 'blue' | 'green' | 'pink' | 'purple' | 'yellow' | 'red';
@@ -164,21 +164,6 @@ export const ThemeProvider = ({ children }: { children: ReactNode }) => {
     () => ({ theme, themeKey, setColors }),
     [theme, themeKey, setColors]
   );
-
-  // MAINTENANCE: until the saved theme is read, render an empty View painted with
-  // the CSS variable that the head script in +html.tsx set before first paint.
-  // This avoids both a white flash and a flash of the default theme.
-  // Native keeps plain black, because the splash screen covers that moment.
-  if (!ready) {
-    return (
-      <View
-        style={{
-          flex: 1,
-          backgroundColor: Platform.OS === 'web' ? 'var(--app-bg, #000000)' : '#000000',
-        }}
-      />
-    );
-  }
 
   return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
 };
