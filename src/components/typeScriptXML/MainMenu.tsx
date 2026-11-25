@@ -1,5 +1,5 @@
-import { useTheme } from "@/src/app/providers/ColorProvider";
 import { Language, useLanguage } from "@/src/components/typeScriptXML/TranslationData";
+import { useTheme } from "@/src/providers/ColorProvider";
 import * as Linking from "expo-linking";
 import { ChevronRight } from "lucide-react-native";
 import { useEffect, useRef } from "react";

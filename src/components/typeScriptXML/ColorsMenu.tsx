@@ -1,5 +1,5 @@
-import { THEMES, ThemeKey, useTheme } from "@/src/app/providers/ColorProvider";
 import { TranslationKey, useLanguage } from "@/src/components/typeScriptXML/TranslationData";
+import { THEMES, ThemeKey, useTheme } from "@/src/providers/ColorProvider";
 import { Check } from "lucide-react-native";
 import { useEffect, useRef } from "react";
 import {

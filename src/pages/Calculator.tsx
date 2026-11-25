@@ -1,5 +1,4 @@
-import { HistoryButton, MenuButton } from "@/src/app/components/Buttons";
-import { useTheme } from "@/src/app/providers/ColorProvider";
+import { HistoryButton, MenuButton } from "@/src/components/Buttons";
 import {
   SYMBOL_TO_OPERATOR,
   appendKey,
@@ -15,6 +14,7 @@ import { CalculatorScreen } from "@/src/components/typeScriptXML/CalculatorScree
 import { ColorsMenu } from "@/src/components/typeScriptXML/ColorsMenu";
 import { HistoryItem, HistoryModal } from "@/src/components/typeScriptXML/HistoryModal";
 import { MainMenu } from "@/src/components/typeScriptXML/MainMenu";
+import { useTheme } from "@/src/providers/ColorProvider";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useEffect, useRef, useState } from "react";
 import { Platform, StatusBar, StyleSheet, View } from "react-native";

@@ -1,4 +1,4 @@
-import { useTheme } from "@/src/app/providers/ColorProvider";
+import { useTheme } from "@/src/providers/ColorProvider";
 import { ComponentRef, useRef } from "react";
 import { Platform, ScrollView, StyleProp, StyleSheet, Text, View, ViewStyle } from "react-native";
 

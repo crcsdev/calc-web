@@ -1,5 +1,5 @@
-import { ThemeProvider } from "@/src/app/providers/ColorProvider";
 import { LanguageProvider } from "@/src/components/typeScriptXML/TranslationData";
+import { ThemeProvider } from "@/src/providers/ColorProvider";
 import { Stack } from "expo-router";
 
 export default function RootLayout() {

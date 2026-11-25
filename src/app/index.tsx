@@ -1,4 +1,4 @@
-import { CalculatorBody } from '@/src/app/pages/Calculator';
+import { CalculatorBody } from '@/src/pages/Calculator';
 
 export default function Index() {
   return (

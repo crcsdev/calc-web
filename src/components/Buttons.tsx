@@ -1,4 +1,4 @@
-import { useTheme } from "@/src/app/providers/ColorProvider";
+import { useTheme } from "@/src/providers/ColorProvider";
 import { Menu, RotateCcwClock } from "lucide-react-native";
 import { Pressable, StyleProp, StyleSheet, View, ViewStyle } from "react-native";
 

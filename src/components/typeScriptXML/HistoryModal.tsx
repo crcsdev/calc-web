@@ -1,6 +1,6 @@
-import { useTheme } from "@/src/app/providers/ColorProvider";
 import { tokenizeExpression } from "@/src/components/typeScript/MathOperations";
 import { useLanguage } from "@/src/components/typeScriptXML/TranslationData";
+import { useTheme } from "@/src/providers/ColorProvider";
 import { Trash2 } from "lucide-react-native";
 import { useEffect, useRef } from "react";
 import {
