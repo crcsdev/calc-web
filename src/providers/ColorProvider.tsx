@@ -50,25 +50,16 @@ const ThemeContext = createContext<ThemeContextType>({
   setColors: async () => { },
 });
 
-// MAINTENANCE: iOS Safari may ignore updates to theme-color while a fixed
-// overlay is open. Setting document/body/root background colors and updating
-// the meta tag content dynamically, alongside dispatching a resize event,
-// forces WebKit to re-sample the top viewport chrome color.
 const applyWebThemeColor = (bg: string) => {
-  if (typeof document === 'undefined') return;
+  if (Platform.OS !== 'web' || typeof document === 'undefined') return;
 
-  document.documentElement.style.setProperty('--app-bg', bg);
+  // 1. Pinta html e body diretamente
   document.documentElement.style.backgroundColor = bg;
   if (document.body) {
     document.body.style.backgroundColor = bg;
   }
 
-  const root = document.getElementById('root');
-  if (root) {
-    root.style.backgroundColor = bg;
-  }
-
-  // Update or create meta[name="theme-color"]
+  // 2. Garante meta theme-color para a barra do navegador/PWA
   let meta = document.querySelector('meta[name="theme-color"]');
   if (!meta) {
     meta = document.createElement('meta');
@@ -76,11 +67,6 @@ const applyWebThemeColor = (bg: string) => {
     document.head.appendChild(meta);
   }
   meta.setAttribute('content', bg);
-
-  // Force WebKit/Safari to re-sample viewport colors
-  if (typeof window !== 'undefined') {
-    window.dispatchEvent(new Event('resize'));
-  }
 };
 
 // STORAGE_KEY used across AsyncStorage and web localStorage.
@@ -127,6 +113,10 @@ export const ThemeProvider = ({ children }: { children: ReactNode }) => {
         if (!cancelled) setReady(true);
       }
     })();
+
+    useEffect(() => {
+      applyWebThemeColor(theme.bg);
+    }, [theme.bg]);
 
     return () => {
       cancelled = true;

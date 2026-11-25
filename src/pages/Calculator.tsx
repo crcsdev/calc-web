@@ -184,18 +184,11 @@ export const CalculatorBody = () => {
 };
 
 const styles = StyleSheet.create({
-  mainContainer: {
-    flex: 1,
-    backgroundColor: "transparent",
-  },
-  headerContainer: {
-    flex: 4,
-    backgroundColor: "transparent",
-  },
+  mainContainer: { flex: 1 },
+  headerContainer: { flex: 4 },
 
-
+  
   navBar: {
-    backgroundColor: "transparent",
     justifyContent: "flex-end",
     paddingHorizontal: 10,
     flexDirection: "row",
@@ -205,8 +198,5 @@ const styles = StyleSheet.create({
     gap: 10,
   },
 
-  footerContainer: {
-    flex: 6,
-    backgroundColor: "transparent",
-  },
+  footerContainer: { flex: 6 },
 });
