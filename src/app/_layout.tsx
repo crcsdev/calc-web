@@ -1,4 +1,4 @@
-import { ThemeProvider } from "@/src/components/typeScriptXML/ColorScripts";
+import { ThemeProvider } from "@/src/app/providers/ColorProvider";
 import { LanguageProvider } from "@/src/components/typeScriptXML/TranslationData";
 import { Stack } from "expo-router";
 

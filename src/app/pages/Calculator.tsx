@@ -1,3 +1,5 @@
+import { HistoryButton, MenuButton } from "@/src/app/components/Buttons";
+import { useTheme } from "@/src/app/providers/ColorProvider";
 import {
   SYMBOL_TO_OPERATOR,
   appendKey,
@@ -10,11 +12,9 @@ import {
 import { useKeyboardShortcuts } from "@/src/components/typeScript/UseKeyboardShortcuts";
 import { CalculatorKeyboard } from "@/src/components/typeScriptXML/CalculatorKeyboard";
 import { CalculatorScreen } from "@/src/components/typeScriptXML/CalculatorScreen";
-import { useTheme } from "@/src/components/typeScriptXML/ColorScripts";
 import { ColorsMenu } from "@/src/components/typeScriptXML/ColorsMenu";
 import { HistoryItem, HistoryModal } from "@/src/components/typeScriptXML/HistoryModal";
 import { MainMenu } from "@/src/components/typeScriptXML/MainMenu";
-import { NavigationBar } from "@/src/components/typeScriptXML/NavigationBar";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useEffect, useRef, useState } from "react";
 import { Platform, StatusBar, StyleSheet, View } from "react-native";
@@ -150,10 +150,12 @@ export const CalculatorBody = () => {
       <StatusBar
         barStyle={theme.barStyle} />
       <View style={styles.headerContainer}>
-        <NavigationBar
-          onPressMenu={() => setPopup("main")}
-          onPressHistory={() => setPopup("history")}
-        />
+
+        <View style={styles.navBar}>
+          <HistoryButton onPressHistory={() => setPopup("history")} />
+          <MenuButton onPressMenu={() => setPopup("main")} />
+        </View>
+
         <CalculatorScreen
           expression={tokenizeExpression(resultString)}
           preview={tokenizeExpression(shownPreview)}
@@ -184,5 +186,17 @@ export const CalculatorBody = () => {
 const styles = StyleSheet.create({
   mainContainer: { flex: 1 },
   headerContainer: { flex: 4 },
+
+  
+  navBar: {
+    justifyContent: "flex-end",
+    paddingHorizontal: 10,
+    flexDirection: "row",
+    alignItems: "center",
+    width: '100%',
+    height: 70,
+    gap: 10,
+  },
+
   footerContainer: { flex: 6 },
 });

@@ -1,9 +1,7 @@
-import { CalculatorBody } from '@/src/components/typeScriptXML/CalculatorBody';
+import { CalculatorBody } from '@/src/app/pages/Calculator';
 
 export default function Index() {
   return (
-
     <CalculatorBody />
-
   );
 }

@@ -1,5 +1,5 @@
+import { useTheme } from "@/src/app/providers/ColorProvider";
 import { tokenizeExpression } from "@/src/components/typeScript/MathOperations";
-import { useTheme } from "@/src/components/typeScriptXML/ColorScripts";
 import { useLanguage } from "@/src/components/typeScriptXML/TranslationData";
 import { Trash2 } from "lucide-react-native";
 import { useEffect, useRef } from "react";
@@ -103,7 +103,7 @@ export const HistoryModal = ({
           // statusBarTranslucent draws under the status bar, so offset by the insets.
           {
             paddingTop: insets.top + 8,
-            paddingRight: insets.right + 8,
+            paddingRight: insets.right + 70,
             opacity: opacityAnim,
           },
         ]}
@@ -122,66 +122,66 @@ export const HistoryModal = ({
           {/* ── Header ──────────────────────────────────────────────── */}
           <View style={[styles.header, { borderBottomColor: theme.text + "22" }]}>
             <Text style={[styles.headerTitle, { color: theme.text }]}>
-                {t("history")}
-              </Text>
-              {history.length > 0 ? (
-                <Pressable
-                  onPress={onClearHistory}
-                  style={styles.iconButton}
-                  hitSlop={10}
-                >
-                  <Trash2 size={20} color={theme.text} />
-                </Pressable>
-              ) : (
-                // Spacer to keep the title centered
-                <View style={{ width: 28 }} />
-              )}
-            </View>
+              {t("history")}
+            </Text>
+            {history.length > 0 ? (
+              <Pressable
+                onPress={onClearHistory}
+                style={styles.iconButton}
+                hitSlop={10}
+              >
+                <Trash2 size={20} color={theme.text} />
+              </Pressable>
+            ) : (
+              // Spacer to keep the title centered
+              <View style={{ width: 28 }} />
+            )}
+          </View>
 
-            {/* ── History list ────────────────────────────────────────── */}
-            <ScrollView contentContainerStyle={styles.content}>
-              {history.length === 0 ? (
-                <View style={styles.emptyContainer}>
-                  <Text style={[styles.emptyText, { color: theme.text }]}>
-                    {t("history_empty")}
-                  </Text>
-                </View>
-              ) : (
-                history
-                  .slice()
-                  .reverse()
-                  .map((item, index) => (
-                    <Pressable
-                      key={index}
-                      style={({ pressed }) => [
-                        styles.historyRow,
-                        {
-                          backgroundColor: pressed
-                            ? theme.text + "15"
-                            : "transparent",
-                          borderColor: theme.text + "22",
-                        },
-                      ]}
-                      onPress={() => {
-                        onSelectEntry(item);
-                        handleClose();
-                      }}
+          {/* ── History list ────────────────────────────────────────── */}
+          <ScrollView contentContainerStyle={styles.content}>
+            {history.length === 0 ? (
+              <View style={styles.emptyContainer}>
+                <Text style={[styles.emptyText, { color: theme.text }]}>
+                  {t("history_empty")}
+                </Text>
+              </View>
+            ) : (
+              history
+                .slice()
+                .reverse()
+                .map((item, index) => (
+                  <Pressable
+                    key={index}
+                    style={({ pressed }) => [
+                      styles.historyRow,
+                      {
+                        backgroundColor: pressed
+                          ? theme.text + "15"
+                          : "transparent",
+                        borderColor: theme.text + "22",
+                      },
+                    ]}
+                    onPress={() => {
+                      onSelectEntry(item);
+                      handleClose();
+                    }}
+                  >
+                    <Text
+                      style={[styles.expressionText, { color: theme.text }]}
                     >
-                      <Text
-                        style={[styles.expressionText, { color: theme.text }]}
-                      >
-                        {tokenizeExpression(item.expression)}
-                      </Text>
-                      <Text style={[styles.resultText, { color: theme.text }]}>
-                        = {tokenizeExpression(item.result)}
-                      </Text>
-                    </Pressable>
-                  ))
-              )}
-            </ScrollView>
-          </Animated.View>
+                      {tokenizeExpression(item.expression)}
+                    </Text>
+                    <Text style={[styles.resultText, { color: theme.text }]}>
+                      = {tokenizeExpression(item.result)}
+                    </Text>
+                  </Pressable>
+                ))
+            )}
+          </ScrollView>
         </Animated.View>
-      </Modal>
+      </Animated.View>
+    </Modal>
   );
 };
 

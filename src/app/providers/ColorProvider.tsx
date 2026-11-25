@@ -1,5 +1,5 @@
 /**
- * colorScripts.tsx
+ * colorProvider.tsx
  * 
  * Manages the color themes across the application using React Context.
  * Why React Context?
