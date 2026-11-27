@@ -114,10 +114,6 @@ export const ThemeProvider = ({ children }: { children: ReactNode }) => {
       }
     })();
 
-    useEffect(() => {
-      applyWebThemeColor(theme.bg);
-    }, [theme.bg]);
-
     return () => {
       cancelled = true;
     };

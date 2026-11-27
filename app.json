@@ -2,7 +2,7 @@
   "expo": {
     "name": "CALC",
     "slug": "CALC",
-    "version": "2026.11.13",
+    "version": "2026.11.26",
     "orientation": "portrait",
     "icon": "./public/logo512.png",
     "scheme": "calc",
@@ -10,14 +10,14 @@
     "ios": {
       "bundleIdentifier": "lat.calc.app",
       "buildNumber": "1",
-      "icon": "./assets/images/icons/icon.png"
+      "icon": "./assets/android-icons/icon.png"
     },
     "android": {
       "package": "lat.calc.app",
       "adaptiveIcon": {
         "backgroundColor": "#FFFFFF",
-        "foregroundImage": "./assets/images/icons/icon.png",
-        "monochromeImage": "./assets/images/icons/adaptive-icon.png"
+        "foregroundImage": "./assets/android-icons/icon.png",
+        "monochromeImage": "./assets/android-icons/adaptive-icon.png"
       },
       "predictiveBackGestureEnabled": false
     },
