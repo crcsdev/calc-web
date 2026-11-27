@@ -1,16 +1,16 @@
 import { tokenizeExpression } from "@/src/components/typeScript/MathOperations";
 import { useLanguage } from "@/src/components/typeScriptXML/TranslationData";
-import { useTheme } from "@/src/providers/ColorProvider";
+import { useTheme } from "@/src/providers/ThemeProvider";
 import { Trash2 } from "lucide-react-native";
 import { useEffect, useRef } from "react";
 import {
-  Animated,
-  Modal,
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  Text,
-  View
+    Animated,
+    Modal,
+    Pressable,
+    ScrollView,
+    StyleSheet,
+    Text,
+    View
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 

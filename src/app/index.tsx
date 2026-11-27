@@ -14,7 +14,7 @@ import { CalculatorScreen } from "@/src/components/typeScriptXML/CalculatorScree
 import { ColorsMenu } from "@/src/components/typeScriptXML/ColorsMenu";
 import { HistoryItem, HistoryModal } from "@/src/components/typeScriptXML/HistoryModal";
 import { MainMenu } from "@/src/components/typeScriptXML/MainMenu";
-import { useTheme } from "@/src/providers/ColorProvider";
+import { useTheme } from "@/src/providers/ThemeProvider";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useEffect, useRef, useState } from "react";
 import { Platform, StatusBar, StyleSheet, View } from "react-native";

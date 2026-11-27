@@ -1,4 +1,4 @@
-import { useTheme } from "@/src/providers/ColorProvider";
+import { useTheme } from "@/src/providers/ThemeProvider";
 import { Delete, Trash2 } from "lucide-react-native";
 import { Pressable, StyleProp, StyleSheet, Text, View, ViewStyle } from "react-native";
 
