@@ -1,9 +1,7 @@
 /* ======================================================================================
-2026-11-27 - Essa versão do Service Worker foi tirado do MDN:
+2026-11-27 - Essa versão do Service Worker foi tirada do MDN:
 https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API/Using_Service_Workers
 ====================================================================================== */
-
-const cacheVersion = "2026.11.27"; // It's mine KKKJ I'M DEV
 
 /* ========================================
 const registerServiceWorker = async () => {
@@ -28,22 +26,24 @@ const registerServiceWorker = async () => {
 registerServiceWorker();
 ======================================== */
 
+const cacheVersion = "2026.11.27"; // Isso é meu KKKJ
+
 const addResourcesToCache = async (resources) => {
     const cache = await caches.open(cacheVersion);
     await cache.addAll(resources);
 };
 
-const puInCache = async (request, response) => {
+const putInCache = async (request, response) => {
     const cache = await caches.open(cacheVersion);
     await cache.put(request, response);
 }
 
-const cacheFirst = async (
+const cacheFirst = async ({
     request,
     preloadResponsePromise,
     fallbackUrl,
-    event
-) => {
+    event,
+}) => {
     const responseFromCache = await caches.match(request);
     if (responseFromCache) {
         event.waitUntil(preloadResponsePromise.catch(() => undefined));
@@ -77,31 +77,6 @@ const enableNavigationPreload = async () => {
     }
 }
 
-self.addEventListener("activate", (event) => {
-    event.waitUntil(self.registration?.navigationPreload.enable());
-})
-
-self.addEventListener("install", (event) => {
-    event.waitUntil(
-        addResourcesToCache([
-            "/",
-            "/index.html",
-            "/src/images/myLittleVader.jpg",
-        ]),
-    );
-});
-
-self.addEventListener("fetch", (event) => {
-    event.respondWith(
-        cacheFirst({
-            request: event.request,
-            preloadResponsePromise: event.preloadResponse,
-            fallbackUrl: "/src/images/myLittleVader.jpg",
-            event
-        }),
-    );
-});
-
 const deleteCache = async (key) => {
     await caches.delete(key);
 };
@@ -113,6 +88,27 @@ const deleteOldCaches = async () => {
     await Promise.all(cachesToDelete.map(deleteCache));
 };
 
+self.addEventListener("install", (event) => {
+    event.waitUntil(
+        addResourcesToCache([
+            "/",
+            "/index.html",
+            "/src/images/myLittleVader.jpg",
+        ]),
+    );
+});
+
 self.addEventListener("activate", (event) => {
-    event.waitUntil(deleteOldCaches());
+    event.waitUntil(Promise.all([deleteOldCaches(), enableNavigationPreload()]));
+});
+
+self.addEventListener("fetch", (event) => {
+    event.respondWith(
+        cacheFirst({
+            request: event.request,
+            preloadResponsePromise: event.preloadResponse,
+            fallbackUrl: "/src/images/myLittleVader.jpg",
+            event
+        }),
+    );
 });
