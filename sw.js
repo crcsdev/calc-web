@@ -30,11 +30,24 @@ const cacheVersion = "2026.11.27"; // Isso é meu KKKJ
 
 const addResourcesToCache = async (resources) => {
     const cache = await caches.open(cacheVersion);
+
+    // === Para mostrar arquivos cacheados
+    resources.forEach((resource) => {
+        console.log(`Caching ${resource}`);
+    });
+    // ===================================
+
     await cache.addAll(resources);
 };
 
 const putInCache = async (request, response) => {
     const cache = await caches.open(cacheVersion);
+
+    // === Para mostrar arquivos cacheados
+    const url = typeof request === "string" ? request : request.url;
+    console.log(`Caching ${url}`);
+    // ===================================
+
     await cache.put(request, response);
 }
 
