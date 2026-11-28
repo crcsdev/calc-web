@@ -4,7 +4,7 @@
 <head>
 
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 
     <meta name="description"
         content="Calculadora minimalista. Apenas as funções essenciais para você, feita para ser leve e livre de distrações. Instale via PWA ou via Google Play Store." />
@@ -33,6 +33,13 @@
     <link rel="stylesheet" href="/src/styleSheet/mainStyleSheet.css" />
 
     <script>
+        const savedTheme = localStorage.getItem("theme");
+        const darkPreference = window.matchMedia("(prefers-color-scheme: dark)").matches;
+
+        if (savedTheme === "dark" || (!savedTheme && darkPreference)) {
+            document.documentElement.setAttribute('data-theme', "dark");
+        };
+
         const registerServiceWorker = async () => {
             if ("serviceWorker" in navigator) {
                 try {
@@ -58,10 +65,12 @@
 
 </head>
 
-<body id="calculatorContainer">
-    <div id="headerContainer"></div>
-    <div id="displayContainer"></div>
-    <div id="keyboardContainer"></div>
+<body>
+    <div id="floatingContainer"></div>
+    <div id="calculatorContainer">
+        <div id="displayContainer"></div>
+        <div id="keyboardContainer"></div>
+    </div>
 
     <script type="module" src="/src/javaScript/mainJavaScript.js">
     </script>

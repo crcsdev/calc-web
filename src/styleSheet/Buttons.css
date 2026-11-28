@@ -1,4 +1,4 @@
-#headerContainer button {
+#floatingContainer button {
     background-color: var(--popupBg);
     justify-content: center;
     align-items: center;
@@ -9,7 +9,7 @@
     width: 50px;
 }
 
-#headerContainer button svg {
+#floatingContainer button svg {
     color: var(--text);
     height: 30px;
     width: 30px;

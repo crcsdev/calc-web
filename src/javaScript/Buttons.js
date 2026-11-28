@@ -81,22 +81,41 @@ export const keyboardKeys = [
     backspaceButton
 ];
 
+export function buttonHandler(button) {
+    if (button === themeButton) {
+        const themeIdentifier = Main.htmlDocument.getAttribute("data-theme") === "dark";
+        if (themeIdentifier) {
+            Main.htmlDocument.removeAttribute("data-theme");
+            localStorage.setItem("theme", "light");
+        } else if (!themeIdentifier) {
+            Main.htmlDocument.setAttribute("data-theme", "dark");
+            localStorage.setItem("theme", "dark");
+        }
+    }
+};
+
 export function injectButtons() {
-    const headerButton = [
+    const floatingButton = [
         historyButton,
         themeButton
     ].map((Svg) => {
         const Button = document.createElement("button");
         Button.innerHTML = Svg;
+        Button.addEventListener("click", () => {
+            buttonHandler(Svg);
+        });
         return Button;
     });
 
     const keyboardKey = keyboardKeys.map((Key) => {
         const Button = document.createElement("button");
         Button.innerHTML = Key;
+        Button.addEventListener("click", () => {
+            keyHandler(Key);
+        });
         return Button;
     });
 
-    Main.headerContainer.append(...headerButton);
+    Main.floatingContainer.append(...floatingButton);
     Main.keyboardContainer.append(...keyboardKey);
 };
