@@ -1,0 +1,25 @@
+#headerContainer button {
+    background-color: var(--popupBg);
+    justify-content: center;
+    align-items: center;
+    border-radius: 100px;
+    display: flex;
+    height: 50px;
+    border: none;
+    width: 50px;
+}
+
+#headerContainer button svg {
+    color: var(--text);
+    height: 30px;
+    width: 30px;
+}
+
+#keyboardContainer button {
+    color: var(--text);
+    background: none;
+    font-size: 30px;
+    border: none;
+    height: 100%;
+    width: 100%;
+}

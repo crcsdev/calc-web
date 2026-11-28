@@ -26,7 +26,7 @@ const registerServiceWorker = async () => {
 registerServiceWorker();
 ======================================== */
 
-const cacheVersion = "2026.11.27"; // Isso é meu KKKJ
+const cacheVersion = "2026.11.28"; // Isso é meu KKKJ
 
 const addResourcesToCache = async (resources) => {
     const cache = await caches.open(cacheVersion);

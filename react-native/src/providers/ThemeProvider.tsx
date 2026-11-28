@@ -25,18 +25,6 @@ export interface ThemeColors {
   barStyle: 'light-content' | 'dark-content'; // Controls the mobile status bar text color
 }
 
-// 8 themes ported from the original CSS [data-theme="..."] rules
-export const THEMES: Record<ThemeKey, ThemeColors> = {
-  black: { bg: '#000000', text: '#FFFFFF', popupBg: '#1c1c1e', barStyle: 'light-content' },
-  white: { bg: '#FFFFFF', text: '#000000', popupBg: '#f2f2f7', barStyle: 'dark-content' },
-  blue: { bg: '#6667AB', text: '#FFFFFF', popupBg: '#7b7cb8', barStyle: 'light-content' },
-  green: { bg: '#90EE90', text: '#000000', popupBg: '#a3f3a3', barStyle: 'dark-content' },
-  pink: { bg: '#FFB6C1', text: '#000000', popupBg: '#ffc8d1', barStyle: 'dark-content' },
-  purple: { bg: '#CBC3E3', text: '#000000', popupBg: '#d7d0ea', barStyle: 'dark-content' },
-  yellow: { bg: '#F5DF4D', text: '#000000', popupBg: '#f7e56f', barStyle: 'dark-content' },
-  red: { bg: '#BB2649', text: '#FFFFFF', popupBg: '#c93b5d', barStyle: 'light-content' },
-};
-
 interface ThemeContextType {
   theme: ThemeColors;
   themeKey: ThemeKey;
