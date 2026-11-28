@@ -20,18 +20,40 @@
     <meta property="og:description"
         content="Calculadora minimalista. Apenas as funções essenciais para você, feita para ser leve e livre de distrações. Instale via PWA ou via Google Play Store." />
     <meta property="og:url" content="https://calc.lat/" />
-    <meta property="og:image" content="https://calc.lat/images/og-image.png" />
+    <meta property="og:image" content="https://calc.lat/src/images/og-image.png" />
     <meta property="og:locale" content="pt-BR" />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="CALC" />
     <meta name="twitter:description"
         content="Calculadora minimalista. Apenas as funções essenciais para você, feita para ser leve e livre de distrações. Instale via PWA ou via Google Play Store." />
-    <meta name="twitter:image" content="https://calc.lat/images/og-image.png" />
+    <meta name="twitter:image" content="https://calc.lat/src/images/og-image.png" />
 
-    <link rel="icon" href="/images/logo192.png" sizes="any" />
-    <link rel="apple-touch-icon" href="/images/apple-touch-icon.png" />
+    <link rel="icon" href="/src/images/logo192.png" sizes="any" />
+    <link rel="apple-touch-icon" href="/src/images/apple-touch-icon.png" />
 
+    <script>
+        const registerServiceWorker = async () => {
+            if ("serviceWorker" in navigator) {
+                try {
+                    const registration = await navigator.serviceWorker.register("/sw.js", {
+                        scope: "/",
+                    });
+                    if (registration.installing) {
+                        console.log("Service worker installing");
+                    } else if (registration.waiting) {
+                        console.log("Service worker installled");
+                    } else if (registration.active) {
+                        console.log("Service worker active");
+                    }
+                } catch (error) {
+                    console.log(`Registration failed with ${error}`);
+                }
+            }
+        }
+
+        registerServiceWorker();
+    </script>
     <link rel="manifest" href="/manifest.json" />
 
 </head>
