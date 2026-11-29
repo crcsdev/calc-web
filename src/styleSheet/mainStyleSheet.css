@@ -1,5 +1,17 @@
-@import url("./Buttons.css");
-@import url("./Themes.css");
+:root
+
+/* light */
+  {
+  --bg: #FFFFFF;
+  --text: #000000;
+  --popupBg: #f2f2f7;
+}
+
+[data-theme="dark"] {
+  --bg: #000000;
+  --text: #FFFFFF;
+  --popupBg: #1c1c1e;
+}
 
 * {
   box-sizing: border-box;
@@ -15,38 +27,60 @@ html {
   margin: 0;
 }
 
+html,
+body,
+button,
+a,
+input,
+[role="button"] {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  font-family: monospace;
+}
+
+#headerContainer {
+  justify-content: flex-end;
+  align-items: center;
+  display: flex;
+  padding: 10px;
+  height: 70px;
+  width: 100%;
+  gap: 10px;
+}
+
+#headerContainer button {
+  background-color: var(--popupBg);
+  justify-content: center;
+  border-radius: 100px;
+  align-items: center;
+  cursor: pointer;
+  display: flex;
+  height: 50px;
+  border: none;
+  width: 50px;
+}
+
+#headerContainer button svg {
+  color: var(--text);
+  height: 30px;
+  width: 30px;
+}
+
 #calculatorContainer {
   grid-template-rows: 4fr 6fr;
   background-color: var(--bg);
   grid-template-columns: 1fr;
   color: var(--text);
   display: grid;
-  height: 100%;
+  height: calc(100% - 70px);
   width: 100%;
-}
-
-#floatingContainer {
-  justify-content: flex-end;
-  align-items: center;
-  position: absolute;
-  display: flex;
-  padding: 10px;
-  gap: 10px;
-  right: 0;
-  top: 0;
 }
 
 #displayContainer {
-  grid-template-rows: 3fr 1fr;
+  grid-template-rows: 2fr 1fr;
   grid-template-columns: 1fr;
   display: grid;
   padding: 10px;
-  height: 100%;
-  width: 100%;
-}
-
-#expressionContainer,
-#preResultContainer {
   height: 100%;
   width: 100%;
 }
@@ -57,4 +91,27 @@ html {
   display: grid;
   height: 100%;
   width: 100%;
+}
+
+#keyboardContainer button {
+  color: var(--text);
+  background: none;
+  font-size: 30px;
+  cursor: pointer;
+  border: none;
+  height: 100%;
+  width: 100%;
+}
+
+#expressionContainer,
+#preResultContainer {
+  height: 100%;
+  width: 100%;
+}
+
+#expressionContainer {
+  justify-content: right;
+  align-items: flex-end;
+  font-size: 50px;
+  display: flex;
 }

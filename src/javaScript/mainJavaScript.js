@@ -1,18 +1,18 @@
 // Variáveis
 
-const calculatorContainer = document.getElementById('calculatorContainer');
 const expressionContainer = document.getElementById('expressionContainer');
-const preResultContainer  = document.getElementById('preResultContainer');
-const keyboardContainer   = document.getElementById('keyboardContainer');
-const floatingContainer   = document.getElementById('floatingContainer');
-const displayContainer    = document.getElementById('displayContainer');
-const htmlDocument        = document.documentElement;
+const calculatorContainer = document.getElementById('calculatorContainer');
+const preResultContainer = document.getElementById('preResultContainer');
+const keyboardContainer = document.getElementById('keyboardContainer');
+const displayContainer = document.getElementById('displayContainer');
+const headerContainer = document.getElementById('headerContainer');
+const htmlDocument = document.documentElement;
 
 let historyStorage = "";
-let Expression     = "0"
-let preResult      = "";
+let Expression = "0"
+let preResult = "";
 
-// Botões
+// Svgs
 
 const historyButton = `
     <svg
@@ -86,6 +86,20 @@ const backspaceButton = `
     </svg>
 `;
 
+// Display
+
+function resetDisplay() {
+    Expression = "0";
+    preResult = "";
+};
+
+function updateDisplay() {
+    expressionContainer.innerHTML = Expression;
+    preResultContainer.innerHTML = preResult;
+};
+
+// Buttons
+
 const keyboardKeys = [
     "( )", "%", "÷", "×",
     "7", "8", "9", "-",
@@ -113,8 +127,6 @@ function keyHandler(key) {
         return;
     }
 
-    if (Expression === "0") Expression = "";
-
     if (key === "=") {
         return;
     } else if (key === "( )") {
@@ -122,10 +134,12 @@ function keyHandler(key) {
     } else if (key === "%") {
         return;
     } else if (key === trashButton) {
-        return;
+        resetDisplay();
     } else if (key === backspaceButton) {
-        return;
+        Expression = Expression.slice(0, -1);
+        if (Expression === "") Expression = "0";
     } else {
+        if (Expression === "0") Expression = "";
         Expression += key;
     }
 
@@ -133,7 +147,7 @@ function keyHandler(key) {
 }
 
 function injectButtons() {
-    const floatingButton = [
+    const headerButton = [
         historyButton,
         themeButton
     ].map((Svg) => {
@@ -154,14 +168,8 @@ function injectButtons() {
         return Button;
     });
 
-    floatingContainer.append(...floatingButton);
+    headerContainer.append(...headerButton);
     keyboardContainer.append(...keyboardKey);
-};
-
-// Display
-
-function updateDisplay() {
-    expressionContainer.innerHTML = Expression;
 };
 
 // Popups
@@ -175,9 +183,10 @@ const Popups = [
 ]
 
 function injectPopups(popupId) {
-    if (Popups[{popupId}].includes(popupId)) {}
+    if (Popups[{ popupId }].includes(popupId)) { }
 };
 
 // Chamadas de Funções
 
 injectButtons();
+updateDisplay();
