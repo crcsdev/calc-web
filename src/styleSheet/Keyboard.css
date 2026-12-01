@@ -1,0 +1,17 @@
+#keyboardContainer {
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(5, 1fr);
+  display: grid;
+  height: 100%;
+  width: 100%;
+}
+
+#keyboardContainer button {
+  color: var(--text);
+  background: none;
+  font-size: 30px;
+  cursor: pointer;
+  border: none;
+  height: 100%;
+  width: 100%;
+}

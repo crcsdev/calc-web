@@ -1,17 +1,7 @@
-:root
-
-/* light */
-  {
-  --bg: #FFFFFF;
-  --text: #000000;
-  --popupBg: #f2f2f7;
-}
-
-[data-theme="dark"] {
-  --bg: #000000;
-  --text: #FFFFFF;
-  --popupBg: #1c1c1e;
-}
+@import url("./Themes.css");
+@import url("./Header.css");
+@import url("./Display.css");
+@import url("./Keyboard.css");
 
 * {
   box-sizing: border-box;
@@ -38,34 +28,6 @@ input,
   font-family: monospace;
 }
 
-#headerContainer {
-  justify-content: flex-end;
-  align-items: center;
-  display: flex;
-  padding: 10px;
-  height: 70px;
-  width: 100%;
-  gap: 10px;
-}
-
-#headerContainer button {
-  background-color: var(--popupBg);
-  justify-content: center;
-  border-radius: 100px;
-  align-items: center;
-  cursor: pointer;
-  display: flex;
-  height: 50px;
-  border: none;
-  width: 50px;
-}
-
-#headerContainer button svg {
-  color: var(--text);
-  height: 30px;
-  width: 30px;
-}
-
 #calculatorContainer {
   grid-template-rows: 4fr 6fr;
   background-color: var(--bg);
@@ -74,44 +36,4 @@ input,
   display: grid;
   height: calc(100% - 70px);
   width: 100%;
-}
-
-#displayContainer {
-  grid-template-rows: 2fr 1fr;
-  grid-template-columns: 1fr;
-  display: grid;
-  padding: 10px;
-  height: 100%;
-  width: 100%;
-}
-
-#keyboardContainer {
-  grid-template-columns: repeat(4, 1fr);
-  grid-template-rows: repeat(5, 1fr);
-  display: grid;
-  height: 100%;
-  width: 100%;
-}
-
-#keyboardContainer button {
-  color: var(--text);
-  background: none;
-  font-size: 30px;
-  cursor: pointer;
-  border: none;
-  height: 100%;
-  width: 100%;
-}
-
-#expressionContainer,
-#preResultContainer {
-  height: 100%;
-  width: 100%;
-}
-
-#expressionContainer {
-  justify-content: right;
-  align-items: flex-end;
-  font-size: 50px;
-  display: flex;
 }

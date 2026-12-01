@@ -1,0 +1,24 @@
+#displayContainer {
+  grid-template-rows: 2fr 1fr;
+  grid-template-columns: 1fr;
+  display: grid;
+  padding: 10px;
+  height: 100%;
+  width: 100%;
+}
+
+#expressionContainer,
+#preResultContainer {
+  height: 100%;
+  width: 100%;
+}
+
+#expressionContainer {
+  flex-direction: column-reverse;
+  white-space: pre-wrap;
+  overflow-y: auto;
+  font-size: 50px;
+  display: flex;
+  overflow-wrap: anywhere;
+  word-break: break-all;
+}
