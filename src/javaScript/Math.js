@@ -2,6 +2,18 @@ import { updateDisplay } from "./Display.js";
 
 export let entireExpression = "0";
 
+export function isNumber(value) {
+    return /^[0-9]$/.test(value);
+};
+
+export function isOperator(value) {
+    return [ '+', '-', '*', '/' ].includes(value);
+};
+
+export function isDecimalPoint(value) {
+    return [ ",", "." ].includes(value);
+};
+
 export function addKey(key) {
     entireExpression === "0" ? entireExpression = key : entireExpression += key;
     dealWithExpression(entireExpression);
