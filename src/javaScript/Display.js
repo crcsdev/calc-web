@@ -7,10 +7,14 @@ export function displayScroller() {
     expressionContainer.scrollTop = expressionContainer.scrollHeight;
 };
 
+export function expressionTranslator(Expression) {
+    return Expression.replaceAll("*", "×").replaceAll("/", "÷");
+};
+
 export function updateDisplay(Expression, preResult) {
     displayScroller();
-    pExpression.textContent = Expression;
-    pPreResult.textContent = preResult;
+    pExpression.textContent = expressionTranslator(Expression);
+    pPreResult.textContent = expressionTranslator(preResult);
     console.log(Expression, preResult);
 };
 
