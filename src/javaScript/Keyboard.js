@@ -1,4 +1,4 @@
-import { addKey, cleanExpression, isOperator, isNumber, removeLastKey, isDecimalPoint } from "./Math.js";
+import { addKey, cleanExpression, equalAction, isOperator, isNumber, removeLastKey, isDecimalPoint } from "./Math.js";
 import { trashButton, backspaceButton } from "./Sgvs.js";
 
 const keyboardContainer = document.getElementById('keyboardContainer');
@@ -13,10 +13,10 @@ export function keyHandler(Key) {
     if (isDecimalPoint(Key)) addKey(".");
     if (isOperator(Key)) addKey(Key);
     if (isNumber(Key)) addKey(Key);
+    if (Key === "=") equalAction();
     if (Key === "÷") addKey("/");
     if (Key === "×") addKey("*");
     if (Key === "( )") return;
-    if (Key === "=") return;
     if (Key === "%") return;
 };
 
@@ -39,6 +39,7 @@ document.addEventListener('keydown', (event) => {
     if (Key === "Delete" || Key === "Escape") keyHandler(trashButton);
     if (isNumber(Key) || isOperator(Key)) keyHandler(Key);
     if (Key === "Backspace") keyHandler(backspaceButton);
+    if (Key === 'Enter' || Key === "=") keyHandler("=");
     if (Key === "(" || Key === ")") keyHandler("( )");
     if (Key === 'x' || Key === "X") keyHandler("*");
     if (isDecimalPoint(Key)) keyHandler(".");

@@ -8,13 +8,13 @@ export function displayScroller() {
 };
 
 export function expressionTranslator(Expression) {
-    return Expression.replaceAll("*", "×").replaceAll("/", "÷");
+    return String(Expression).replaceAll("*", "×").replaceAll("/", "÷");
 };
 
 export function updateDisplay(Expression, preResult) {
     displayScroller();
     pExpression.textContent = expressionTranslator(Expression);
-    pPreResult.textContent = expressionTranslator(preResult);
+    pPreResult.textContent = preResult;
     console.log(Expression, preResult);
 };
 
