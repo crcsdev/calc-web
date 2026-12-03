@@ -1,6 +1,7 @@
 #displayContainer {
   grid-template-rows: 2fr 1fr;
   grid-template-columns: 1fr;
+  min-height: 0; /* Importante para o tamanho fixo do div */
   display: grid;
   padding: 10px;
   height: 100%;
@@ -9,16 +10,23 @@
 
 #expressionContainer,
 #preResultContainer {
+  min-height: 0; /* Importante para o tamanho fixo do div */
   height: 100%;
   width: 100%;
 }
 
 #expressionContainer {
   flex-direction: column-reverse;
-  white-space: pre-wrap;
+  scrollbar-width: none;
+  word-break: break-all;
+  overflow-x: hidden;
+  text-align: right;
   overflow-y: auto;
   font-size: 50px;
   display: flex;
-  overflow-wrap: anywhere;
-  word-break: break-all;
+}
+
+#Expression {
+  margin-bottom: auto;
+  margin-top: 0;
 }

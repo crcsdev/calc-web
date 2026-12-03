@@ -12,23 +12,23 @@ export const keyboardKeys = [
     backspaceButton
 ];
 
-export function keyHandler(key) {
-    if (!keyboardKeys.includes(key)) {
+export function keyHandler(Key) {
+    if (!keyboardKeys.includes(Key)) {
         return;
     }
 
-    if (key === "=") {
+    if (Key === "=") {
         return;
-    } else if (key === "( )") {
+    } else if (Key === "( )") {
         return;
-    } else if (key === "%") {
+    } else if (Key === "%") {
         return;
-    } else if (key === trashButton) {
+    } else if (Key === trashButton) {
         cleanExpression();
-    } else if (key === backspaceButton) {
+    } else if (Key === backspaceButton) {
         removeLastKey();
     } else {
-        addKey(key);
+        addKey(Key);
     }
 }
 
