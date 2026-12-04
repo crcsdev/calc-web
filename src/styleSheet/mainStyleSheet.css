@@ -29,7 +29,7 @@ input,
 }
 
 #calculatorContainer {
-  grid-template-rows: 4fr 6fr;
+  grid-template-rows: 3fr 7fr;
   background-color: var(--bg);
   grid-template-columns: 1fr;
   color: var(--text);
