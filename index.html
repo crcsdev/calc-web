@@ -29,9 +29,9 @@
         content="Calculadora minimalista. Apenas as funções essenciais para você, feita para ser leve e livre de distrações. Instale via PWA ou via Google Play Store." />
     <meta name="twitter:image" content="https://calc.lat/src/images/og-image.png" />
 
-    <link rel="icon" href="/src/images/logo192.png" sizes="any" />
-    <link rel="apple-touch-icon" href="/src/images/apple-touch-icon.png" />
-    <link rel="stylesheet" href="/src/styleSheet/mainStyleSheet.css" />
+    <link rel="icon" href="./src/images/logo192.png" sizes="any" />
+    <link rel="apple-touch-icon" href="./src/images/apple-touch-icon.png" />
+    <link rel="stylesheet" href="./src/styleSheet/mainStyleSheet.css" />
 
     <script>
         const savedTheme = localStorage.getItem("theme");
@@ -44,7 +44,7 @@
         const registerServiceWorker = async () => {
             if ("serviceWorker" in navigator) {
                 try {
-                    const registration = await navigator.serviceWorker.register("/sw.js", {
+                    const registration = await navigator.serviceWorker.register("./sw.js", {
                         scope: "/",
                     });
                     if (registration.installing) {
@@ -62,7 +62,7 @@
 
         registerServiceWorker();
     </script>
-    <link rel="manifest" href="/manifest.json" />
+    <link rel="manifest" href="./manifest.json" />
 
 </head>
 
@@ -80,7 +80,7 @@
         <div id="keyboardContainer"></div>
     </div>
 
-    <script type="module" src="/src/javaScript/mainJavaScript.js">
+    <script type="module" src="./src/javaScript/mainJavaScript.js">
     </script>
 </body>
 
