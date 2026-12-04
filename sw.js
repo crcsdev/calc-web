@@ -26,7 +26,7 @@ const registerServiceWorker = async () => {
 registerServiceWorker();
 ======================================== */
 
-const cacheVersion = "2026.12.03.10"; // Isso é meu KKKJ
+const cacheVersion = "2026.12.04"; // Isso é meu KKKJ
 
 const addResourcesToCache = async (resources) => {
     const cache = await caches.open(cacheVersion);
@@ -104,9 +104,9 @@ const deleteOldCaches = async () => {
 self.addEventListener("install", (event) => {
     event.waitUntil(
         addResourcesToCache([
-            "/",
-            "/index.html",
-            "/src/images/myLittleVader.jpg",
+            "./",
+            "./index.html",
+            "./src/images/myLittleVader.jpg",
         ]),
     );
 });
@@ -120,7 +120,7 @@ self.addEventListener("fetch", (event) => {
         cacheFirst({
             request: event.request,
             preloadResponsePromise: event.preloadResponse,
-            fallbackUrl: "/src/images/myLittleVader.jpg",
+            fallbackUrl: "./src/images/myLittleVader.jpg",
             event
         }),
     );
