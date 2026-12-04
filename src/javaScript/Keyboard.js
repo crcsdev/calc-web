@@ -29,7 +29,6 @@ export function injectKeys() {
         });
         return Button;
     });
-
     keyboardContainer.append(...keyboardKey);
 };
 

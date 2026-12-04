@@ -18,7 +18,7 @@ export function buttonHandler(button) {
 
 export function injectButtons() {
     const headerButton = [
-        historyButton,
+        // historyButton,
         themeButton
     ].map((Svg) => {
         const Button = document.createElement("button");
