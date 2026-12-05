@@ -1,12 +1,12 @@
 :root {
     /* light */
-    --bg: #FFFFFF;
+    --popupBg: #d6d6d9;
     --text: #000000;
-    --popupBg: #f2f2f7;
+    --bg: #FFFFFF;
 }
 
 [data-theme="dark"] {
-    --bg: #000000;
-    --text: #FFFFFF;
     --popupBg: #1c1c1e;
+    --text: #FFFFFF;
+    --bg: #000000;
 }
