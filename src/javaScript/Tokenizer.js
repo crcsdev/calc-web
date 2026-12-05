@@ -1,5 +1,6 @@
 import { isNumber, isOperator, isDecimalPoint } from "./Math.js";
 
+// crypto.randomUUID(); // Gera um id único
 export let tokenIdHelper = 0;
 
 export function tokenIdGenerator() {

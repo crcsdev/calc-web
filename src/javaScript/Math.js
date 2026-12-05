@@ -20,14 +20,25 @@ export function isNumber(value) {
 };
 
 export function isOperator(value) {
-    return ['+', '-', '*', '/'].includes(value);
+    return ['+', '-', '*', '/', '%', '^'].includes(value);
 };
 
 export function isDecimalPoint(value) {
     return [",", "."].includes(value);
 };
 
+export function getExpressionLastChar() {
+    return entireExpression[entireExpression.length - 1];
+}
+
+export function getExpressionPenultimateChar() {
+    return entireExpression[entireExpression.length - 2];
+}
+
 export function addKey(key) {
+    if ((isOperator(key) && (getExpressionLastChar() === key || getExpressionLastChar() === "0"))) return;
+    if (isOperator(key) && isOperator(getExpressionLastChar())) removeLastKey();
+
     entireExpression === "0" ? entireExpression = key : entireExpression += key;
     dealWithExpression(entireExpression);
 };
@@ -53,9 +64,9 @@ export function dealWithExpression(Expression) {
 };
 
 export function equalAction() {
-    let preResult = "";
-    let Expression;
-    try { Expression = expressionResolver(entireExpression); }
-    catch { Expression = entireExpression; }
-    updateDisplay(Expression, preResult);
+    try { Result = expressionResolver(entireExpression); }
+    catch { return; }
+    updateDisplay(Result, "");
+    entireExpression = Result;
+    Result = "";
 };
